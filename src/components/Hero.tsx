@@ -6,8 +6,7 @@ import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 
-const pills = ['UI/UX Design', 'Web App Development', 'Cloud & Bare Metal DevOps', 'ERP Systems'];
-const trustedBy = ['Workwise', 'La Cuisine', 'Cober Solutions', 'PrintFast'];
+const pills = ['Custom Web & Mobile Apps', 'AI Integration & RAG', 'Cloud & DevOps', 'Security & Code Review', 'Full Project Lifecycle'];
 
 export default function Hero() {
   return (
@@ -30,7 +29,7 @@ export default function Hero() {
     >
       {/* Badge */}
       <Chip
-        label="Agile · Cloud · DevOps · ERP"
+        label="Full-Service Software Studio · AI Engineering · Waterloo, ON · Remote-First"
         size="small"
         sx={{
           mb: 3,
@@ -60,7 +59,7 @@ export default function Hero() {
           animation: 'fadeUp 0.8s 0.25s both',
         }}
       >
-        Build. Deploy. Scale.{' '}
+        Your Vision.{' '}
         <Box
           component="span"
           sx={{
@@ -69,7 +68,7 @@ export default function Hero() {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          Without Limits.
+          Professionally Engineered.
         </Box>
       </Typography>
 
@@ -86,8 +85,10 @@ export default function Hero() {
           animation: 'fadeUp 0.8s 0.4s both',
         }}
       >
-        Altavisor delivers end-to-end software development and DevOps services — cloud or bare
-        metal — reducing infrastructure costs while keeping your data secure, reliable, and yours.
+        Altavisor is a professional software engineering studio. We design, build, and deliver custom
+        web applications, mobile apps, AI-powered systems, and complete digital products — tailored precisely
+        to your business or personal challenge. From initial discovery through production deployment, security,
+        and ongoing support — every phase handled by engineers who care about quality.
       </Typography>
 
       {/* CTA Buttons */}
@@ -152,6 +153,7 @@ export default function Hero() {
           </Box>
         ))}
       </Stack>
+
     </Box>
   );
 }

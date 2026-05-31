@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Link from 'next/link';
 
-const links = ['Services', 'Work', 'Pricing', 'Contact'];
+const links = ['Services', 'Work', 'Contact'];
 
 export default function Footer() {
   return (
@@ -35,7 +35,7 @@ export default function Footer() {
       </Typography>
 
       <Typography sx={{ fontSize: '0.8rem', color: 'text.secondary' }}>
-        © 2025 Altavisor. Built in Waterloo, Ontario, Canada.
+        © {new Date().getFullYear()} Altavisor. Built in Waterloo, Ontario, Canada.
       </Typography>
 
       <Stack direction="row" spacing={3}>

@@ -1,11 +1,13 @@
 'use client';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import TextField from '@mui/material/TextField';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
 import SectionLabel from './SectionLabel';
 
 const serviceOptions = ['Web App Development', 'Cloud / DevOps', 'ERP System', 'UI/UX Design', 'Bare Metal Deployment', 'Other'];
@@ -18,12 +20,48 @@ const contactItems = [
   { icon: '☁️', title: 'Any Infrastructure', desc: 'AWS, GCP, Azure, hybrid cloud, or bare metal — we deliver under any condition.' },
 ];
 
-export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+type Status = 'idle' | 'loading' | 'success' | 'error';
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus('loading');
+
+    const form = e.currentTarget;
+    const data = {
+      firstName: (form.elements.namedItem('firstName') as HTMLInputElement).value,
+      lastName: (form.elements.namedItem('lastName') as HTMLInputElement).value,
+      email: (form.elements.namedItem('email') as HTMLInputElement).value,
+      company: (form.elements.namedItem('company') as HTMLInputElement).value,
+      service: (form.elements.namedItem('service') as HTMLSelectElement).value,
+      infrastructure: (form.elements.namedItem('infrastructure') as HTMLSelectElement).value,
+      message: (form.elements.namedItem('message') as HTMLTextAreaElement).value,
+    };
+
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+    if (!formId) {
+      setStatus('error');
+      return;
+    }
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        setStatus('success');
+        formRef.current?.reset();
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -67,7 +105,7 @@ export default function Contact() {
 
         {/* Form */}
         <Grid item xs={12} md={7}>
-          {submitted ? (
+          {status === 'success' ? (
             <Box
               sx={{
                 textAlign: 'center', py: 8,
@@ -78,31 +116,53 @@ export default function Contact() {
               <Typography sx={{ fontSize: '3rem', mb: 2 }}>🎉</Typography>
               <Typography variant="h5" sx={{ mb: 1 }}>Message Sent!</Typography>
               <Typography sx={{ color: 'text.secondary' }}>We'll reach out within 24 hours to schedule a discovery call.</Typography>
+              <Button
+                onClick={() => setStatus('idle')}
+                sx={{ mt: 3, color: '#00c2cb', textDecoration: 'underline', textUnderlineOffset: 3 }}
+              >
+                Send another message
+              </Button>
             </Box>
           ) : (
-            <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Box
+              component="form"
+              ref={formRef}
+              onSubmit={handleSubmit}
+              sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+            >
+              {status === 'error' && (
+                <Alert
+                  severity="error"
+                  sx={{ background: 'rgba(239,68,68,0.1)', color: '#fca5a5', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 2 }}
+                  onClose={() => setStatus('idle')}
+                >
+                  Something went wrong. Please try again or email us at hello@altavisor.com.
+                </Alert>
+              )}
+
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="First Name" placeholder="First Name" required variant="outlined" />
+                  <TextField fullWidth label="First Name" name="firstName" placeholder="First Name" required variant="outlined" />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <TextField fullWidth label="Last Name" placeholder="Last Name" required variant="outlined" />
+                  <TextField fullWidth label="Last Name" name="lastName" placeholder="Last Name" required variant="outlined" />
                 </Grid>
               </Grid>
-              <TextField fullWidth label="Email Address" type="email" placeholder="you@company.com" required variant="outlined" />
-              <TextField fullWidth label="Company / Project Name" placeholder="Acme Corp." variant="outlined" />
+              <TextField fullWidth label="Email Address" name="email" type="email" placeholder="you@company.com" required variant="outlined" />
+              <TextField fullWidth label="Company / Project Name" name="company" placeholder="Acme Corp." variant="outlined" />
               <TextField
-                fullWidth select label="Service Needed" defaultValue="0" variant="outlined"
+                fullWidth select label="Service Needed" name="service" defaultValue="" variant="outlined"
                 SelectProps={{ displayEmpty: true }}
               >
                 <MenuItem value="" disabled>Select a service...</MenuItem>
                 {serviceOptions.map((o) => <MenuItem key={o} value={o}>{o}</MenuItem>)}
               </TextField>
-              <TextField fullWidth select label="Infrastructure Preference" defaultValue="Cloud (AWS / GCP / Azure)" variant="outlined">
+              <TextField fullWidth select label="Infrastructure Preference" name="infrastructure" defaultValue="Cloud (AWS / GCP / Azure)" variant="outlined">
                 {infraOptions.map((o) => <MenuItem key={o} value={o}>{o}</MenuItem>)}
               </TextField>
               <TextField
                 fullWidth multiline rows={4}
+                name="message"
                 label="Tell Us About Your Project"
                 placeholder="Describe your project, timeline, and any specific requirements..."
                 variant="outlined"
@@ -112,14 +172,23 @@ export default function Contact() {
                 variant="contained"
                 size="large"
                 fullWidth
+                disabled={status === 'loading'}
                 sx={{
                   background: '#00c2cb', color: '#080808',
                   fontWeight: 700, py: 1.5,
                   '&:hover': { background: '#00c2cb', opacity: 0.85, transform: 'translateY(-2px)', boxShadow: '0 8px 30px rgba(0,194,203,0.3)' },
+                  '&:disabled': { background: 'rgba(0,194,203,0.4)', color: '#080808' },
                   transition: 'all 0.25s',
                 }}
               >
-                Send Message →
+                {status === 'loading' ? (
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <CircularProgress size={18} sx={{ color: '#080808' }} />
+                    Sending...
+                  </Box>
+                ) : (
+                  'Send Message →'
+                )}
               </Button>
             </Box>
           )}

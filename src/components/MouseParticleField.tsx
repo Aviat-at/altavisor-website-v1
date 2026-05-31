@@ -13,8 +13,8 @@ interface Particle {
   baseY: number;
 }
 
-const PARTICLE_COUNT = 220;
 const CONNECTION_DISTANCE = 120;
+const CELL_SIZE = CONNECTION_DISTANCE;
 const MOUSE_REPEL_RADIUS = 100;
 const MOUSE_REPEL_FORCE = 60;
 const RETURN_SPEED = 0.04;
@@ -32,11 +32,9 @@ export default function MouseParticleField() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      initParticles();
-    };
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    const PARTICLE_COUNT = isMobile ? 110 : 220;
 
     const initParticles = () => {
       particles.current = Array.from({ length: PARTICLE_COUNT }, () => {
@@ -52,12 +50,37 @@ export default function MouseParticleField() {
       });
     };
 
-    const onMouseMove = (e: MouseEvent) => {
-      mouse.current = { x: e.clientX, y: e.clientY };
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+      if (reducedMotion) drawStatic();
     };
-    const onMouseLeave = () => {
-      mouse.current = { x: -9999, y: -9999 };
+
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles.current) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 194, 203, ${p.alpha * 0.5})`;
+        ctx.fill();
+      }
     };
+
+    const buildGrid = (): Map<string, Particle[]> => {
+      const grid = new Map<string, Particle[]>();
+      for (const p of particles.current) {
+        const cx = Math.floor(p.x / CELL_SIZE);
+        const cy = Math.floor(p.y / CELL_SIZE);
+        const key = `${cx},${cy}`;
+        if (!grid.has(key)) grid.set(key, []);
+        grid.get(key)!.push(p);
+      }
+      return grid;
+    };
+
+    const onMouseMove = (e: MouseEvent) => { mouse.current = { x: e.clientX, y: e.clientY }; };
+    const onMouseLeave = () => { mouse.current = { x: -9999, y: -9999 }; };
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -66,7 +89,6 @@ export default function MouseParticleField() {
       const my = mouse.current.y;
 
       for (const p of particles.current) {
-        // Mouse repulsion
         const dx = p.x - mx;
         const dy = p.y - my;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -78,46 +100,55 @@ export default function MouseParticleField() {
           p.vy += Math.sin(angle) * force * MOUSE_REPEL_FORCE;
         }
 
-        // Spring back to base position
         p.vx += (p.baseX - p.x) * RETURN_SPEED;
         p.vy += (p.baseY - p.y) * RETURN_SPEED;
-
-        // Dampen velocity
         p.vx *= DAMPING;
         p.vy *= DAMPING;
-
         p.x += p.vx;
         p.y += p.vy;
 
-        // Draw dot
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(0, 194, 203, ${p.alpha})`;
         ctx.fill();
       }
 
-      // Draw connections
-      for (let i = 0; i < particles.current.length; i++) {
-        for (let j = i + 1; j < particles.current.length; j++) {
-          const a = particles.current[i];
-          const b = particles.current[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+      // O(n) spatial grid connections — only check particles in adjacent cells
+      const grid = buildGrid();
+      const checked = new Set<string>();
 
-          if (dist < CONNECTION_DISTANCE) {
-            const opacity = (1 - dist / CONNECTION_DISTANCE) * 0.18;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(0, 194, 203, ${opacity})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
+      for (const p of particles.current) {
+        const cx = Math.floor(p.x / CELL_SIZE);
+        const cy = Math.floor(p.y / CELL_SIZE);
+
+        for (let nx = cx - 1; nx <= cx + 1; nx++) {
+          for (let ny = cy - 1; ny <= cy + 1; ny++) {
+            const neighbors = grid.get(`${nx},${ny}`);
+            if (!neighbors) continue;
+
+            for (const q of neighbors) {
+              const pairKey = p < q ? `${particles.current.indexOf(p)}-${particles.current.indexOf(q)}` : `${particles.current.indexOf(q)}-${particles.current.indexOf(p)}`;
+              if (checked.has(pairKey) || p === q) continue;
+              checked.add(pairKey);
+
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+
+              if (dist < CONNECTION_DISTANCE) {
+                const opacity = (1 - dist / CONNECTION_DISTANCE) * 0.18;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = `rgba(0, 194, 203, ${opacity})`;
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+              }
+            }
           }
         }
       }
 
-      // Draw mouse glow ring
       if (mx > 0 && my > 0) {
         const gradient = ctx.createRadialGradient(mx, my, 0, mx, my, MOUSE_REPEL_RADIUS);
         gradient.addColorStop(0, 'rgba(0, 194, 203, 0.06)');
@@ -133,9 +164,14 @@ export default function MouseParticleField() {
 
     resize();
     window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseleave', onMouseLeave);
-    draw();
+
+    if (reducedMotion) {
+      drawStatic();
+    } else {
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseleave', onMouseLeave);
+      draw();
+    }
 
     return () => {
       cancelAnimationFrame(animRef.current);

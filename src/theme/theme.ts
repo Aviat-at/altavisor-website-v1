@@ -9,13 +9,13 @@ const theme = createTheme({
     text: { primary: '#f0eeea', secondary: 'rgba(240,238,234,0.5)' },
   },
   typography: {
-    fontFamily: '"Instrument Sans", sans-serif',
-    h1: { fontFamily: '"Syne", sans-serif', fontWeight: 800, letterSpacing: '-2px' },
-    h2: { fontFamily: '"Syne", sans-serif', fontWeight: 800, letterSpacing: '-1px' },
-    h3: { fontFamily: '"Syne", sans-serif', fontWeight: 700 },
-    h4: { fontFamily: '"Syne", sans-serif', fontWeight: 700 },
-    h5: { fontFamily: '"Syne", sans-serif', fontWeight: 700 },
-    h6: { fontFamily: '"Syne", sans-serif', fontWeight: 600 },
+    fontFamily: 'var(--font-instrument-sans), "Instrument Sans", sans-serif',
+    h1: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 800, letterSpacing: '-2px' },
+    h2: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 800, letterSpacing: '-1px' },
+    h3: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 700 },
+    h4: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 700 },
+    h5: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 700 },
+    h6: { fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 600 },
   },
   components: {
     MuiButton: {
