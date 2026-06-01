@@ -5,10 +5,20 @@ import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { useTheme } from '@mui/material/styles';
 
-const pills = ['Custom Web & Mobile Apps', 'AI Integration & RAG', 'Cloud & DevOps', 'Security & Code Review', 'Full Project Lifecycle'];
+const pills = [
+  'Custom-built, not templated',
+  'Full lifecycle: discovery to production',
+  'AI built into every layer',
+  'You own 100% of your code',
+  '24-hour response guarantee',
+];
 
 export default function Hero() {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
   return (
     <Box
       component="section"
@@ -23,13 +33,14 @@ export default function Hero() {
         px: { xs: 2, md: '5vw' },
         pt: '9rem',
         pb: '6rem',
-        background:
-          'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.18) 0%, transparent 70%), #080808',
+        background: isLight
+          ? 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%), #f9f8f6'
+          : 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.18) 0%, transparent 70%), #080808',
       }}
     >
       {/* Badge */}
       <Chip
-        label="Full-Service Software Studio · AI Engineering · Waterloo, ON · Remote-First"
+        label="3 Production Systems Shipped · Web, Mobile & AI · Since 2019 · Waterloo, ON"
         size="small"
         sx={{
           mb: 3,
@@ -59,7 +70,7 @@ export default function Hero() {
           animation: 'fadeUp 0.8s 0.25s both',
         }}
       >
-        Your Vision.{' '}
+        Software Built for{' '}
         <Box
           component="span"
           sx={{
@@ -68,7 +79,7 @@ export default function Hero() {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          Professionally Engineered.
+          Your Specific Problem.
         </Box>
       </Typography>
 
@@ -85,10 +96,9 @@ export default function Hero() {
           animation: 'fadeUp 0.8s 0.4s both',
         }}
       >
-        Altavisor is a professional software engineering studio. We design, build, and deliver custom
-        web applications, mobile apps, AI-powered systems, and complete digital products — tailored precisely
-        to your business or personal challenge. From initial discovery through production deployment, security,
-        and ongoing support — every phase handled by engineers who care about quality.
+        Most software doesn&apos;t fit your business because it wasn&apos;t built for your business.
+        Altavisor designs and delivers custom web apps, mobile apps, and AI systems — engineered around
+        exactly how you work — from the first discovery call through production deployment and long-term support.
       </Typography>
 
       {/* CTA Buttons */}
@@ -123,7 +133,7 @@ export default function Hero() {
           variant="outlined"
           size="large"
           sx={{
-            borderColor: 'rgba(255,255,255,0.15)',
+            borderColor: isLight ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.15)',
             color: 'text.primary',
             backdropFilter: 'blur(8px)',
             '&:hover': {

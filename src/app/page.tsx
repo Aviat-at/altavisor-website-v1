@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Stats from '@/components/Stats';
+import ProblemSolution from '@/components/ProblemSolution';
 import About from '@/components/About';
 import Services from '@/components/Services';
 import TechStack from '@/components/TechStack';
@@ -19,6 +20,7 @@ export default function Home() {
       <MouseParticleField />
       <Hero />
       <Stats />
+      <ProblemSolution />
       <About />
       <Services />
       <TechStack />

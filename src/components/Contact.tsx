@@ -8,9 +8,19 @@ import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
+import { useTheme } from '@mui/material/styles';
 import SectionLabel from './SectionLabel';
 
-const serviceOptions = ['Web App Development', 'Cloud / DevOps', 'ERP System', 'UI/UX Design', 'Bare Metal Deployment', 'Other'];
+const serviceOptions = [
+  'Custom Web App Development',
+  'Mobile App Development',
+  'AI Integration & Automation',
+  'UI/UX Design',
+  'Cloud / DevOps & Hosting',
+  'Security & Code Review',
+  'Workflow Automation',
+  'Other',
+];
 const infraOptions = ['Cloud (AWS / GCP / Azure)', 'Bare Metal / Self-Hosted', 'Hybrid', 'Not sure yet'];
 
 const contactItems = [
@@ -25,6 +35,10 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
   const formRef = useRef<HTMLFormElement>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const iconBoxBg = isLight ? '#ffffff' : '#131313';
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -68,18 +82,18 @@ export default function Contact() {
     <Box
       component="section"
       id="contact"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
     >
       <SectionLabel>Get In Touch</SectionLabel>
       <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, mb: 6 }}>
-        Ready to Build Something<br />That Lasts?
+        Tell Us Your Problem.<br />We&apos;ll Tell You How to Solve It.
       </Typography>
 
       <Grid container spacing={{ xs: 6, md: 10 }}>
         {/* Left */}
         <Grid item xs={12} md={5}>
           <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8, fontWeight: 300, mb: 4 }}>
-            Tell us about your project and we'll schedule a discovery call. No commitment — just a real conversation about what you're building and how we can help.
+            Describe your problem and we&apos;ll schedule a free problem-solving session. No commitment — just a real conversation about what you&apos;re trying to solve and whether we&apos;re the right team to solve it.
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
             {contactItems.map((c) => (
@@ -89,7 +103,8 @@ export default function Contact() {
                     width: 42, height: 42, borderRadius: '10px',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '1.1rem', flexShrink: 0,
-                    background: '#131313', border: '1px solid rgba(255,255,255,0.08)',
+                    background: iconBoxBg,
+                    border: `1px solid ${borderSubtle}`,
                   }}
                 >
                   {c.icon}

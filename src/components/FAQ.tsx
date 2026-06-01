@@ -7,6 +7,7 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
+import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel } from './SectionLabel';
 
 const faqs = [
@@ -46,12 +47,15 @@ const faqs = [
 
 export default function FAQ() {
   const [expanded, setExpanded] = useState<number | false>(false);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
 
   return (
     <Box
       component="section"
       id="faq"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#080808' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f9f8f6' : '#080808' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>FAQ</CenteredSectionLabel>
@@ -72,9 +76,8 @@ export default function FAQ() {
             disableGutters
             elevation={0}
             sx={{
-              background: '#131313',
               border: '1px solid',
-              borderColor: expanded === i ? 'rgba(0,194,203,0.3)' : 'rgba(255,255,255,0.08)',
+              borderColor: expanded === i ? 'rgba(0,194,203,0.3)' : borderSubtle,
               borderRadius: '12px !important',
               overflow: 'hidden',
               transition: 'border-color 0.3s',

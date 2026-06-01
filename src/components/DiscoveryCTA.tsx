@@ -4,15 +4,19 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel } from './SectionLabel';
 
 const pills = [
-  'Free — no commitment',
-  'Full project scoping included',
+  'You leave with a clear scope',
+  'Full cost estimate included',
   'Honest fit assessment',
 ];
 
 export default function DiscoveryCTA() {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
   return (
     <Box
       component="section"
@@ -20,8 +24,9 @@ export default function DiscoveryCTA() {
       sx={{
         py: { xs: 10, md: 16 },
         px: { xs: 2, md: '5vw' },
-        background:
-          'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,194,203,0.07) 0%, transparent 70%), #0e0e0e',
+        background: isLight
+          ? 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,194,203,0.06) 0%, transparent 70%), #f1f0ee'
+          : 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,194,203,0.07) 0%, transparent 70%), #0e0e0e',
         textAlign: 'center',
       }}
     >
@@ -37,7 +42,7 @@ export default function DiscoveryCTA() {
           lineHeight: 1.1,
         }}
       >
-        Start With a{' '}
+        Start With a Free{' '}
         <Box
           component="span"
           sx={{
@@ -46,7 +51,7 @@ export default function DiscoveryCTA() {
             WebkitTextFillColor: 'transparent',
           }}
         >
-          Free Discovery Call.
+          Problem-Solving Session.
         </Box>
       </Typography>
 
@@ -56,14 +61,14 @@ export default function DiscoveryCTA() {
           color: 'text.secondary',
           fontSize: '1.1rem',
           lineHeight: 1.8,
-          maxWidth: 520,
+          maxWidth: 540,
           mx: 'auto',
           mb: 5,
           fontWeight: 400,
         }}
       >
-        30 minutes. No sales deck, no pitch. Tell us about your project — we&apos;ll map out the right
-        approach, scope what it takes to build it properly, and tell you honestly whether we&apos;re the right team.
+        30 minutes. We&apos;ll map out what to build, how long it realistically takes, and what it costs.
+        No commitment. No sales pitch. Just a straight answer to whether we&apos;re the right team for your problem.
       </Typography>
 
       <Stack
@@ -102,7 +107,7 @@ export default function DiscoveryCTA() {
           mb: 2,
         }}
       >
-        Schedule a Discovery Call →
+        Book Your Free Session →
       </Button>
 
       <Box>

@@ -10,7 +10,11 @@ import Drawer from '@mui/material/Drawer';
 import Stack from '@mui/material/Stack';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 import Link from 'next/link';
+import { useTheme } from '@mui/material/styles';
+import { useThemeMode } from '@/theme/ThemeContext';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -23,6 +27,9 @@ const sections = ['about', 'services', 'process', 'projects', 'pricing', 'contac
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const theme = useTheme();
+  const { mode, toggleTheme } = useThemeMode();
+  const isLight = mode === 'light';
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -57,15 +64,17 @@ export default function Navbar() {
     };
   };
 
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+
   return (
     <>
       <AppBar
         position="fixed"
         elevation={0}
         sx={{
-          background: 'rgba(8,8,8,0.8)',
+          background: isLight ? 'rgba(249,248,246,0.85)' : 'rgba(8,8,8,0.8)',
           backdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: `1px solid ${borderSubtle}`,
         }}
       >
         <Toolbar sx={{ px: { xs: 2, md: '5vw' }, justifyContent: 'space-between' }}>
@@ -91,6 +100,14 @@ export default function Navbar() {
                 <Typography sx={linkSx(l.href)}>{l.label}</Typography>
               </Link>
             ))}
+            <IconButton
+              onClick={toggleTheme}
+              size="small"
+              aria-label="Toggle theme"
+              sx={{ color: 'text.secondary', '&:hover': { color: 'text.primary' } }}
+            >
+              {isLight ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
+            </IconButton>
             <Button
               href="#contact"
               variant="contained"
@@ -124,8 +141,8 @@ export default function Navbar() {
         PaperProps={{
           sx: {
             width: 280,
-            background: '#0e0e0e',
-            borderLeft: '1px solid rgba(255,255,255,0.08)',
+            background: isLight ? '#ffffff' : '#0e0e0e',
+            borderLeft: `1px solid ${borderSubtle}`,
             p: 3,
           },
         }}
@@ -143,9 +160,19 @@ export default function Navbar() {
           >
             Altavisor
           </Typography>
-          <IconButton onClick={() => setDrawerOpen(false)} sx={{ color: 'text.secondary' }} aria-label="Close menu">
-            <CloseIcon />
-          </IconButton>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <IconButton
+              onClick={toggleTheme}
+              size="small"
+              aria-label="Toggle theme"
+              sx={{ color: 'text.secondary' }}
+            >
+              {isLight ? <DarkModeIcon fontSize="small" /> : <LightModeIcon fontSize="small" />}
+            </IconButton>
+            <IconButton onClick={() => setDrawerOpen(false)} sx={{ color: 'text.secondary' }} aria-label="Close menu">
+              <CloseIcon />
+            </IconButton>
+          </Box>
         </Box>
 
         <Stack spacing={1}>
@@ -162,7 +189,7 @@ export default function Navbar() {
                   py: 1.5,
                   borderRadius: 2,
                   transition: 'background 0.2s',
-                  '&:hover': { background: 'rgba(255,255,255,0.05)' },
+                  '&:hover': { background: isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)' },
                 }}
               >
                 <Typography sx={{ fontSize: '1rem', fontWeight: 500, color: 'text.primary' }}>

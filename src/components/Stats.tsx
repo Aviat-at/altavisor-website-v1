@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 
 const stats = [
-  { value: 2019, suffix: '', label: 'Delivering Production Software Since' },
-  { value: 100, suffix: '%', label: 'Accuracy with Human Verification' },
-  { value: 2, suffix: ' wks', label: 'First Working Sprint Delivery' },
-  { value: 24, suffix: ' hrs', label: 'First Response Guarantee' },
+  { value: 2019, suffix: '', label: 'Shipping Production Software Since' },
+  { value: 100, suffix: '%', label: 'Accuracy with Human-in-the-Loop Verification' },
+  { value: 2, suffix: ' wks', label: 'To Your First Working Increment' },
+  { value: 24, suffix: ' hrs', label: 'First Response — Guaranteed' },
 ];
 
 function useCountUp(target: number, duration = 1800, triggered: boolean) {
@@ -74,6 +75,10 @@ function StatItem({ value, suffix, label, triggered }: { value: number; suffix: 
 export default function Stats() {
   const ref = useRef<HTMLDivElement>(null);
   const [triggered, setTriggered] = useState(false);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const borderFaint = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
 
   useEffect(() => {
     const el = ref.current;
@@ -95,29 +100,33 @@ export default function Stats() {
     <Box
       ref={ref}
       component="section"
-      sx={{ background: '#0e0e0e', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+      sx={{
+        background: isLight ? '#f1f0ee' : '#0e0e0e',
+        borderTop: `1px solid ${borderFaint}`,
+        borderBottom: `1px solid ${borderFaint}`,
+      }}
     >
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
           '& > *:not(:last-child)': {
-            borderRight: { xs: 'none', md: '1px solid rgba(255,255,255,0.08)' },
+            borderRight: { xs: 'none', md: `1px solid ${borderSubtle}` },
           },
           '& > *:nth-of-type(odd)': {
-            borderRight: { xs: '1px solid rgba(255,255,255,0.08)', md: 'none' },
+            borderRight: { xs: `1px solid ${borderSubtle}`, md: 'none' },
           },
           '& > *:nth-of-type(1), & > *:nth-of-type(2)': {
-            borderBottom: { xs: '1px solid rgba(255,255,255,0.08)', md: 'none' },
+            borderBottom: { xs: `1px solid ${borderSubtle}`, md: 'none' },
           },
           '& > *:nth-of-type(1)': {
-            borderRight: { xs: '1px solid rgba(255,255,255,0.08)', md: '1px solid rgba(255,255,255,0.08)' },
+            borderRight: { xs: `1px solid ${borderSubtle}`, md: `1px solid ${borderSubtle}` },
           },
           '& > *:nth-of-type(2)': {
-            borderRight: { xs: 'none', md: '1px solid rgba(255,255,255,0.08)' },
+            borderRight: { xs: 'none', md: `1px solid ${borderSubtle}` },
           },
           '& > *:nth-of-type(3)': {
-            borderRight: { xs: '1px solid rgba(255,255,255,0.08)', md: '1px solid rgba(255,255,255,0.08)' },
+            borderRight: { xs: `1px solid ${borderSubtle}`, md: `1px solid ${borderSubtle}` },
           },
         }}
       >

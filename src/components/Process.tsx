@@ -6,6 +6,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel, AnimatedSection } from './SectionLabel';
 
 const steps = [
@@ -71,6 +72,12 @@ type Step = typeof steps[number];
 export default function Process() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Step | null>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const cellHover = isLight ? '#f7f6f4' : '#1e1e1e';
+  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
+  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (s: Step) => {
     setSelected(s);
@@ -81,7 +88,7 @@ export default function Process() {
     <Box
       component="section"
       id="process"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>How We Work</CenteredSectionLabel>
@@ -98,8 +105,8 @@ export default function Process() {
           display: 'grid',
           gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(5,1fr)' },
           gap: '1px',
-          background: 'rgba(255,255,255,0.08)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          background: borderSubtle,
+          border: `1px solid ${borderSubtle}`,
           borderRadius: '16px',
           overflow: 'hidden',
         }}
@@ -109,12 +116,13 @@ export default function Process() {
             <Box
               onClick={() => handleOpen(s)}
               sx={{
-                background: '#131313',
+                background: 'background.paper',
+                bgcolor: 'background.paper',
                 p: 3,
                 height: '100%',
                 cursor: 'pointer',
                 transition: 'background 0.3s',
-                '&:hover': { background: '#1e1e1e' },
+                '&:hover': { bgcolor: cellHover },
               }}
             >
               <Typography sx={{ fontSize: '1.6rem', mb: 1.5 }}>{s.icon}</Typography>
@@ -139,8 +147,7 @@ export default function Process() {
         fullWidth
         PaperProps={{
           sx: {
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.1)',
+            border: `1px solid ${borderSubtle}`,
             borderRadius: 3,
             m: { xs: 2, md: 4 },
           },
@@ -148,11 +155,9 @@ export default function Process() {
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Teal top bar */}
             <Box sx={{ height: 4, background: 'linear-gradient(90deg, #00c2cb, #3b82f6)' }} />
 
             <Box sx={{ p: { xs: 3, md: 4 } }}>
-              {/* Header */}
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Box
@@ -190,7 +195,6 @@ export default function Process() {
                 </IconButton>
               </Box>
 
-              {/* Body paragraphs */}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
                 {selected.details.map((para, i) => (
                   <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
@@ -199,11 +203,10 @@ export default function Process() {
                 ))}
               </Box>
 
-              {/* Highlights */}
               <Box
                 sx={{
                   display: 'flex', flexWrap: 'wrap', gap: 1,
-                  pt: 2.5, borderTop: '1px solid rgba(255,255,255,0.08)',
+                  pt: 2.5, borderTop: `1px solid ${borderSubtle}`,
                 }}
               >
                 {selected.highlights.map((h) => (
@@ -212,8 +215,8 @@ export default function Process() {
                     sx={{
                       px: 1.5, py: 0.5, borderRadius: '20px',
                       fontSize: '0.75rem', fontWeight: 500,
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      background: 'rgba(255,255,255,0.04)',
+                      border: `1px solid ${tagBorder}`,
+                      background: tagBg,
                       color: 'text.secondary',
                     }}
                   >

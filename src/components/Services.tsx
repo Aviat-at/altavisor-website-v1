@@ -9,6 +9,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
 
 const services = [
@@ -16,7 +17,7 @@ const services = [
     icon: '💻', tag: 'Development', tagColor: '#a78bfa',
     grad: 'linear-gradient(135deg, #6366f1, #ec4899)',
     title: 'Custom Software Development',
-    desc: "Full-stack web and mobile applications built around your specific problem. From SaaS platforms and ERPs to personal tools — designed and engineered to fit your exact workflow.",
+    desc: "When no existing tool fits your workflow, the right answer is software built specifically for it. We design and build web apps, SaaS platforms, and internal tools from scratch — engineered to your exact requirements, owned entirely by you.",
     checks: ['Web apps, mobile apps, and SaaS platforms', 'Business process software & internal tools', 'Complete delivery from design to production'],
     iconBg: 'rgba(139,92,246,0.15)',
     details: [
@@ -30,7 +31,7 @@ const services = [
     icon: '🤖', tag: 'AI', tagColor: '#00c2cb',
     grad: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
     title: 'AI Integration & Implementation',
-    desc: "We implement AI as a first-class engineering capability — RAG pipelines, MCP servers, local model deployment, intelligent agents, and workflow automation with human verification.",
+    desc: "When you want AI that does real work — not just a chatbot — we implement it properly. RAG pipelines grounded in your actual data. MCP servers giving AI access to your tools. Local models when your data cannot leave your servers.",
     checks: ['RAG systems with hybrid retrieval & re-ranking', 'MCP server development for AI tool access', 'Local AI deployment (Ollama, vLLM) for data privacy'],
     iconBg: 'rgba(0,194,203,0.15)',
     details: [
@@ -44,7 +45,7 @@ const services = [
     icon: '🎨', tag: 'Design', tagColor: '#ec4899',
     grad: 'linear-gradient(135deg, #ec4899, #6366f1)',
     title: 'UI/UX Design',
-    desc: "User interfaces designed from research and built into reusable component systems. Every screen is grounded in how your users actually think and work — not how we assume they do.",
+    desc: "When your software looks like it was built by engineers instead of designed for humans, users stop trusting it. We design interfaces grounded in how your users actually think — from research and wireframes through pixel-perfect implementation.",
     checks: ['User research & information architecture', 'Figma component systems & design tokens', 'Accessible, responsive across all devices'],
     iconBg: 'rgba(236,72,153,0.15)',
     details: [
@@ -58,7 +59,7 @@ const services = [
     icon: '☁️', tag: 'Infrastructure', tagColor: '#f97316',
     grad: 'linear-gradient(135deg, #f97316, #eab308)',
     title: 'Cloud, DevOps & Hosting',
-    desc: "Production infrastructure managed as code — CI/CD pipelines, Docker, Kubernetes, Terraform, and cloud or bare metal hosting. Your application runs reliably under any condition.",
+    desc: "When your application needs to run reliably at 3am with no one watching, infrastructure matters. We set up and fully manage CI/CD pipelines, containerised deployments, and Terraform-managed cloud or bare metal — so your software runs without you thinking about it.",
     checks: ['GitHub Actions CI/CD on every push', 'Docker + Kubernetes or bare metal', 'Terraform infrastructure as code'],
     iconBg: 'rgba(249,115,22,0.15)',
     details: [
@@ -72,7 +73,7 @@ const services = [
     icon: '🔒', tag: 'Security', tagColor: '#10b981',
     grad: 'linear-gradient(135deg, #10b981, #06b6d4)',
     title: 'Security, Code Review & Documentation',
-    desc: "Every project ships secure, reviewed to industry standards, and fully documented. Security is a property of how we build — not an audit we run at the end.",
+    desc: "When security is an afterthought, it becomes an incident. We build it in from day one — automated scanning and human review on every pull request, encrypted secrets, least-privilege access — and deliver complete documentation so your team always understands what they own.",
     checks: ['SAST scanning & dependency auditing on every PR', 'Human engineer review on every critical path', 'Complete API docs, architecture diagrams & runbooks'],
     iconBg: 'rgba(16,185,129,0.15)',
     details: [
@@ -86,7 +87,7 @@ const services = [
     icon: '📱', tag: 'Mobile', tagColor: '#7c3aed',
     grad: 'linear-gradient(135deg, #7c3aed, #6366f1)',
     title: 'Mobile App Development',
-    desc: "Cross-platform mobile applications for iOS and Android built with React Native. Shared codebase, native performance, and full integration with your backend and AI services.",
+    desc: "When your business problem needs to be in your users' pockets — not just their browser — we build it. iOS and Android from a single React Native codebase, with native device features, offline sync, and push notifications, fully integrated with your backend.",
     checks: ['iOS & Android from a single codebase', 'Native device features (camera, notifications, biometrics)', 'Deep integration with your web app backend'],
     iconBg: 'rgba(124,58,237,0.15)',
     details: [
@@ -103,6 +104,12 @@ type Service = typeof services[number];
 export default function Services() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Service | null>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const borderHover = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)';
+  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
+  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (s: Service) => {
     setSelected(s);
@@ -113,17 +120,17 @@ export default function Services() {
     <Box
       component="section"
       id="services"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#080808' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f9f8f6' : '#080808' }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 3 }}>
         <Box>
           <SectionLabel>What We Deliver</SectionLabel>
           <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' } }}>
-            Full-Service Development,<br />End-to-End Delivery.
+            What We Build,<br />And What It Solves.
           </Typography>
         </Box>
         <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.75, maxWidth: 360, fontWeight: 300 }}>
-          From custom web and mobile applications to AI integration, cloud infrastructure, and security — every service needed to take a software idea from concept to production.
+          Every service exists to solve a specific type of problem. Click any card to see exactly how we approach it.
         </Typography>
       </Box>
 
@@ -135,14 +142,13 @@ export default function Services() {
                 onClick={() => handleOpen(s)}
                 sx={{
                   height: '100%',
-                  background: '#131313',
                   overflow: 'hidden',
                   position: 'relative',
                   cursor: 'pointer',
                   transition: 'transform 0.3s, border-color 0.3s, box-shadow 0.3s',
                   '&:hover': {
                     transform: 'translateY(-4px)',
-                    borderColor: 'rgba(255,255,255,0.18)',
+                    borderColor: borderHover,
                     boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
                   },
                   '&::after': {
@@ -185,7 +191,7 @@ export default function Services() {
                       width: 52, height: 52, borderRadius: '12px',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '1.5rem', flexShrink: 0, background: s.iconBg,
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      border: `1px solid ${borderSubtle}`,
                     }}
                   >
                     {s.icon}
@@ -205,8 +211,7 @@ export default function Services() {
         fullWidth
         PaperProps={{
           sx: {
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.1)',
+            border: `1px solid ${borderSubtle}`,
             borderRadius: 3,
             m: { xs: 2, md: 4 },
           },
@@ -214,11 +219,9 @@ export default function Services() {
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Gradient top bar */}
             <Box sx={{ height: 4, background: selected.grad }} />
 
             <Box sx={{ p: { xs: 3, md: 4 } }}>
-              {/* Header */}
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Box
@@ -226,7 +229,7 @@ export default function Services() {
                       width: 48, height: 48, borderRadius: '12px',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '1.4rem', background: selected.iconBg,
-                      border: '1px solid rgba(255,255,255,0.08)', flexShrink: 0,
+                      border: `1px solid ${borderSubtle}`, flexShrink: 0,
                     }}
                   >
                     {selected.icon}
@@ -255,7 +258,6 @@ export default function Services() {
                 </IconButton>
               </Box>
 
-              {/* Body paragraphs */}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
                 {selected.details.map((para, i) => (
                   <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
@@ -264,14 +266,13 @@ export default function Services() {
                 ))}
               </Box>
 
-              {/* Highlights */}
               <Box
                 sx={{
                   display: 'flex',
                   flexWrap: 'wrap',
                   gap: 1,
                   pt: 2.5,
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                  borderTop: `1px solid ${borderSubtle}`,
                 }}
               >
                 {selected.highlights.map((h) => (
@@ -282,8 +283,8 @@ export default function Services() {
                       borderRadius: '20px',
                       fontSize: '0.75rem',
                       fontWeight: 500,
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      background: 'rgba(255,255,255,0.04)',
+                      border: `1px solid ${tagBorder}`,
+                      background: tagBg,
                       color: 'text.secondary',
                     }}
                   >

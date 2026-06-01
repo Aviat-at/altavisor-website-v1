@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${syne.variable} ${instrumentSans.variable}`}>
-      <body style={{ margin: 0, background: '#080808' }}>
+      <body style={{ margin: 0 }}>
         <ThemeRegistry>{children}</ThemeRegistry>
       </body>
     </html>

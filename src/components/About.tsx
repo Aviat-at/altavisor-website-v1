@@ -9,6 +9,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
 
 const values = [
@@ -46,7 +47,7 @@ const values = [
       "AI is also how we raise the quality bar on everything else we deliver. Code review with AI-assisted static analysis plus human verification. Automated documentation generation. Intelligent test coverage analysis. The same AI capabilities we build for clients, we use in our own delivery process.",
       "We don't add AI because it's fashionable. We recommend it when it solves a real problem — and we tell you honestly when a simpler solution is the right answer. A well-designed query beats a RAG system for structured lookups. A reliable webhook beats an AI agent for deterministic workflows.",
     ],
-    highlights: ['RAG · MCP · Local AI · Agents', 'AI in delivery, not just the product', 'Honest recommendation — not AI for AI\'s sake'],
+    highlights: ['RAG · MCP · Local AI · Agents', 'AI in delivery, not just the product', "Honest recommendation — not AI for AI's sake"],
   },
   {
     num: '04',
@@ -79,6 +80,13 @@ type Value = typeof values[number];
 export default function About() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Value | null>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const borderHover = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
+  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
+  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
+  const watermark = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
 
   const handleOpen = (v: Value) => {
     setSelected(v);
@@ -89,13 +97,13 @@ export default function About() {
     <Box
       component="section"
       id="about"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
     >
       <Grid container spacing={6} alignItems="center" sx={{ mb: 6 }}>
         <Grid item xs={12} md={6}>
           <Typography variant="h6" sx={{ color: '#3b82f6' }}>Who We Are</Typography>
           <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' } }}>
-            Full-Lifecycle Software.<br />Built for Your Problem.
+            We Don&apos;t Ship Templates.<br />We Build What Your Business Actually Needs.
           </Typography>
         </Grid>
         <Grid item xs={12} md={6}>
@@ -116,14 +124,13 @@ export default function About() {
                 onClick={() => handleOpen(v)}
                 sx={{
                   height: '100%',
-                  background: '#131313',
                   position: 'relative',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   transition: 'transform 0.3s, border-color 0.3s, box-shadow 0.3s',
                   '&:hover': {
                     transform: 'translateY(-5px)',
-                    borderColor: 'rgba(255,255,255,0.2)',
+                    borderColor: borderHover,
                     boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
                   },
                   '&::after': {
@@ -134,7 +141,7 @@ export default function About() {
                     fontFamily: 'var(--font-syne), "Syne", sans-serif',
                     fontSize: '3.5rem',
                     fontWeight: 800,
-                    color: 'rgba(255,255,255,0.04)',
+                    color: watermark,
                     lineHeight: 1,
                     pointerEvents: 'none',
                   },
@@ -174,8 +181,7 @@ export default function About() {
         fullWidth
         PaperProps={{
           sx: {
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.1)',
+            border: `1px solid ${borderSubtle}`,
             borderRadius: 3,
             m: { xs: 2, md: 4 },
           },
@@ -183,11 +189,9 @@ export default function About() {
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Gradient top bar */}
             <Box sx={{ height: 4, background: selected.grad }} />
 
             <Box sx={{ p: { xs: 3, md: 4 } }}>
-              {/* Header */}
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
                 <Box>
                   <Typography
@@ -215,7 +219,6 @@ export default function About() {
                 </IconButton>
               </Box>
 
-              {/* Body paragraphs */}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
                 {selected.details.map((para, i) => (
                   <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
@@ -224,14 +227,13 @@ export default function About() {
                 ))}
               </Box>
 
-              {/* Highlights */}
               <Box
                 sx={{
                   display: 'flex',
                   flexWrap: 'wrap',
                   gap: 1,
                   pt: 2.5,
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                  borderTop: `1px solid ${borderSubtle}`,
                 }}
               >
                 {selected.highlights.map((h) => (
@@ -243,8 +245,8 @@ export default function About() {
                       borderRadius: '20px',
                       fontSize: '0.75rem',
                       fontWeight: 500,
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      background: 'rgba(255,255,255,0.04)',
+                      border: `1px solid ${tagBorder}`,
+                      background: tagBg,
                       color: 'text.secondary',
                     }}
                   >

@@ -1,17 +1,22 @@
+'use client';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import Link from 'next/link';
+import { useTheme } from '@mui/material/styles';
 
 const links = ['Services', 'Work', 'Contact'];
 
 export default function Footer() {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
   return (
     <Box
       component="footer"
       sx={{
-        background: '#080808',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
+        background: isLight ? '#f9f8f6' : '#080808',
+        borderTop: `1px solid ${isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)'}`,
         px: { xs: 2, md: '5vw' },
         py: 4,
         display: 'flex',

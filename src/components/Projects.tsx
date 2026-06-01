@@ -10,6 +10,7 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
 
 const projects = [
@@ -19,6 +20,7 @@ const projects = [
     cat: 'ERP · SaaS Platform', catColor: '#00c2cb',
     title: 'Workwise ERP',
     desc: 'Full-stack workforce and job management ERP for the printing industry. Multi-tenant, JWT auth, Stripe billing, and real-time dashboards.',
+    outcome: 'Cut job dispatch time in half · Multi-tenant · Live in production',
     tags: ['Django', 'React', 'PostgreSQL', 'Docker', 'Celery'],
     details: {
       summary: 'A production-grade multi-tenant SaaS ERP built for printing and manufacturing operations — handling job dispatch, workforce scheduling, billing, and live dashboards in a single unified system.',
@@ -40,6 +42,7 @@ const projects = [
     cat: 'AI · Web App', catColor: '#a78bfa',
     title: 'MTR Validation System',
     desc: 'AI-powered document validation platform that automates extraction and verification of material compliance documents against ASTM/ASME chemical composition standards.',
+    outcome: 'Hours of manual review → minutes per document · 264 validation rules · Any document format',
     tags: ['Python', 'Django', 'Next.js', 'Claude API', 'Docker'],
     details: {
       summary: 'Replaces manual QA effort for material compliance review. Accepts any MTR, Inspection Certificate, Mill Certificate, or Certificate of Compliance — extracts chemistry data using Claude Vision, then validates each element against loaded ASTM/ASME standards with a PASS/FAIL score per element.',
@@ -65,6 +68,7 @@ const projects = [
     cat: 'ERP · Legacy System', catColor: '#10b981',
     title: 'Print Shop ERP (2019)',
     desc: 'PHP-based production ERP built for a digital printing company. Running live in production for 5+ years with job tracking and billing.',
+    outcome: '5+ years continuous uptime · Zero major incidents · Full job lifecycle tracked',
     tags: ['PHP', 'MySQL', 'Bootstrap', 'Production'],
     details: {
       summary: 'A custom-built production ERP for a digital printing company, live and actively used since 2019. Built before the Altavisor brand — this is the project that proved the team could ship and maintain real production software.',
@@ -87,6 +91,14 @@ type Project = typeof projects[number];
 export default function Projects() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const borderHover = isLight ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.15)';
+  const tagBg = isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
+  const tagBorder = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const stackTagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
+  const stackTagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (p: Project) => {
     setSelected(p);
@@ -97,20 +109,20 @@ export default function Projects() {
     <Box
       component="section"
       id="projects"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#080808' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f9f8f6' : '#080808' }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
         <Box>
           <SectionLabel>Featured Work</SectionLabel>
           <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' } }}>
-            AI-Powered Apps,<br />Proven in Production.
+            Real Problems Solved.<br />Production Systems Running.
           </Typography>
         </Box>
         <Button
           href="#contact"
           variant="outlined"
           sx={{
-            borderColor: 'rgba(255,255,255,0.15)',
+            borderColor: borderHover,
             color: 'text.primary',
             fontSize: '0.85rem',
             '&:hover': { borderColor: '#00c2cb', color: '#00c2cb' },
@@ -128,17 +140,17 @@ export default function Projects() {
                 onClick={() => handleOpen(p)}
                 sx={{
                   height: '100%',
-                  background: '#131313',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s',
                   '&:hover': {
                     transform: 'translateY(-6px)',
                     boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
-                    borderColor: 'rgba(255,255,255,0.15)',
+                    borderColor: borderHover,
                   },
                 }}
               >
+                {/* Dark gradient banner — kept dark intentionally as decorative project imagery */}
                 <Box
                   sx={{
                     height: 160,
@@ -149,7 +161,6 @@ export default function Projects() {
                   }}
                 >
                   {p.icon}
-                  {/* Live status badge */}
                   <Box
                     sx={{
                       position: 'absolute', top: 10, right: 10,
@@ -169,15 +180,19 @@ export default function Projects() {
                     {p.cat}
                   </Typography>
                   <Typography variant="h5" sx={{ fontSize: '1.1rem', mb: 0.75 }}>{p.title}</Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, fontSize: '0.83rem', mb: 1.5 }}>{p.desc}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, fontSize: '0.83rem', mb: 1.25 }}>{p.desc}</Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 1.25 }}>
+                    <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>✓</Typography>
+                    <Typography sx={{ fontSize: '0.75rem', color: '#00c2cb', fontWeight: 500, lineHeight: 1.5 }}>{p.outcome}</Typography>
+                  </Box>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5 }}>
                     {p.tags.map((t) => (
                       <Box
                         key={t}
                         sx={{
                           fontSize: '0.68rem', px: 1, py: 0.4,
-                          background: 'rgba(255,255,255,0.06)',
-                          border: '1px solid rgba(255,255,255,0.08)',
+                          background: tagBg,
+                          border: `1px solid ${tagBorder}`,
                           borderRadius: '20px', color: 'text.secondary',
                         }}
                       >
@@ -203,8 +218,7 @@ export default function Projects() {
         fullWidth
         PaperProps={{
           sx: {
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.1)',
+            border: `1px solid ${borderSubtle}`,
             borderRadius: 3,
             m: { xs: 2, md: 4 },
           },
@@ -212,7 +226,7 @@ export default function Projects() {
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Project banner */}
+            {/* Dark gradient banner — intentionally dark as project imagery */}
             <Box
               sx={{
                 height: 120,
@@ -238,7 +252,6 @@ export default function Projects() {
             </Box>
 
             <Box sx={{ p: { xs: 3, md: 4 } }}>
-              {/* Header */}
               <Box sx={{ mb: 2.5 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
                   <Typography sx={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, color: selected.catColor }}>
@@ -264,7 +277,6 @@ export default function Projects() {
                 </Typography>
               </Box>
 
-              {/* Features */}
               <Typography sx={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'text.secondary', mb: 1.25 }}>
                 Key Features
               </Typography>
@@ -277,8 +289,7 @@ export default function Projects() {
                 ))}
               </Box>
 
-              {/* Stack */}
-              <Box sx={{ pt: 2.5, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+              <Box sx={{ pt: 2.5, borderTop: `1px solid ${borderSubtle}` }}>
                 <Typography sx={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'text.secondary', mb: 1.25 }}>
                   Tech Stack
                 </Typography>
@@ -289,8 +300,8 @@ export default function Projects() {
                       sx={{
                         px: 1.5, py: 0.4, borderRadius: '20px',
                         fontSize: '0.75rem', fontWeight: 500,
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        background: 'rgba(255,255,255,0.04)',
+                        border: `1px solid ${stackTagBorder}`,
+                        background: stackTagBg,
                         color: 'text.secondary',
                       }}
                     >
