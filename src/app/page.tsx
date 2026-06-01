@@ -11,13 +11,11 @@ import DiscoveryCTA from '@/components/DiscoveryCTA';
 import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import MouseParticleField from '@/components/MouseParticleField';
 
 export default function Home() {
   return (
     <main>
       <Navbar />
-      <MouseParticleField />
       <Hero />
       <Stats />
       <ProblemSolution />

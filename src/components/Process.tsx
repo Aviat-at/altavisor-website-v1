@@ -4,10 +4,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel, AnimatedSection } from './SectionLabel';
+import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const steps = [
   {
@@ -76,8 +75,6 @@ export default function Process() {
   const isLight = theme.palette.mode === 'light';
   const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
   const cellHover = isLight ? '#f7f6f4' : '#1e1e1e';
-  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
-  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (s: Step) => {
     setSelected(s);
@@ -126,12 +123,12 @@ export default function Process() {
               }}
             >
               <Typography sx={{ fontSize: '1.6rem', mb: 1.5 }}>{s.icon}</Typography>
-              <Typography sx={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.1em', color: '#00c2cb', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
+              <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.1em', color: '#00c2cb', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
                 {s.num}
               </Typography>
               <Typography variant="h6" sx={{ fontSize: '1rem', mb: 1, lineHeight: 1.3 }}>{s.title}</Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65, fontSize: '0.8rem', mb: 1.5 }}>{s.desc}</Typography>
-              <Typography sx={{ fontSize: '0.72rem', color: '#00c2cb', fontWeight: 600, letterSpacing: '0.04em' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.94rem', mb: 1.5 }}>{s.desc}</Typography>
+              <Typography sx={{ fontSize: '0.86rem', color: '#00c2cb', fontWeight: 700, letterSpacing: '0.04em' }}>
                 Learn more →
               </Typography>
             </Box>
@@ -143,22 +140,16 @@ export default function Process() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            border: `1px solid ${borderSubtle}`,
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
             <Box sx={{ height: 4, background: 'linear-gradient(90deg, #00c2cb, #3b82f6)' }} />
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.8 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Box
                     sx={{
@@ -174,56 +165,23 @@ export default function Process() {
                   <Box>
                     <Typography
                       sx={{
-                        fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.12em',
+                        fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.12em',
                         color: '#00c2cb', mb: 0.4,
                         fontFamily: 'var(--font-syne), "Syne", sans-serif',
                       }}
                     >
                       Step {selected.num}
                     </Typography>
-                    <Typography variant="h4" sx={{ fontSize: { xs: '1.3rem', md: '1.6rem' }, lineHeight: 1.2 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
                       {selected.title}
                     </Typography>
                   </Box>
                 </Box>
-                <IconButton
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  sx={{ color: 'text.secondary', mt: -0.5, mr: -1, flexShrink: 0 }}
-                >
-                  <CloseIcon />
-                </IconButton>
+                <PopupCloseButton onClick={() => setOpen(false)} />
               </Box>
 
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
-                {selected.details.map((para, i) => (
-                  <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
-                    {para}
-                  </Typography>
-                ))}
-              </Box>
-
-              <Box
-                sx={{
-                  display: 'flex', flexWrap: 'wrap', gap: 1,
-                  pt: 2.5, borderTop: `1px solid ${borderSubtle}`,
-                }}
-              >
-                {selected.highlights.map((h) => (
-                  <Box
-                    key={h}
-                    sx={{
-                      px: 1.5, py: 0.5, borderRadius: '20px',
-                      fontSize: '0.75rem', fontWeight: 500,
-                      border: `1px solid ${tagBorder}`,
-                      background: tagBg,
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {h}
-                  </Box>
-                ))}
-              </Box>
+              <PopupReadingBlocks paragraphs={selected.details} />
+              <PopupTags items={selected.highlights} label="Deliverables" />
             </Box>
           </DialogContent>
         )}

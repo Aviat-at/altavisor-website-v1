@@ -1,142 +1,138 @@
 'use client';
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import { useTheme } from '@mui/material/styles';
-import { CenteredSectionLabel, AnimatedSection } from './SectionLabel';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
+import SchemaRoundedIcon from '@mui/icons-material/SchemaRounded';
+import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
+import SectionLabel from './SectionLabel';
+import InfoDialog, { type InfoDialogItem } from './InfoDialog';
 
-const problems = [
+const challenges = [
   {
-    icon: '⚙️',
-    grad: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-    iconBg: 'rgba(6,182,212,0.12)',
-    title: 'Your team is doing manually what software should be doing',
-    problem:
-      'Hours spent on data entry, document processing, compliance checks, report generation, or validation work that follows the same rules every time — but still requires a human to execute it.',
-    solution: 'Workflow Automation · AI Integration · Human-in-the-Loop Verification',
+    icon: <TuneRoundedIcon />,
+    index: '01',
+    title: 'Manual work is slowing down a good team.',
+    desc: 'Replace repeatable data entry, validation, reporting, and operations work with software designed for how your team actually works.',
+    link: 'Workflow automation',
+    eyebrow: 'Workflow automation',
+    details: [
+      'Hours spent on data entry, document processing, compliance checks, report generation, or validation work often follow the same rules every time while still requiring a person to execute them.',
+      'We map the workflow, automate the repeatable steps, and preserve human review where judgment or risk makes it valuable.',
+    ],
+    highlights: ['Workflow automation', 'AI integration', 'Human-in-the-loop verification'],
+    color: '#ef5b42',
+    bg: '#fff2ee',
   },
   {
-    icon: '💻',
-    grad: 'linear-gradient(135deg, #6366f1, #ec4899)',
-    iconBg: 'rgba(99,102,241,0.12)',
-    title: 'No off-the-shelf tool fits your actual workflow',
-    problem:
-      "You've tried adapting your processes to someone else's software. It never quite fits. You end up with workarounds, spreadsheets filling the gaps, and a team frustrated by a tool that wasn't built for them.",
-    solution: 'Custom Web App · Mobile App · ERP · SaaS Platform',
+    icon: <SchemaRoundedIcon />,
+    index: '02',
+    title: 'Every off-the-shelf tool almost fits.',
+    desc: 'Build the internal platform, customer portal, or SaaS product that removes the workarounds and reflects your real business model.',
+    link: 'Custom product engineering',
+    eyebrow: 'Custom software',
+    details: [
+      'Generic products are designed for average workflows. That usually leaves real teams adapting their work to someone else’s assumptions and filling the gaps with spreadsheets.',
+      'We build a product around your terminology, your users, your data model, and the edge cases that make the work specific.',
+    ],
+    highlights: ['Custom web app', 'Mobile app', 'ERP', 'SaaS platform'],
+    color: '#5147d9',
+    bg: '#f0efff',
   },
   {
-    icon: '🧠',
-    grad: 'linear-gradient(135deg, #7c3aed, #3b82f6)',
-    iconBg: 'rgba(124,58,237,0.12)',
-    title: 'You want AI in your product or operations — done properly',
-    problem:
-      "You know AI should be part of what you build or how you operate. But an API call wrapped in a route handler isn't the same as AI that works reliably, stays grounded in your data, and doesn't expose your business to new risks.",
-    solution: 'RAG Pipelines · MCP Servers · Local AI Deployment · Intelligent Agents',
+    icon: <AutoAwesomeRoundedIcon />,
+    index: '03',
+    title: 'AI should do useful work, not just demo well.',
+    desc: 'Put grounded AI into production with retrieval, structured tools, privacy-aware deployment, and human review where it matters.',
+    link: 'Applied AI systems',
+    eyebrow: 'Applied AI',
+    details: [
+      'A thin API wrapper is not the same as an AI system that stays grounded in your data, protects sensitive information, and behaves predictably in production.',
+      'We design the retrieval pipeline, tool access, permissions, model strategy, and review path so AI can do useful work with appropriate controls.',
+    ],
+    highlights: ['RAG pipelines', 'MCP servers', 'Local AI deployment', 'Intelligent agents'],
+    color: '#1f9277',
+    bg: '#eaf8f1',
   },
 ];
 
 export default function ProblemSolution() {
-  const theme = useTheme();
-  const isLight = theme.palette.mode === 'light';
-  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
-  const borderHover = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)';
+  const [selected, setSelected] = useState<InfoDialogItem | null>(null);
 
   return (
-    <Box
-      component="section"
-      id="who-we-help"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f9f8f6' : '#080808' }}
-    >
-      <Box sx={{ textAlign: 'center', mb: 6 }}>
-        <CenteredSectionLabel>Who We Help</CenteredSectionLabel>
-        <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' }, mb: 1.5 }}>
-          If Your Business Has One of<br />These Problems, We Can Help.
-        </Typography>
-        <Typography
-          variant="body1"
-          sx={{ color: 'text.secondary', fontWeight: 300, maxWidth: 520, mx: 'auto' }}
-        >
-          We don&apos;t try to be the right team for everyone. We are the right team for these specific problems.
+    <>
+    <Box component="section" id="who-we-help" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 9, md: 15 }, background: 'var(--av-bg)' }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.9fr 1.1fr' }, gap: { xs: 3, md: 8 }, alignItems: 'end', mb: 6 }}>
+        <Box>
+          <SectionLabel>Where we create leverage</SectionLabel>
+          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: { xs: '2.65rem', md: '4.6rem' }, lineHeight: 0.98 }}>
+            Start with the real problem.
+          </Typography>
+        </Box>
+        <Typography sx={{ color: 'var(--av-text)', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.75, maxWidth: 620 }}>
+          Good software is not a pile of features. It is a sharper way to run the work, a better experience for the people using it, and a system your team can trust after launch.
         </Typography>
       </Box>
 
-      <Grid container spacing={2}>
-        {problems.map((p, i) => (
-          <Grid item xs={12} md={4} key={p.title}>
-            <AnimatedSection delay={i * 80}>
-              <Card
-                sx={{
-                  height: '100%',
-                  overflow: 'hidden',
-                  transition: 'transform 0.3s, border-color 0.3s, box-shadow 0.3s',
-                  '&:hover': {
-                    transform: 'translateY(-4px)',
-                    borderColor: borderHover,
-                    boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
-                  },
-                }}
-              >
-                <Box sx={{ height: 3, background: p.grad }} />
-                <CardContent sx={{ p: 3 }}>
-                  <Box
-                    sx={{
-                      width: 48, height: 48, borderRadius: '12px',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: '1.4rem', mb: 2,
-                      background: p.iconBg,
-                      border: `1px solid ${borderSubtle}`,
-                    }}
-                  >
-                    {p.icon}
-                  </Box>
-                  <Typography variant="h5" sx={{ fontSize: '1.05rem', mb: 1.5, lineHeight: 1.35 }}>
-                    {p.title}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ color: 'text.secondary', lineHeight: 1.75, mb: 2.5, fontSize: '0.875rem' }}
-                  >
-                    {p.problem}
-                  </Typography>
-                  <Box sx={{ pt: 2, borderTop: `1px solid ${borderSubtle}` }}>
-                    <Typography
-                      sx={{
-                        fontSize: '0.68rem', textTransform: 'uppercase',
-                        letterSpacing: '0.1em', color: '#00c2cb', fontWeight: 600, mb: 0.75,
-                      }}
-                    >
-                      How we solve it
-                    </Typography>
-                    <Typography sx={{ fontSize: '0.8rem', color: 'text.secondary', lineHeight: 1.6 }}>
-                      {p.solution}
-                    </Typography>
-                  </Box>
-                </CardContent>
-              </Card>
-            </AnimatedSection>
-          </Grid>
-        ))}
-      </Grid>
-
-      <Box sx={{ textAlign: 'center', mt: 5 }}>
-        <Typography sx={{ fontSize: '0.9rem', color: 'text.secondary' }}>
-          Not sure which applies to you?{' '}
-          <Typography
-            component="a"
-            href="#contact"
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
+        {challenges.map((challenge) => (
+          <Box
+            key={challenge.index}
+            onClick={() => setSelected({
+              eyebrow: challenge.eyebrow,
+              title: challenge.title,
+              summary: challenge.desc,
+              details: challenge.details,
+              highlights: challenge.highlights,
+              icon: challenge.icon,
+              accent: challenge.color,
+            })}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                setSelected({
+                  eyebrow: challenge.eyebrow,
+                  title: challenge.title,
+                  summary: challenge.desc,
+                  details: challenge.details,
+                  highlights: challenge.highlights,
+                  icon: challenge.icon,
+                  accent: challenge.color,
+                });
+              }
+            }}
             sx={{
-              color: '#00c2cb', fontWeight: 600, fontSize: '0.9rem',
-              textDecoration: 'underline', textUnderlineOffset: 3,
-              transition: 'opacity 0.2s',
-              '&:hover': { opacity: 0.8 },
+              p: { xs: 3, md: 3.5 },
+              minHeight: 330,
+              display: 'flex',
+              flexDirection: 'column',
+              borderRadius: '22px',
+              cursor: 'pointer',
+              background: 'var(--av-paper)',
+              border: '1px solid var(--av-line)',
+              transition: 'transform 220ms ease, box-shadow 220ms ease',
+              '&:hover': { transform: 'translateY(-7px)', boxShadow: '0 22px 45px var(--av-shadow)' },
             }}
           >
-            Tell us about your problem — we&apos;ll figure it out together.
-          </Typography>
-        </Typography>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
+              <Box sx={{ width: 48, height: 48, display: 'grid', placeItems: 'center', borderRadius: '15px', color: challenge.color, background: challenge.bg }}>
+                {challenge.icon}
+              </Box>
+              <Typography sx={{ color: '#89938f', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.12em' }}>{challenge.index}</Typography>
+            </Box>
+            <Typography variant="h5" sx={{ color: 'var(--av-ink)', fontSize: '1.35rem', lineHeight: 1.24, mb: 1.5 }}>{challenge.title}</Typography>
+            <Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', lineHeight: 1.75, mb: 3 }}>{challenge.desc}</Typography>
+            <Box sx={{ mt: 'auto', display: 'flex', alignItems: 'center', gap: 0.5, color: challenge.color }}>
+              <Typography sx={{ fontSize: '0.9rem', fontWeight: 700 }}>{challenge.link}</Typography>
+              <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+            </Box>
+          </Box>
+        ))}
       </Box>
     </Box>
+    <InfoDialog item={selected} open={Boolean(selected)} onClose={() => setSelected(null)} />
+    </>
   );
 }

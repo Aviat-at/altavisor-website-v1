@@ -7,10 +7,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
+import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const services = [
   {
@@ -108,8 +107,6 @@ export default function Services() {
   const isLight = theme.palette.mode === 'light';
   const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
   const borderHover = isLight ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)';
-  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
-  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (s: Service) => {
     setSelected(s);
@@ -165,7 +162,7 @@ export default function Services() {
               >
                 <CardContent sx={{ p: 3, display: 'flex', gap: 2.5, alignItems: 'flex-start' }}>
                   <Box sx={{ flex: 1 }}>
-                    <Typography sx={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, color: s.tagColor, mb: 0.75 }}>
+                    <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: s.tagColor, mb: 0.75 }}>
                       {s.tag}
                     </Typography>
                     <Typography variant="h5" sx={{ fontSize: '1.25rem', mb: 1 }}>{s.title}</Typography>
@@ -173,12 +170,12 @@ export default function Services() {
                     {s.checks.map((c) => (
                       <Box key={c} sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.5 }}>
                         <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.9rem' }}>✓</Typography>
-                        <Typography sx={{ fontSize: '0.8rem', color: 'text.secondary' }}>{c}</Typography>
+                        <Typography sx={{ fontSize: '0.92rem', color: 'text.secondary' }}>{c}</Typography>
                       </Box>
                     ))}
                     <Typography
                       sx={{
-                        display: 'inline-block', mt: 1.5, fontSize: '0.8rem',
+                        display: 'inline-block', mt: 1.5, fontSize: '0.9rem',
                         color: '#00c2cb', fontWeight: 600,
                         letterSpacing: '0.04em',
                       }}
@@ -207,22 +204,16 @@ export default function Services() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            border: `1px solid ${borderSubtle}`,
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
             <Box sx={{ height: 4, background: selected.grad }} />
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.8 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Box
                     sx={{
@@ -237,61 +228,23 @@ export default function Services() {
                   <Box>
                     <Typography
                       sx={{
-                        fontSize: '0.68rem', textTransform: 'uppercase',
+                        fontSize: '0.78rem', textTransform: 'uppercase',
                         letterSpacing: '0.12em', fontWeight: 600,
                         color: selected.tagColor, mb: 0.4,
                       }}
                     >
                       {selected.tag}
                     </Typography>
-                    <Typography variant="h4" sx={{ fontSize: { xs: '1.3rem', md: '1.6rem' }, lineHeight: 1.2 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
                       {selected.title}
                     </Typography>
                   </Box>
                 </Box>
-                <IconButton
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  sx={{ color: 'text.secondary', mt: -0.5, mr: -1, flexShrink: 0 }}
-                >
-                  <CloseIcon />
-                </IconButton>
+                <PopupCloseButton onClick={() => setOpen(false)} />
               </Box>
 
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
-                {selected.details.map((para, i) => (
-                  <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
-                    {para}
-                  </Typography>
-                ))}
-              </Box>
-
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 1,
-                  pt: 2.5,
-                  borderTop: `1px solid ${borderSubtle}`,
-                }}
-              >
-                {selected.highlights.map((h) => (
-                  <Box
-                    key={h}
-                    sx={{
-                      px: 1.5, py: 0.5,
-                      borderRadius: '20px',
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
-                      border: `1px solid ${tagBorder}`,
-                      background: tagBg,
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {h}
-                  </Box>
-                ))}
-              </Box>
+              <PopupReadingBlocks paragraphs={selected.details} />
+              <PopupTags items={selected.highlights} label="Capabilities" />
             </Box>
           </DialogContent>
         )}

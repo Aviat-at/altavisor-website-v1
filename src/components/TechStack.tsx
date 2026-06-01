@@ -4,10 +4,9 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel } from './SectionLabel';
+import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const techs = [
   {
@@ -137,8 +136,6 @@ export default function TechStack() {
   const isLight = theme.palette.mode === 'light';
   const sectionBg = isLight ? '#f1f0ee' : '#0e0e0e';
   const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
-  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
-  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (name: string) => {
     const tech = techs.find((t) => t.name === name);
@@ -162,7 +159,7 @@ export default function TechStack() {
         AI-Native. Production-Tested.
       </Typography>
       <Typography
-        sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '0.85rem', mb: 5 }}
+        sx={{ textAlign: 'center', color: 'text.secondary', fontSize: '1rem', mb: 5 }}
       >
         Click any technology to learn how we use it.
       </Typography>
@@ -222,7 +219,7 @@ export default function TechStack() {
               <Typography sx={{ fontSize: '1rem', lineHeight: 1 }}>{tech.icon}</Typography>
               <Typography
                 sx={{
-                  fontSize: '0.85rem',
+                  fontSize: '0.96rem',
                   fontWeight: 500,
                   color: 'text.secondary',
                   letterSpacing: '0.02em',
@@ -239,22 +236,16 @@ export default function TechStack() {
       <Dialog
         open={open}
         onClose={() => { setOpen(false); setPaused(false); }}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            border: `1px solid ${borderSubtle}`,
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
             <Box sx={{ height: 4, background: 'linear-gradient(90deg, #00c2cb, #3b82f6)' }} />
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.8 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Box
                     sx={{
@@ -270,58 +261,26 @@ export default function TechStack() {
                   <Box>
                     <Typography
                       sx={{
-                        fontSize: '0.68rem', textTransform: 'uppercase',
+                        fontSize: '0.78rem', textTransform: 'uppercase',
                         letterSpacing: '0.12em', fontWeight: 600,
                         color: selected.categoryColor, mb: 0.4,
                       }}
                     >
                       {selected.category}
                     </Typography>
-                    <Typography variant="h4" sx={{ fontSize: { xs: '1.4rem', md: '1.7rem' }, lineHeight: 1.15 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.1rem' }, lineHeight: 1.15 }}>
                       {selected.name}
                     </Typography>
-                    <Typography sx={{ fontSize: '0.82rem', color: 'text.secondary', mt: 0.4 }}>
+                    <Typography sx={{ fontSize: '1.02rem', color: 'var(--av-popup-text)', mt: 0.55, lineHeight: 1.55 }}>
                       {selected.summary}
                     </Typography>
                   </Box>
                 </Box>
-                <IconButton
-                  onClick={() => { setOpen(false); setPaused(false); }}
-                  aria-label="Close"
-                  sx={{ color: 'text.secondary', mt: -0.5, mr: -1, flexShrink: 0 }}
-                >
-                  <CloseIcon />
-                </IconButton>
+                <PopupCloseButton onClick={() => { setOpen(false); setPaused(false); }} />
               </Box>
 
-              <Typography
-                variant="body2"
-                sx={{ color: 'text.secondary', lineHeight: 1.9, fontSize: '0.9rem', mb: 3.5 }}
-              >
-                {selected.detail}
-              </Typography>
-
-              <Box
-                sx={{
-                  display: 'flex', flexWrap: 'wrap', gap: 1,
-                  pt: 2.5, borderTop: `1px solid ${borderSubtle}`,
-                }}
-              >
-                {selected.tags.map((tag) => (
-                  <Box
-                    key={tag}
-                    sx={{
-                      px: 1.5, py: 0.5, borderRadius: '20px',
-                      fontSize: '0.75rem', fontWeight: 500,
-                      border: `1px solid ${tagBorder}`,
-                      background: tagBg,
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {tag}
-                  </Box>
-                ))}
-              </Box>
+              <PopupReadingBlocks paragraphs={[selected.detail]} />
+              <PopupTags items={selected.tags} label="How we use it" />
             </Box>
           </DialogContent>
         )}

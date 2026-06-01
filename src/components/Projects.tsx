@@ -12,6 +12,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
+import { PopupTags, popupPaperSx } from './PopupContent';
 
 const projects = [
   {
@@ -93,12 +94,9 @@ export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
-  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
   const borderHover = isLight ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.15)';
   const tagBg = isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
   const tagBorder = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
-  const stackTagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
-  const stackTagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
 
   const handleOpen = (p: Project) => {
     setSelected(p);
@@ -124,7 +122,7 @@ export default function Projects() {
           sx={{
             borderColor: borderHover,
             color: 'text.primary',
-            fontSize: '0.85rem',
+            fontSize: '0.96rem',
             '&:hover': { borderColor: '#00c2cb', color: '#00c2cb' },
           }}
         >
@@ -165,7 +163,7 @@ export default function Projects() {
                     sx={{
                       position: 'absolute', top: 10, right: 10,
                       px: 1, py: 0.3, borderRadius: '20px',
-                      fontSize: '0.65rem', fontWeight: 700,
+                      fontSize: '0.76rem', fontWeight: 700,
                       background: 'rgba(0,0,0,0.5)',
                       border: '1px solid rgba(255,255,255,0.15)',
                       color: '#00c2cb', letterSpacing: '0.06em',
@@ -176,21 +174,21 @@ export default function Projects() {
                   </Box>
                 </Box>
                 <CardContent sx={{ p: 2.5 }}>
-                  <Typography sx={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, color: p.catColor, mb: 0.5 }}>
+                  <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: p.catColor, mb: 0.5 }}>
                     {p.cat}
                   </Typography>
                   <Typography variant="h5" sx={{ fontSize: '1.1rem', mb: 0.75 }}>{p.title}</Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6, fontSize: '0.83rem', mb: 1.25 }}>{p.desc}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.96rem', mb: 1.25 }}>{p.desc}</Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 1.25 }}>
                     <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>✓</Typography>
-                    <Typography sx={{ fontSize: '0.75rem', color: '#00c2cb', fontWeight: 500, lineHeight: 1.5 }}>{p.outcome}</Typography>
+                    <Typography sx={{ fontSize: '0.86rem', color: '#00c2cb', fontWeight: 700, lineHeight: 1.55 }}>{p.outcome}</Typography>
                   </Box>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5 }}>
                     {p.tags.map((t) => (
                       <Box
                         key={t}
                         sx={{
-                          fontSize: '0.68rem', px: 1, py: 0.4,
+                          fontSize: '0.8rem', px: 1, py: 0.45,
                           background: tagBg,
                           border: `1px solid ${tagBorder}`,
                           borderRadius: '20px', color: 'text.secondary',
@@ -200,7 +198,7 @@ export default function Projects() {
                       </Box>
                     ))}
                   </Box>
-                  <Typography sx={{ fontSize: '0.75rem', color: '#00c2cb', fontWeight: 600, letterSpacing: '0.04em' }}>
+                  <Typography sx={{ fontSize: '0.88rem', color: '#00c2cb', fontWeight: 700, letterSpacing: '0.04em' }}>
                     View details →
                   </Typography>
                 </CardContent>
@@ -214,15 +212,9 @@ export default function Projects() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            border: `1px solid ${borderSubtle}`,
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
@@ -251,16 +243,16 @@ export default function Projects() {
               </IconButton>
             </Box>
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
               <Box sx={{ mb: 2.5 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography sx={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, color: selected.catColor }}>
+                  <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: selected.catColor }}>
                     {selected.cat}
                   </Typography>
                   <Box
                     sx={{
                       px: 1.25, py: 0.3, borderRadius: '20px',
-                      fontSize: '0.65rem', fontWeight: 700,
+                      fontSize: '0.76rem', fontWeight: 700,
                       border: '1px solid rgba(0,194,203,0.3)',
                       color: '#00c2cb', letterSpacing: '0.06em',
                       textTransform: 'uppercase',
@@ -269,47 +261,29 @@ export default function Projects() {
                     {selected.details.status}
                   </Box>
                 </Box>
-                <Typography variant="h4" sx={{ fontSize: { xs: '1.3rem', md: '1.6rem' }, lineHeight: 1.2, mb: 1.5 }}>
+                <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15, mb: 1.5 }}>
                   {selected.title}
                 </Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.8, fontSize: '0.9rem' }}>
-                  {selected.details.summary}
-                </Typography>
+                <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid var(--av-popup-line)', background: 'var(--av-popup-panel)' }}>
+                  <Typography sx={{ color: 'var(--av-popup-text)', lineHeight: 1.8, fontSize: { xs: '1rem', sm: '1.08rem' } }}>
+                    {selected.details.summary}
+                  </Typography>
+                </Box>
               </Box>
 
-              <Typography sx={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'text.secondary', mb: 1.25 }}>
+              <Typography sx={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 800, color: 'var(--av-ink)', mb: 1.25 }}>
                 Key Features
               </Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, mb: 3 }}>
+              <Box sx={{ display: 'grid', gap: 0.8, mb: 1 }}>
                 {selected.details.features.map((f) => (
-                  <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                    <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0, mt: '1px' }}>✓</Typography>
-                    <Typography sx={{ fontSize: '0.83rem', color: 'text.secondary', lineHeight: 1.6 }}>{f}</Typography>
+                  <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, p: 1.4, borderRadius: '12px', background: 'var(--av-popup-panel)' }}>
+                    <Typography sx={{ color: '#1f9277', fontWeight: 800, fontSize: '1rem', flexShrink: 0, mt: '1px' }}>✓</Typography>
+                    <Typography sx={{ fontSize: '1rem', color: 'var(--av-popup-text)', lineHeight: 1.65 }}>{f}</Typography>
                   </Box>
                 ))}
               </Box>
 
-              <Box sx={{ pt: 2.5, borderTop: `1px solid ${borderSubtle}` }}>
-                <Typography sx={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: 'text.secondary', mb: 1.25 }}>
-                  Tech Stack
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
-                  {selected.details.stack.map((t) => (
-                    <Box
-                      key={t}
-                      sx={{
-                        px: 1.5, py: 0.4, borderRadius: '20px',
-                        fontSize: '0.75rem', fontWeight: 500,
-                        border: `1px solid ${stackTagBorder}`,
-                        background: stackTagBg,
-                        color: 'text.secondary',
-                      }}
-                    >
-                      {t}
-                    </Box>
-                  ))}
-                </Box>
-              </Box>
+              <PopupTags items={selected.details.stack} label="Tech stack" />
             </Box>
           </DialogContent>
         )}

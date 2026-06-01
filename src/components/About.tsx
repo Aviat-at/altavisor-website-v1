@@ -7,10 +7,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
+import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const values = [
   {
@@ -82,10 +81,7 @@ export default function About() {
   const [selected, setSelected] = useState<Value | null>(null);
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
-  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
   const borderHover = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
-  const tagBg = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
-  const tagBorder = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
   const watermark = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
 
   const handleOpen = (v: Value) => {
@@ -157,7 +153,7 @@ export default function About() {
                   </Typography>
                   <Typography
                     sx={{
-                      fontSize: '0.75rem',
+                      fontSize: '0.88rem',
                       color: '#00c2cb',
                       fontWeight: 600,
                       letterSpacing: '0.06em',
@@ -177,26 +173,20 @@ export default function About() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            border: `1px solid ${borderSubtle}`,
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
             <Box sx={{ height: 4, background: selected.grad }} />
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.8 }}>
                 <Box>
                   <Typography
                     sx={{
-                      fontSize: '0.7rem',
+                      fontSize: '0.8rem',
                       fontWeight: 800,
                       letterSpacing: '0.12em',
                       color: '#00c2cb',
@@ -206,54 +196,15 @@ export default function About() {
                   >
                     {selected.num}
                   </Typography>
-                  <Typography variant="h4" sx={{ fontSize: { xs: '1.4rem', md: '1.75rem' }, lineHeight: 1.2 }}>
+                  <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15 }}>
                     {selected.title}
                   </Typography>
                 </Box>
-                <IconButton
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  sx={{ color: 'text.secondary', mt: -0.5, mr: -1, flexShrink: 0 }}
-                >
-                  <CloseIcon />
-                </IconButton>
+                <PopupCloseButton onClick={() => setOpen(false)} />
               </Box>
 
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
-                {selected.details.map((para, i) => (
-                  <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
-                    {para}
-                  </Typography>
-                ))}
-              </Box>
-
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 1,
-                  pt: 2.5,
-                  borderTop: `1px solid ${borderSubtle}`,
-                }}
-              >
-                {selected.highlights.map((h) => (
-                  <Box
-                    key={h}
-                    sx={{
-                      px: 1.5,
-                      py: 0.5,
-                      borderRadius: '20px',
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
-                      border: `1px solid ${tagBorder}`,
-                      background: tagBg,
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {h}
-                  </Box>
-                ))}
-              </Box>
+              <PopupReadingBlocks paragraphs={selected.details} />
+              <PopupTags items={selected.highlights} label="Why clients value this" />
             </Box>
           </DialogContent>
         )}
