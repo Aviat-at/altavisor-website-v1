@@ -44,7 +44,7 @@ export default function FAQ() {
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.82fr 1.18fr' }, gap: { xs: 4, md: 9 } }}>
         <Box>
           <SectionLabel>FAQ</SectionLabel>
-          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: { xs: '2.65rem', md: '4.4rem' }, lineHeight: 0.98, mb: 2.2 }}>
+          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.4rem)', lineHeight: 0.98, mb: 2.2 }}>
             Straight answers, before we start.
           </Typography>
           <Typography sx={{ color: 'var(--av-text)', fontSize: '1.06rem', lineHeight: 1.75, maxWidth: 470 }}>

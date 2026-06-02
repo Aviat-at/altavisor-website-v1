@@ -93,7 +93,7 @@ export default function About() {
     <Box
       component="section"
       id="about"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
     >
       <Grid container spacing={6} alignItems="center" sx={{ mb: 6 }}>
         <Grid item xs={12} md={6}>
@@ -154,7 +154,7 @@ export default function About() {
                   <Typography
                     sx={{
                       fontSize: '0.88rem',
-                      color: '#00c2cb',
+                      color: 'var(--av-teal)',
                       fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
@@ -189,7 +189,7 @@ export default function About() {
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       letterSpacing: '0.12em',
-                      color: '#00c2cb',
+                      color: 'var(--av-teal)',
                       mb: 0.75,
                       fontFamily: 'var(--font-syne), "Syne", sans-serif',
                     }}

@@ -45,7 +45,7 @@ export default function Testimonials() {
     <Box
       component="section"
       id="testimonials"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>Client Voices</CenteredSectionLabel>

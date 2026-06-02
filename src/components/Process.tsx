@@ -5,12 +5,17 @@ import Typography from '@mui/material/Typography';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import { useTheme } from '@mui/material/styles';
+import TroubleshootRoundedIcon from '@mui/icons-material/TroubleshootRounded';
+import PsychologyRoundedIcon from '@mui/icons-material/PsychologyRounded';
+import BuildRoundedIcon from '@mui/icons-material/BuildRounded';
+import RocketLaunchRoundedIcon from '@mui/icons-material/RocketLaunchRounded';
+import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 import { CenteredSectionLabel, AnimatedSection } from './SectionLabel';
 import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const steps = [
   {
-    icon: '🔍', num: '01',
+    icon: <TroubleshootRoundedIcon sx={{ fontSize: 28 }} />, num: '01',
     title: 'Discovery & AI Scoping',
     desc: "We map your product, your data, and your automation goals. We define which problems need AI and which don't — and scope exactly what to build.",
     details: [
@@ -21,7 +26,7 @@ const steps = [
     highlights: ['60–90 min discovery call', 'AI architecture recommendation', 'Written scope document', 'Security & quality gap analysis'],
   },
   {
-    icon: '🧠', num: '02',
+    icon: <PsychologyRoundedIcon sx={{ fontSize: 28 }} />, num: '02',
     title: 'AI Architecture & Design',
     desc: "We design the AI system — RAG pipeline, MCP server definitions, model selection, vector database schema, and human-in-the-loop workflows.",
     details: [
@@ -32,7 +37,7 @@ const steps = [
     highlights: ['RAG pipeline architecture', 'MCP server interface design', 'Model selection & cost planning', 'Human-in-the-loop workflow design'],
   },
   {
-    icon: '⚙️', num: '03',
+    icon: <BuildRoundedIcon sx={{ fontSize: 28 }} />, num: '03',
     title: 'Build & Review',
     desc: "Two-week sprints with daily updates. AI pipelines, automation workflows, and application code — with human review on every critical path.",
     details: [
@@ -43,7 +48,7 @@ const steps = [
     highlights: ['2-week sprint cycles', 'Live staging demos', 'Continuous security review', 'Shared project board', 'Human review on every PR'],
   },
   {
-    icon: '🚢', num: '04',
+    icon: <RocketLaunchRoundedIcon sx={{ fontSize: 28 }} />, num: '04',
     title: 'Deploy & Secure',
     desc: "Automated pipelines push tested code to production. AI model endpoints, vector databases, and application servers — all hardened and monitored.",
     details: [
@@ -54,7 +59,7 @@ const steps = [
     highlights: ['GitHub Actions CI/CD', 'SAST on every deploy', 'Terraform AI infrastructure', 'Encrypted secrets management', 'Zero-downtime deployments'],
   },
   {
-    icon: '📈', num: '05',
+    icon: <TrendingUpRoundedIcon sx={{ fontSize: 28 }} />, num: '05',
     title: 'Monitor & Optimize',
     desc: "AI cost monitoring, model performance tracking, retrieval quality metrics, and ongoing support as your product and usage grow.",
     details: [
@@ -85,7 +90,7 @@ export default function Process() {
     <Box
       component="section"
       id="process"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f1f0ee' : '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>How We Work</CenteredSectionLabel>
@@ -122,13 +127,13 @@ export default function Process() {
                 '&:hover': { bgcolor: cellHover },
               }}
             >
-              <Typography sx={{ fontSize: '1.6rem', mb: 1.5 }}>{s.icon}</Typography>
-              <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.1em', color: '#00c2cb', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
+              <Box sx={{ color: 'var(--av-teal)', mb: 1.5 }}>{s.icon}</Box>
+              <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--av-teal)', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
                 {s.num}
               </Typography>
               <Typography variant="h6" sx={{ fontSize: '1rem', mb: 1, lineHeight: 1.3 }}>{s.title}</Typography>
               <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.94rem', mb: 1.5 }}>{s.desc}</Typography>
-              <Typography sx={{ fontSize: '0.86rem', color: '#00c2cb', fontWeight: 700, letterSpacing: '0.04em' }}>
+              <Typography sx={{ fontSize: '0.86rem', color: 'var(--av-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
                 Learn more →
               </Typography>
             </Box>
@@ -136,7 +141,6 @@ export default function Process() {
         ))}
       </Box>
 
-      {/* Detail Dialog */}
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
@@ -155,8 +159,8 @@ export default function Process() {
                     sx={{
                       width: 52, height: 52, borderRadius: '14px', flexShrink: 0,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: '1.6rem',
-                      background: 'rgba(0,194,203,0.08)',
+                      color: 'var(--av-teal)',
+                      background: 'var(--av-teal-bg)',
                       border: '1px solid rgba(0,194,203,0.15)',
                     }}
                   >
@@ -166,7 +170,7 @@ export default function Process() {
                     <Typography
                       sx={{
                         fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.12em',
-                        color: '#00c2cb', mb: 0.4,
+                        color: 'var(--av-teal)', mb: 0.4,
                         fontFamily: 'var(--font-syne), "Syne", sans-serif',
                       }}
                     >

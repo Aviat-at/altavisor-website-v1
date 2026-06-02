@@ -7,18 +7,30 @@ import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import CircularProgress from '@mui/material/CircularProgress';
+import Tooltip from '@mui/material/Tooltip';
+import IconButton from '@mui/material/IconButton';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
 import SectionLabel from './SectionLabel';
 
+const EMAIL = 'hello@altavisor.com';
 const serviceOptions = ['Custom software', 'Applied AI', 'Mobile product', 'Cloud and DevOps', 'Product design', 'Not sure yet'];
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
+  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(EMAIL);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,14 +63,27 @@ export default function Contact() {
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.86fr 1.14fr' }, gap: { xs: 5, md: 9 } }}>
         <Box>
           <SectionLabel>Get in touch</SectionLabel>
-          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: { xs: '2.7rem', md: '4.7rem' }, lineHeight: 0.98, mb: 2.4 }}>
+          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.7rem)', lineHeight: 0.98, mb: 2.4 }}>
             Tell us what needs to work better.
           </Typography>
           <Typography sx={{ color: 'var(--av-text)', fontSize: '1.08rem', lineHeight: 1.75, maxWidth: 500, mb: 4 }}>
             A useful first conversation does not need a perfect brief. Bring the bottleneck, the idea, or the half-formed question and we will help make the next step clear.
           </Typography>
           <Box sx={{ display: 'grid', gap: 1.8 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.3 }}><EmailOutlinedIcon sx={{ color: '#ef5b42' }} /><Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', fontWeight: 600 }}>hello@altavisor.com</Typography></Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.3 }}>
+              <EmailOutlinedIcon sx={{ color: '#ef5b42' }} />
+              <Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', fontWeight: 600 }}>{EMAIL}</Typography>
+              <Tooltip title={copied ? 'Copied!' : 'Copy email'} placement="top">
+                <IconButton
+                  onClick={copyEmail}
+                  size="small"
+                  aria-label="Copy email address"
+                  sx={{ color: copied ? '#1f9277' : 'var(--av-muted)', p: 0.4, '&:hover': { color: 'var(--av-ink)' } }}
+                >
+                  {copied ? <CheckCircleRoundedIcon sx={{ fontSize: 16 }} /> : <ContentCopyRoundedIcon sx={{ fontSize: 16 }} />}
+                </IconButton>
+              </Tooltip>
+            </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.3 }}><LocationOnOutlinedIcon sx={{ color: '#5147d9' }} /><Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', fontWeight: 600 }}>Waterloo, Ontario | Remote worldwide</Typography></Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.3 }}><AccessTimeRoundedIcon sx={{ color: '#1f9277' }} /><Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', fontWeight: 600 }}>A first response within 24 hours</Typography></Box>
           </Box>
@@ -68,7 +93,7 @@ export default function Contact() {
           {status === 'success' ? (
             <Box sx={{ display: 'grid', placeItems: 'center', textAlign: 'center', minHeight: 360, px: 2 }}>
               <Box>
-                <Box sx={{ width: 58, height: 58, display: 'grid', placeItems: 'center', mx: 'auto', mb: 2, borderRadius: '50%', background: '#eaf8f1', color: '#1f9277', fontSize: '1.5rem' }}>OK</Box>
+                <CheckCircleRoundedIcon sx={{ fontSize: 58, color: '#1f9277', display: 'block', mx: 'auto', mb: 2 }} />
                 <Typography variant="h4" sx={{ color: 'var(--av-ink)', mb: 1 }}>Message sent.</Typography>
                 <Typography sx={{ color: 'var(--av-text)', lineHeight: 1.7, mb: 2 }}>We will be in touch within 24 hours.</Typography>
                 <Button onClick={() => setStatus('idle')} sx={{ color: '#ef5b42' }}>Send another message</Button>

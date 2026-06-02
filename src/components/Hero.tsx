@@ -150,7 +150,7 @@ export default function Hero() {
             variant="h1"
             sx={{
               color: 'var(--av-ink)',
-              fontSize: { xs: '3.5rem', sm: '4.8rem', md: '6rem', lg: '7rem' },
+              fontSize: 'clamp(3rem, 7vw, 7rem)',
               lineHeight: 0.94,
               maxWidth: 820,
               mb: 3,

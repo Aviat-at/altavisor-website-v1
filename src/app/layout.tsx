@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Syne, Instrument_Sans } from 'next/font/google';
 import ThemeRegistry from '@/theme/ThemeRegistry';
+import SkipLink from '@/components/SkipLink';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${syne.variable} ${instrumentSans.variable}`}>
       <body style={{ margin: 0 }}>
+        <SkipLink />
         <ThemeRegistry>{children}</ThemeRegistry>
       </body>
     </html>

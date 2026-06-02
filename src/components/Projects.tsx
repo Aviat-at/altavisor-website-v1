@@ -8,17 +8,14 @@ import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
-import { PopupTags, popupPaperSx } from './PopupContent';
+import { PopupCloseButton, PopupTags, popupPaperSx } from './PopupContent';
 
 const projects = [
   {
-    icon: '⚙️',
-    bg: 'linear-gradient(135deg, #0f172a, #1e40af)',
-    cat: 'ERP · SaaS Platform', catColor: '#00c2cb',
+    accentColor: '#1e40af',
+    cat: 'ERP · SaaS Platform', catColor: 'var(--av-teal)',
     title: 'Workwise ERP',
     desc: 'Full-stack workforce and job management ERP for the printing industry. Multi-tenant, JWT auth, Stripe billing, and real-time dashboards.',
     outcome: 'Cut job dispatch time in half · Multi-tenant · Live in production',
@@ -38,8 +35,7 @@ const projects = [
     },
   },
   {
-    icon: '🤖',
-    bg: 'linear-gradient(135deg, #0a0a1a, #1e1b4b, #312e81)',
+    accentColor: '#6d28d9',
     cat: 'AI · Web App', catColor: '#a78bfa',
     title: 'MTR Validation System',
     desc: 'AI-powered document validation platform that automates extraction and verification of material compliance documents against ASTM/ASME chemical composition standards.',
@@ -64,8 +60,7 @@ const projects = [
     },
   },
   {
-    icon: '🏭',
-    bg: 'linear-gradient(135deg, #0f2417, #065f46)',
+    accentColor: '#065f46',
     cat: 'ERP · Legacy System', catColor: '#10b981',
     title: 'Print Shop ERP (2019)',
     desc: 'PHP-based production ERP built for a digital printing company. Running live in production for 5+ years with job tracking and billing.',
@@ -107,7 +102,7 @@ export default function Projects() {
     <Box
       component="section"
       id="projects"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: isLight ? '#f9f8f6' : '#080808' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-alt)' }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
         <Box>
@@ -123,7 +118,7 @@ export default function Projects() {
             borderColor: borderHover,
             color: 'text.primary',
             fontSize: '0.96rem',
-            '&:hover': { borderColor: '#00c2cb', color: '#00c2cb' },
+            '&:hover': { borderColor: 'var(--av-teal)', color: 'var(--av-teal)' },
           }}
         >
           Start a Project →
@@ -143,45 +138,34 @@ export default function Projects() {
                   transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s',
                   '&:hover': {
                     transform: 'translateY(-6px)',
-                    boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+                    boxShadow: '0 24px 60px rgba(0,0,0,0.18)',
                     borderColor: borderHover,
                   },
                 }}
               >
-                {/* Dark gradient banner — kept dark intentionally as decorative project imagery */}
-                <Box
-                  sx={{
-                    height: 160,
-                    background: p.bg,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: '3rem',
-                    position: 'relative',
-                  }}
-                >
-                  {p.icon}
-                  <Box
-                    sx={{
-                      position: 'absolute', top: 10, right: 10,
-                      px: 1, py: 0.3, borderRadius: '20px',
-                      fontSize: '0.76rem', fontWeight: 700,
-                      background: 'rgba(0,0,0,0.5)',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      color: '#00c2cb', letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    {p.details.status}
-                  </Box>
-                </Box>
+                <Box sx={{ height: 4, background: p.accentColor }} />
                 <CardContent sx={{ p: 2.5 }}>
-                  <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: p.catColor, mb: 0.5 }}>
-                    {p.cat}
-                  </Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+                    <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: p.catColor }}>
+                      {p.cat}
+                    </Typography>
+                    <Box
+                      sx={{
+                        px: 1, py: 0.3, borderRadius: '20px',
+                        fontSize: '0.72rem', fontWeight: 700,
+                        border: '1px solid var(--av-line-strong)',
+                        color: 'var(--av-muted)', letterSpacing: '0.06em',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {p.details.status}
+                    </Box>
+                  </Box>
                   <Typography variant="h5" sx={{ fontSize: '1.1rem', mb: 0.75 }}>{p.title}</Typography>
                   <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.96rem', mb: 1.25 }}>{p.desc}</Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 1.25 }}>
-                    <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>✓</Typography>
-                    <Typography sx={{ fontSize: '0.86rem', color: '#00c2cb', fontWeight: 700, lineHeight: 1.55 }}>{p.outcome}</Typography>
+                    <Typography sx={{ color: '#1f9277', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>✓</Typography>
+                    <Typography sx={{ fontSize: '0.86rem', color: 'var(--av-text)', fontWeight: 600, lineHeight: 1.55 }}>{p.outcome}</Typography>
                   </Box>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5 }}>
                     {p.tags.map((t) => (
@@ -198,7 +182,7 @@ export default function Projects() {
                       </Box>
                     ))}
                   </Box>
-                  <Typography sx={{ fontSize: '0.88rem', color: '#00c2cb', fontWeight: 700, letterSpacing: '0.04em' }}>
+                  <Typography sx={{ fontSize: '0.88rem', color: 'var(--av-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
                     View details →
                   </Typography>
                 </CardContent>
@@ -208,7 +192,6 @@ export default function Projects() {
         ))}
       </Grid>
 
-      {/* Detail Dialog */}
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
@@ -218,57 +201,35 @@ export default function Projects() {
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Dark gradient banner — intentionally dark as project imagery */}
-            <Box
-              sx={{
-                height: 120,
-                background: selected.bg,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '3rem',
-                position: 'relative',
-              }}
-            >
-              {selected.icon}
-              <IconButton
-                onClick={() => setOpen(false)}
-                aria-label="Close"
-                sx={{
-                  position: 'absolute', top: 8, right: 8,
-                  color: 'rgba(255,255,255,0.7)',
-                  background: 'rgba(0,0,0,0.3)',
-                  '&:hover': { background: 'rgba(0,0,0,0.5)' },
-                }}
-              >
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            </Box>
+            <Box sx={{ height: 4, background: selected.accentColor }} />
 
             <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
-              <Box sx={{ mb: 2.5 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
-                  <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: selected.catColor }}>
-                    {selected.cat}
-                  </Typography>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.5 }}>
+                <Typography sx={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: selected.catColor }}>
+                  {selected.cat}
+                </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Box
                     sx={{
                       px: 1.25, py: 0.3, borderRadius: '20px',
                       fontSize: '0.76rem', fontWeight: 700,
-                      border: '1px solid rgba(0,194,203,0.3)',
-                      color: '#00c2cb', letterSpacing: '0.06em',
+                      border: '1px solid var(--av-line-strong)',
+                      color: 'var(--av-muted)', letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                     }}
                   >
                     {selected.details.status}
                   </Box>
+                  <PopupCloseButton onClick={() => setOpen(false)} />
                 </Box>
-                <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15, mb: 1.5 }}>
-                  {selected.title}
+              </Box>
+              <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15, mb: 1.5 }}>
+                {selected.title}
+              </Typography>
+              <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid var(--av-popup-line)', background: 'var(--av-popup-panel)', mb: 2.5 }}>
+                <Typography sx={{ color: 'var(--av-popup-text)', lineHeight: 1.8, fontSize: { xs: '1rem', sm: '1.08rem' } }}>
+                  {selected.details.summary}
                 </Typography>
-                <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid var(--av-popup-line)', background: 'var(--av-popup-panel)' }}>
-                  <Typography sx={{ color: 'var(--av-popup-text)', lineHeight: 1.8, fontSize: { xs: '1rem', sm: '1.08rem' } }}>
-                    {selected.details.summary}
-                  </Typography>
-                </Box>
               </Box>
 
               <Typography sx={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 800, color: 'var(--av-ink)', mb: 1.25 }}>

@@ -60,7 +60,12 @@ export default function Stats() {
               onClick={() => setSelected(stat)}
               role="button"
               tabIndex={0}
-              onKeyDown={(event) => event.key === 'Enter' && setSelected(stat)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setSelected(stat);
+                }
+              }}
               sx={{
                 px: { xs: 1.5, md: 3 },
                 py: { xs: 2, md: 2.5 },

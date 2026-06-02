@@ -63,8 +63,19 @@ function Brand({ isLight }: { isLight: boolean }) {
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { mode, toggleTheme } = useThemeMode();
   const isLight = mode === 'light';
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? scrollTop / docHeight : 0);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -93,6 +104,18 @@ export default function Navbar() {
           borderBottom: '1px solid rgba(24,35,31,0.08)',
         }}
       >
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            height: '2px',
+            background: '#ef5b42',
+            width: `${scrollProgress * 100}%`,
+            transition: 'width 80ms linear',
+            pointerEvents: 'none',
+          }}
+        />
         <Toolbar sx={{ minHeight: { xs: 72, md: 82 }, px: { xs: 2, md: '5vw' } }}>
           <Box component={Link} href="#hero" sx={{ textDecoration: 'none', flexGrow: 1 }}>
             <Brand isLight={isLight} />

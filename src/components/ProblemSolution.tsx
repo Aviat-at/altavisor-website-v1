@@ -66,7 +66,7 @@ export default function ProblemSolution() {
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.9fr 1.1fr' }, gap: { xs: 3, md: 8 }, alignItems: 'end', mb: 6 }}>
         <Box>
           <SectionLabel>Where we create leverage</SectionLabel>
-          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: { xs: '2.65rem', md: '4.6rem' }, lineHeight: 0.98 }}>
+          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.6rem)', lineHeight: 0.98 }}>
             Start with the real problem.
           </Typography>
         </Box>
@@ -91,7 +91,8 @@ export default function ProblemSolution() {
             role="button"
             tabIndex={0}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
                 setSelected({
                   eyebrow: challenge.eyebrow,
                   title: challenge.title,
