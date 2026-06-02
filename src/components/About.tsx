@@ -7,9 +7,9 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
+import { useTheme } from '@mui/material/styles';
 import SectionLabel, { AnimatedSection } from './SectionLabel';
+import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from './PopupContent';
 
 const values = [
   {
@@ -46,7 +46,7 @@ const values = [
       "AI is also how we raise the quality bar on everything else we deliver. Code review with AI-assisted static analysis plus human verification. Automated documentation generation. Intelligent test coverage analysis. The same AI capabilities we build for clients, we use in our own delivery process.",
       "We don't add AI because it's fashionable. We recommend it when it solves a real problem — and we tell you honestly when a simpler solution is the right answer. A well-designed query beats a RAG system for structured lookups. A reliable webhook beats an AI agent for deterministic workflows.",
     ],
-    highlights: ['RAG · MCP · Local AI · Agents', 'AI in delivery, not just the product', 'Honest recommendation — not AI for AI\'s sake'],
+    highlights: ['RAG · MCP · Local AI · Agents', 'AI in delivery, not just the product', "Honest recommendation — not AI for AI's sake"],
   },
   {
     num: '04',
@@ -79,6 +79,10 @@ type Value = typeof values[number];
 export default function About() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Value | null>(null);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderHover = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
+  const watermark = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)';
 
   const handleOpen = (v: Value) => {
     setSelected(v);
@@ -89,13 +93,13 @@ export default function About() {
     <Box
       component="section"
       id="about"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#0e0e0e' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
     >
       <Grid container spacing={6} alignItems="center" sx={{ mb: 6 }}>
         <Grid item xs={12} md={6}>
           <Typography variant="h6" sx={{ color: '#3b82f6' }}>Who We Are</Typography>
           <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '3rem' } }}>
-            Full-Lifecycle Software.<br />Built for Your Problem.
+            We Don&apos;t Ship Templates.<br />We Build What Your Business Actually Needs.
           </Typography>
         </Grid>
         <Grid item xs={12} md={6}>
@@ -116,14 +120,13 @@ export default function About() {
                 onClick={() => handleOpen(v)}
                 sx={{
                   height: '100%',
-                  background: '#131313',
                   position: 'relative',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   transition: 'transform 0.3s, border-color 0.3s, box-shadow 0.3s',
                   '&:hover': {
                     transform: 'translateY(-5px)',
-                    borderColor: 'rgba(255,255,255,0.2)',
+                    borderColor: borderHover,
                     boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
                   },
                   '&::after': {
@@ -134,7 +137,7 @@ export default function About() {
                     fontFamily: 'var(--font-syne), "Syne", sans-serif',
                     fontSize: '3.5rem',
                     fontWeight: 800,
-                    color: 'rgba(255,255,255,0.04)',
+                    color: watermark,
                     lineHeight: 1,
                     pointerEvents: 'none',
                   },
@@ -150,8 +153,8 @@ export default function About() {
                   </Typography>
                   <Typography
                     sx={{
-                      fontSize: '0.75rem',
-                      color: '#00c2cb',
+                      fontSize: '0.88rem',
+                      color: 'var(--av-teal)',
                       fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
@@ -170,88 +173,38 @@ export default function About() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        maxWidth="sm"
+        maxWidth="md"
         fullWidth
-        PaperProps={{
-          sx: {
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 3,
-            m: { xs: 2, md: 4 },
-          },
-        }}
+        PaperProps={{ sx: popupPaperSx }}
       >
         {selected && (
           <DialogContent sx={{ p: 0 }}>
-            {/* Gradient top bar */}
             <Box sx={{ height: 4, background: selected.grad }} />
 
-            <Box sx={{ p: { xs: 3, md: 4 } }}>
-              {/* Header */}
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+            <Box sx={{ p: { xs: 2.5, sm: 4, md: 4.5 } }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.8 }}>
                 <Box>
                   <Typography
                     sx={{
-                      fontSize: '0.7rem',
+                      fontSize: '0.8rem',
                       fontWeight: 800,
                       letterSpacing: '0.12em',
-                      color: '#00c2cb',
+                      color: 'var(--av-teal)',
                       mb: 0.75,
                       fontFamily: 'var(--font-syne), "Syne", sans-serif',
                     }}
                   >
                     {selected.num}
                   </Typography>
-                  <Typography variant="h4" sx={{ fontSize: { xs: '1.4rem', md: '1.75rem' }, lineHeight: 1.2 }}>
+                  <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15 }}>
                     {selected.title}
                   </Typography>
                 </Box>
-                <IconButton
-                  onClick={() => setOpen(false)}
-                  aria-label="Close"
-                  sx={{ color: 'text.secondary', mt: -0.5, mr: -1, flexShrink: 0 }}
-                >
-                  <CloseIcon />
-                </IconButton>
+                <PopupCloseButton onClick={() => setOpen(false)} />
               </Box>
 
-              {/* Body paragraphs */}
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3.5 }}>
-                {selected.details.map((para, i) => (
-                  <Typography key={i} variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.9rem' }}>
-                    {para}
-                  </Typography>
-                ))}
-              </Box>
-
-              {/* Highlights */}
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 1,
-                  pt: 2.5,
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
-                }}
-              >
-                {selected.highlights.map((h) => (
-                  <Box
-                    key={h}
-                    sx={{
-                      px: 1.5,
-                      py: 0.5,
-                      borderRadius: '20px',
-                      fontSize: '0.75rem',
-                      fontWeight: 500,
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      background: 'rgba(255,255,255,0.04)',
-                      color: 'text.secondary',
-                    }}
-                  >
-                    {h}
-                  </Box>
-                ))}
-              </Box>
+              <PopupReadingBlocks paragraphs={selected.details} />
+              <PopupTags items={selected.highlights} label="Why clients value this" />
             </Box>
           </DialogContent>
         )}

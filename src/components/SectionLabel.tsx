@@ -5,15 +5,15 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
-      <Box sx={{ width: 24, height: 1, background: '#00c2cb' }} />
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.75 }}>
+      <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: '#ef5b42' }} />
       <Typography
         sx={{
-          fontSize: '0.72rem',
+          fontSize: '0.78rem',
           textTransform: 'uppercase',
-          letterSpacing: '0.18em',
-          color: '#00c2cb',
-          fontWeight: 600,
+          letterSpacing: '0.16em',
+          color: '#ef5b42',
+          fontWeight: 700,
         }}
       >
         {children}
@@ -24,19 +24,9 @@ export default function SectionLabel({ children }: { children: React.ReactNode }
 
 export function CenteredSectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Typography
-      sx={{
-        fontSize: '0.72rem',
-        textTransform: 'uppercase',
-        letterSpacing: '0.18em',
-        color: '#00c2cb',
-        fontWeight: 600,
-        mb: 1.5,
-        textAlign: 'center',
-      }}
-    >
-      {children}
-    </Typography>
+    <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+      <SectionLabel>{children}</SectionLabel>
+    </Box>
   );
 }
 

@@ -25,12 +25,22 @@ export default function MouseParticleField() {
   const mouse = useRef({ x: -9999, y: -9999 });
   const particles = useRef<Particle[]>([]);
   const animRef = useRef<number>(0);
+  const themeMode = useRef<'light' | 'dark'>('dark');
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    // Read current theme from data-theme attribute and observe changes
+    const readMode = () => {
+      themeMode.current = (document.documentElement.getAttribute('data-theme') ?? 'dark') as 'light' | 'dark';
+    };
+    readMode();
+
+    const observer = new MutationObserver(readMode);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
@@ -50,6 +60,8 @@ export default function MouseParticleField() {
       });
     };
 
+    const particleRgb = () => themeMode.current === 'light' ? '0, 150, 160' : '0, 194, 203';
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -59,10 +71,11 @@ export default function MouseParticleField() {
 
     const drawStatic = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rgb = particleRgb();
       for (const p of particles.current) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 194, 203, ${p.alpha * 0.5})`;
+        ctx.fillStyle = `rgba(${rgb}, ${p.alpha * 0.5})`;
         ctx.fill();
       }
     };
@@ -87,6 +100,7 @@ export default function MouseParticleField() {
 
       const mx = mouse.current.x;
       const my = mouse.current.y;
+      const rgb = particleRgb();
 
       for (const p of particles.current) {
         const dx = p.x - mx;
@@ -109,7 +123,7 @@ export default function MouseParticleField() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 194, 203, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
         ctx.fill();
       }
 
@@ -140,7 +154,7 @@ export default function MouseParticleField() {
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = `rgba(0, 194, 203, ${opacity})`;
+                ctx.strokeStyle = `rgba(${rgb}, ${opacity})`;
                 ctx.lineWidth = 0.6;
                 ctx.stroke();
               }
@@ -151,8 +165,8 @@ export default function MouseParticleField() {
 
       if (mx > 0 && my > 0) {
         const gradient = ctx.createRadialGradient(mx, my, 0, mx, my, MOUSE_REPEL_RADIUS);
-        gradient.addColorStop(0, 'rgba(0, 194, 203, 0.06)');
-        gradient.addColorStop(1, 'rgba(0, 194, 203, 0)');
+        gradient.addColorStop(0, `rgba(${rgb}, 0.06)`);
+        gradient.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.beginPath();
         ctx.arc(mx, my, MOUSE_REPEL_RADIUS, 0, Math.PI * 2);
         ctx.fillStyle = gradient;
@@ -175,6 +189,7 @@ export default function MouseParticleField() {
 
     return () => {
       cancelAnimationFrame(animRef.current);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseleave', onMouseLeave);

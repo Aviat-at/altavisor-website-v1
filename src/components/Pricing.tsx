@@ -7,6 +7,7 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
+import { useTheme } from '@mui/material/styles';
 import { CenteredSectionLabel, AnimatedSection } from './SectionLabel';
 
 type Period = 'Monthly' | 'Quarter' | 'Annual';
@@ -39,12 +40,19 @@ const plans = [
 
 export default function Pricing() {
   const [period, setPeriod] = useState<Period>('Monthly');
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const borderSubtle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)';
+  const featureText = isLight ? 'rgba(17,17,17,0.75)' : 'rgba(240,238,234,0.75)';
+  const toggleBg = isLight ? '#ffffff' : '#131313';
+  const toggleHover = isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)';
+  const outlinedBorder = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
 
   return (
     <Box
       component="section"
       id="pricing"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: '#080808' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-alt)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 2 }}>
         <CenteredSectionLabel>Pricing</CenteredSectionLabel>
@@ -61,8 +69,8 @@ export default function Pricing() {
         <ButtonGroup
           variant="outlined"
           sx={{
-            background: '#131313',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: toggleBg,
+            border: `1px solid ${borderSubtle}`,
             borderRadius: '8px',
             overflow: 'hidden',
             '& .MuiButtonGroup-grouped': { border: 'none', borderRadius: '0 !important' },
@@ -74,12 +82,12 @@ export default function Pricing() {
               onClick={() => setPeriod(p)}
               sx={{
                 px: 2.5, py: 1,
-                background: period === p ? '#00c2cb' : 'transparent',
+                background: period === p ? 'var(--av-teal)' : 'transparent',
                 color: period === p ? '#080808' : 'text.secondary',
                 fontWeight: period === p ? 700 : 400,
                 fontSize: '0.85rem',
                 border: 'none !important',
-                '&:hover': { background: period === p ? '#00c2cb' : 'rgba(255,255,255,0.05)' },
+                '&:hover': { background: period === p ? 'var(--av-teal)' : toggleHover },
                 transition: 'all 0.2s',
               }}
             >
@@ -96,10 +104,9 @@ export default function Pricing() {
               <Card
                 sx={{
                   height: '100%',
-                  background: '#131313',
                   overflow: 'hidden',
                   transform: plan.featured ? 'scale(1.03)' : 'none',
-                  border: plan.featured ? '1px solid rgba(0,194,203,0.3)' : '1px solid rgba(255,255,255,0.08)',
+                  border: plan.featured ? '1px solid rgba(0,194,203,0.3)' : `1px solid ${borderSubtle}`,
                   transition: 'transform 0.3s',
                   '&:hover': { transform: plan.featured ? 'scale(1.03) translateY(-4px)' : 'translateY(-5px)' },
                 }}
@@ -120,7 +127,7 @@ export default function Pricing() {
 
                 <CardContent sx={{ p: 3 }}>
                   {/* Price */}
-                  <Box sx={{ pb: 2, mb: 2, borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <Box sx={{ pb: 2, mb: 2, borderBottom: `1px solid ${borderSubtle}` }}>
                     <Typography
                       sx={{
                         fontFamily: '"Syne", sans-serif',
@@ -146,8 +153,8 @@ export default function Pricing() {
                     sx={{
                       mb: 2.5,
                       ...(plan.featured
-                        ? { background: '#00c2cb', color: '#080808', '&:hover': { background: '#00a8b0' } }
-                        : { borderColor: 'rgba(255,255,255,0.2)', color: 'text.primary', '&:hover': { borderColor: '#00c2cb', color: '#00c2cb' } }),
+                        ? { background: 'var(--av-teal)', color: '#080808', '&:hover': { background: '#00a8b0' } }
+                        : { borderColor: outlinedBorder, color: 'text.primary', '&:hover': { borderColor: 'var(--av-teal)', color: 'var(--av-teal)' } }),
                     }}
                   >
                     {plan.prices[period] === 'Custom' ? 'Contact Us' : 'Get Started'}
@@ -157,8 +164,8 @@ export default function Pricing() {
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                     {plan.features.map((f) => (
                       <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                        <Typography sx={{ color: '#00c2cb', fontWeight: 700, fontSize: '0.9rem', flexShrink: 0 }}>✓</Typography>
-                        <Typography sx={{ fontSize: '0.84rem', color: 'rgba(240,238,234,0.75)' }}>{f}</Typography>
+                        <Typography sx={{ color: 'var(--av-teal)', fontWeight: 700, fontSize: '0.9rem', flexShrink: 0 }}>✓</Typography>
+                        <Typography sx={{ fontSize: '0.84rem', color: featureText }}>{f}</Typography>
                       </Box>
                     ))}
                   </Box>
