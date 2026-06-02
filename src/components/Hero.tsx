@@ -162,9 +162,44 @@ export default function Hero() {
             </Box>{' '}
             forward.
           </Typography>
-          <Typography sx={{ color: 'var(--av-text)', fontSize: { xs: '1.05rem', md: '1.18rem' }, lineHeight: 1.75, maxWidth: 680, mb: 4 }}>
+          <Typography sx={{ color: 'var(--av-text)', fontSize: { xs: '1.05rem', md: '1.18rem' }, lineHeight: 1.75, maxWidth: 680, mb: 3 }}>
             Altavisor designs, builds, and deploys custom software for the problems off-the-shelf tools cannot solve. Web, mobile, AI, and infrastructure, handled by one senior team.
           </Typography>
+
+          {/* Morgan feature callout */}
+          <Box
+            component="a"
+            href="#contact"
+            sx={{
+              display: 'inline-flex', alignItems: 'flex-start', gap: 1.4,
+              px: 2, py: 1.4, mb: 3, borderRadius: '14px',
+              background: 'rgba(31,146,119,0.07)',
+              border: '1px solid rgba(31,146,119,0.28)',
+              textDecoration: 'none', cursor: 'pointer',
+              transition: 'border-color 0.18s, background 0.18s',
+              '&:hover': { background: 'rgba(31,146,119,0.13)', borderColor: 'rgba(31,146,119,0.5)' },
+            }}
+          >
+            <Box sx={{
+              mt: '2px', width: 28, height: 28, borderRadius: '8px', flexShrink: 0,
+              background: 'linear-gradient(135deg,#1f9277,#5147d9)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>
+              <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: '#fff' }} />
+            </Box>
+            <Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mb: 0.3 }}>
+                <Typography sx={{ color: 'var(--av-ink)', fontWeight: 700, fontSize: '0.9rem', lineHeight: 1 }}>Meet Morgan</Typography>
+                <Box sx={{ px: 0.8, py: '2px', borderRadius: '5px', background: '#1f9277', lineHeight: 1 }}>
+                  <Typography sx={{ color: '#fff', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>New</Typography>
+                </Box>
+              </Box>
+              <Typography sx={{ color: 'var(--av-text)', fontSize: '0.85rem', lineHeight: 1.5, maxWidth: 420 }}>
+                Our AI advisor reviews your brief and maps a solution path before you ever talk to the team.
+              </Typography>
+            </Box>
+          </Box>
+
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mb: 4 }}>
             <Button
               href="#contact"
@@ -172,7 +207,7 @@ export default function Hero() {
               endIcon={<ArrowForwardRoundedIcon />}
               sx={{ alignSelf: { xs: 'stretch', sm: 'flex-start' }, color: '#ffffff', background: '#ef5b42', '&:hover': { background: '#d84a34' } }}
             >
-              Start with a conversation
+              Check with Morgan
             </Button>
             <Button
               href="#projects"
