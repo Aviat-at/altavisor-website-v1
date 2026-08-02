@@ -1,0 +1,2 @@
+import type { MetadataRoute } from 'next';
+export default function sitemap():MetadataRoute.Sitemap{const routes=['','/product','/solutions','/industries','/industries/printing','/industries/construction','/industries/manufacturing','/industries/hvac','/industries/field-service','/ai','/pricing','/resources','/about','/contact'];return routes.map(route=>({url:`https://altavisor.com${route}`,lastModified:new Date(),changeFrequency:route===''?'weekly':'monthly',priority:route===''?1:.8}))}

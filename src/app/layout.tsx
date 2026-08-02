@@ -17,13 +17,13 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 });
 
-const description = 'End-to-end software development and DevOps services. Cloud or bare metal, agile delivery with clients as active project members.';
+const description = 'Altavisor is an AI-powered ERP platform for printing, signage, construction, manufacturing, HVAC, field-service, and growing businesses. Manage customers, pricing, jobs, production, purchasing, finance, and operations in one connected system.';
 
 export const metadata: Metadata = {
-  title: 'Altavisor – Build. Deploy. Scale.',
+  title: { default: 'Altavisor ERP | AI-Powered Business Management Software', template: '%s · Altavisor ERP' },
   description,
   openGraph: {
-    title: 'Altavisor – Build. Deploy. Scale.',
+    title: 'Altavisor ERP | AI-Powered Business Management Software',
     description,
     url: 'https://altavisor.com',
     siteName: 'Altavisor',
@@ -32,10 +32,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Altavisor – Build. Deploy. Scale.',
+    title: 'Altavisor ERP | AI-Powered Business Management Software',
     description,
   },
   metadataBase: new URL('https://altavisor.com'),
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body style={{ margin: 0 }}>
         <SkipLink />
         <ThemeRegistry>{children}</ThemeRegistry>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication',name:'Altavisor ERP',applicationCategory:'BusinessApplication',operatingSystem:'Web',description})}} />
       </body>
     </html>
   );

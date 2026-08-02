@@ -125,7 +125,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
     setName(n);
     setEmail(em);
 
-    const greeting = `Hi ${n}! I'm Morgan, Altavisor's AI advisor. Tell me — what's the core problem or bottleneck you're trying to solve?`;
+    const greeting = `Hi ${n}! I'm Morgan, Altavisor's ERP advisor. Tell me how work moves through your business today, and where the biggest operational bottleneck appears.`;
     const initialMessages: Message[] = [{ role: 'morgan', content: greeting }];
     setMessages(initialMessages);
     setStep('chatting');
@@ -185,7 +185,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
               <MorganAvatar />
               <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--av-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--av-line)', maxWidth: '88%' }}>
                 <Typography sx={{ color: 'var(--av-text)', fontSize: '0.93rem', lineHeight: 1.6 }}>
-                  Hi! I{"'"}m Morgan, Altavisor{"'"}s AI advisor. I{"'"}ll ask you two quick questions about your problem, then connect you with the right expert.
+                  Hi! I{"'"}m Morgan, Altavisor{"'"}s ERP advisor. I{"'"}ll learn how your operation works, then suggest relevant ERP functions and clearly label anything still on the roadmap.
                 </Typography>
               </Box>
             </Box>

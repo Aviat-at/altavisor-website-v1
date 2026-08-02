@@ -1,37 +1,10 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import Stats from '@/components/Stats';
-import ProblemSolution from '@/components/ProblemSolution';
-import Services from '@/components/Services';
-import About from '@/components/About';
-import TechStack from '@/components/TechStack';
-import Process from '@/components/Process';
-import Projects from '@/components/Projects';
-import Testimonials from '@/components/Testimonials';
-import DiscoveryCTA from '@/components/DiscoveryCTA';
-import FAQ from '@/components/FAQ';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import BackToTop from '@/components/BackToTop';
+import ERPHome from '@/components/ERPHome';
+
+export const metadata = {
+  title: 'Altavisor ERP | Printing, Production & Business Management',
+  description: 'AI-powered ERP for printing, signage, construction, manufacturing, HVAC and field-service businesses. Connect pricing, customers, jobs, production, purchasing, finance and profitability.',
+};
 
 export default function Home() {
-  return (
-    <main>
-      <Navbar />
-      <Hero />
-      <Stats />
-      <ProblemSolution />
-      <Services />
-      <About />
-      <TechStack />
-      <Process />
-      <Projects />
-      <Testimonials />
-      <DiscoveryCTA />
-      <FAQ />
-      <Contact />
-      <Footer />
-      <BackToTop />
-    </main>
-  );
+  return <ERPHome />;
 }
