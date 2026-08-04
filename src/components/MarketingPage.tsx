@@ -7,8 +7,331 @@ import Typography from '@mui/material/Typography';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import CheckRounded from '@mui/icons-material/CheckRounded';
 import SiteShell from './SiteShell';
+import IllustrationCard from './IllustrationCard';
 
-export type PageSection={title:string;copy?:string;items?:string[]};
-export default function MarketingPage({eyebrow,title,intro,sections,status}:{eyebrow:string;title:string;intro:string;sections:PageSection[];status?:string}){
- return <SiteShell><Box sx={{px:{xs:2,md:4},py:{xs:8,md:12}}}><Box sx={{maxWidth:1280,mx:'auto'}}><Typography sx={{color:'#e85d3f',textTransform:'uppercase',letterSpacing:'.14em',fontWeight:800,fontSize:'.76rem',mb:2}}>{eyebrow}</Typography>{status&&<Chip label={status} sx={{mb:2,ml:2,fontWeight:800}}/>}<Typography component="h1" sx={{fontFamily:'var(--font-syne)',color:'var(--av-ink)',fontWeight:700,fontSize:'clamp(3rem,6vw,6rem)',lineHeight:.96,letterSpacing:'-.07em',maxWidth:1050}}>{title}</Typography><Typography sx={{color:'var(--av-text)',fontSize:{xs:'1.08rem',md:'1.25rem'},lineHeight:1.75,maxWidth:780,mt:3}}>{intro}</Typography><Box sx={{display:'flex',gap:1.5,mt:4,flexWrap:'wrap'}}><Button component={Link} href="/contact?intent=demo" variant="contained" endIcon={<ArrowForwardRounded/>} sx={{bgcolor:'#ff6b4a'}}>Request a demo</Button><Button component={Link} href="/product" variant="outlined" sx={{color:'var(--av-ink)',borderColor:'var(--av-line-strong)'}}>Explore the product</Button></Box></Box></Box><Box sx={{px:{xs:2,md:4},pb:{xs:9,md:14}}}><Box sx={{maxWidth:1280,mx:'auto',display:'grid',gridTemplateColumns:{xs:'1fr',md:'repeat(2,1fr)'},gap:2}}>{sections.map((s,i)=><Box key={s.title} sx={{p:{xs:3,md:4},borderRadius:3,bgcolor:i===0?'#101b28':'var(--av-paper)',border:'1px solid var(--av-line)',color:i===0?'#fff':'var(--av-ink)'}}><Typography component="h2" sx={{fontFamily:'var(--font-syne)',fontWeight:700,fontSize:'clamp(1.6rem,2.5vw,2.3rem)',letterSpacing:'-.04em'}}>{s.title}</Typography>{s.copy&&<Typography sx={{color:i===0?'rgba(255,255,255,.68)':'var(--av-text)',lineHeight:1.75,mt:1.5}}>{s.copy}</Typography>}{s.items&&<Box sx={{display:'grid',gap:1.3,mt:2.5}}>{s.items.map(x=><Typography key={x} sx={{display:'flex',gap:1,color:i===0?'rgba(255,255,255,.82)':'var(--av-text)',lineHeight:1.55}}><CheckRounded sx={{fontSize:19,color:i===0?'#ff8268':'#26866a',mt:.2}}/>{x}</Typography>)}</Box>}</Box>)}</Box></Box><Box sx={{px:{xs:2,md:4},pb:10}}><Box sx={{maxWidth:1280,mx:'auto',p:{xs:4,md:7},borderRadius:4,bgcolor:'#ff6b4a',color:'#fff'}}><Typography component="h2" sx={{fontFamily:'var(--font-syne)',fontSize:'clamp(2rem,4vw,3.7rem)',fontWeight:700,letterSpacing:'-.05em'}}>Ready to connect the way your business works?</Typography><Button component={Link} href="/contact?intent=demo" variant="contained" sx={{mt:3,bgcolor:'#101b28'}}>Talk to our ERP team</Button></Box></Box></SiteShell>;
+export type PageSection = {
+  title: string;
+  copy?: string;
+  items?: string[];
+  illustrationSrc?: string;
+};
+
+function getIllustrationForEyebrow(eyebrow: string, customSrc?: string) {
+  if (customSrc) return customSrc;
+  const lower = eyebrow.toLowerCase();
+  if (lower.includes('print')) return '/illustrations/product_jobs.png';
+  if (lower.includes('construct')) return '/illustrations/plumbing.png';
+  if (lower.includes('manufactur')) return '/illustrations/hero_erp_transparent.png';
+  if (lower.includes('hvac')) return '/illustrations/hvac.png';
+  if (lower.includes('plumb') || lower.includes('electric')) return '/illustrations/plumbing.png';
+  if (lower.includes('field') || lower.includes('service')) return '/illustrations/field_service.png';
+  if (lower.includes('product') || lower.includes('platform')) return '/illustrations/product_platform.png';
+  return '/illustrations/hero_erp_transparent.png';
+}
+
+export default function MarketingPage({
+  eyebrow,
+  title,
+  intro,
+  sections,
+  status,
+  illustrationSrc,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  sections: PageSection[];
+  status?: string;
+  illustrationSrc?: string;
+}) {
+  const heroImgSrc = getIllustrationForEyebrow(eyebrow, illustrationSrc);
+
+  return (
+    <SiteShell>
+      {/* Hero Banner Section with Title on First Line */}
+      <Box sx={{ px: { xs: 2, md: 4 }, py: { xs: 8, md: 12 }, overflow: 'hidden' }}>
+        <Box sx={{ maxWidth: 1380, mx: 'auto' }}>
+          {/* FIRST LINE: Eyebrow + Title / Headline */}
+          <Box sx={{ mb: { xs: 4, lg: 6 } }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+              <Typography
+                sx={{
+                  color: '#e85d3f',
+                  textTransform: 'uppercase',
+                  letterSpacing: '.14em',
+                  fontWeight: 800,
+                  fontSize: '.76rem',
+                }}
+              >
+                {eyebrow}
+              </Typography>
+              {status && (
+                <Chip
+                  label={status}
+                  size="small"
+                  sx={{ fontWeight: 800, bgcolor: 'rgba(255,107,74,.1)', color: '#d9573a' }}
+                />
+              )}
+            </Box>
+
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: 'var(--font-syne)',
+                color: 'var(--av-ink)',
+                fontWeight: 700,
+                fontSize: 'clamp(2.8rem,5.5vw,5.5rem)',
+                lineHeight: .96,
+                letterSpacing: '-.07em',
+                maxWidth: 1100,
+              }}
+            >
+              {title}
+            </Typography>
+          </Box>
+
+          {/* SECOND LINE: Content Intro (Left) & Hero Image (Right) */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', lg: '1fr 1.05fr' },
+              gap: { xs: 6, lg: 8 },
+              alignItems: 'center',
+            }}
+          >
+            <Box>
+              <Typography
+                sx={{
+                  color: 'var(--av-text)',
+                  fontSize: { xs: '1.08rem', md: '1.25rem' },
+                  lineHeight: 1.75,
+                  maxWidth: 780,
+                }}
+              >
+                {intro}
+              </Typography>
+
+              <Box sx={{ display: 'flex', gap: 1.5, mt: 4, flexWrap: 'wrap' }}>
+                <Button
+                  component={Link}
+                  href="/contact?intent=demo"
+                  variant="contained"
+                  endIcon={<ArrowForwardRounded />}
+                  sx={{ bgcolor: '#ff6b4a', color: '#fff', '&:hover': { bgcolor: '#e85d3f' } }}
+                >
+                  Request a demo
+                </Button>
+                <Button
+                  component={Link}
+                  href="/product"
+                  variant="outlined"
+                  sx={{ color: 'var(--av-ink)', borderColor: 'var(--av-line-strong)' }}
+                >
+                  Explore the product
+                </Button>
+              </Box>
+            </Box>
+
+            <Box
+              sx={{
+                width: '100%',
+                display: 'flex',
+                justify: 'center',
+                alignItems: 'center',
+                transform: { lg: 'scale(1.15)' },
+                transformOrigin: 'center center',
+              }}
+            >
+              <IllustrationCard
+                src={heroImgSrc}
+                alt={`${eyebrow} ERP Illustration`}
+                aspectRatio="1.05/1"
+                plain
+                priority
+              />
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Sections Grid / Showcase */}
+      <Box sx={{ px: { xs: 2, md: 4 }, pb: { xs: 9, md: 14 } }}>
+        <Box sx={{ maxWidth: 1380, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {sections.map((s, i) => {
+            const hasIllustration = Boolean(s.illustrationSrc);
+            const isDarkCard = i === 0 && !hasIllustration;
+
+            if (hasIllustration) {
+              const isEven = i % 2 === 0;
+              return (
+                <Box
+                  key={s.title}
+                  sx={{
+                    p: { xs: 3, md: 5 },
+                    borderRadius: 5,
+                    bgcolor: 'var(--av-paper)',
+                    border: '1px solid var(--av-line)',
+                    boxShadow: '0 12px 35px rgba(255,107,74,0.05)',
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' },
+                    gap: { xs: 4, lg: 6 },
+                    alignItems: 'center',
+                    transition: 'transform 0.3s ease, border-color 0.3s ease',
+                    '&:hover': {
+                      borderColor: '#ff6b4a',
+                      transform: 'translateY(-3px)',
+                    },
+                  }}
+                >
+                  <Box sx={{ order: { xs: 2, lg: isEven ? 1 : 2 } }}>
+                    <Typography
+                      component="h2"
+                      sx={{
+                        fontFamily: 'var(--font-syne)',
+                        fontWeight: 700,
+                        fontSize: 'clamp(1.8rem,3vw,2.5rem)',
+                        letterSpacing: '-.04em',
+                        color: 'var(--av-ink)',
+                      }}
+                    >
+                      {s.title}
+                    </Typography>
+
+                    {s.copy && (
+                      <Typography sx={{ color: 'var(--av-text)', lineHeight: 1.75, mt: 1.5, fontSize: '1.05rem' }}>
+                        {s.copy}
+                      </Typography>
+                    )}
+
+                    {s.items && (
+                      <Box sx={{ display: 'grid', gap: 1.3, mt: 3 }}>
+                        {s.items.map((x) => (
+                          <Typography key={x} sx={{ display: 'flex', gap: 1.2, color: 'var(--av-ink)', fontWeight: 600, fontSize: '.95rem' }}>
+                            <CheckRounded sx={{ fontSize: 19, color: '#26866a', mt: .2 }} />
+                            {x}
+                          </Typography>
+                        ))}
+                      </Box>
+                    )}
+                  </Box>
+
+                  <Box sx={{ order: { xs: 1, lg: isEven ? 2 : 1 }, transform: { lg: 'scale(1.1)' } }}>
+                    <IllustrationCard
+                      src={s.illustrationSrc!}
+                      alt={`${s.title} Illustration`}
+                      aspectRatio="1.25/1"
+                      plain
+                    />
+                  </Box>
+                </Box>
+              );
+            }
+
+            return (
+              <Box
+                key={s.title}
+                sx={{
+                  p: { xs: 3, md: 4.5 },
+                  borderRadius: 4,
+                  bgcolor: isDarkCard ? '#101b28' : 'var(--av-paper)',
+                  border: '1px solid var(--av-line)',
+                  color: isDarkCard ? '#fff' : 'var(--av-ink)',
+                  transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+                  '&:hover': {
+                    transform: 'translateY(-3px)',
+                    boxShadow: '0 15px 35px rgba(255,107,74,0.08)',
+                  },
+                }}
+              >
+                <Typography
+                  component="h2"
+                  sx={{
+                    fontFamily: 'var(--font-syne)',
+                    fontWeight: 700,
+                    fontSize: 'clamp(1.6rem,2.5vw,2.3rem)',
+                    letterSpacing: '-.04em',
+                  }}
+                >
+                  {s.title}
+                </Typography>
+                {s.copy && (
+                  <Typography
+                    sx={{
+                      color: isDarkCard ? 'rgba(255,255,255,.68)' : 'var(--av-text)',
+                      lineHeight: 1.75,
+                      mt: 1.5,
+                    }}
+                  >
+                    {s.copy}
+                  </Typography>
+                )}
+                {s.items && (
+                  <Box sx={{ display: 'grid', gap: 1.3, mt: 2.5 }}>
+                    {s.items.map((x) => (
+                      <Typography
+                        key={x}
+                        sx={{
+                          display: 'flex',
+                          gap: 1.2,
+                          color: isDarkCard ? 'rgba(255,255,255,.82)' : 'var(--av-text)',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        <CheckRounded sx={{ fontSize: 19, color: isDarkCard ? '#ff8268' : '#26866a', mt: .2 }} />
+                        {x}
+                      </Typography>
+                    ))}
+                  </Box>
+                )}
+              </Box>
+            );
+          })}
+        </Box>
+      </Box>
+
+      {/* CTA Section */}
+      <Box sx={{ px: { xs: 2, md: 4 }, pb: 10 }}>
+        <Box
+          sx={{
+            maxWidth: 1380,
+            mx: 'auto',
+            p: { xs: 4, md: 7 },
+            borderRadius: 5,
+            bgcolor: '#ff6b4a',
+            color: '#fff',
+            display: 'flex',
+            justify: 'space-between',
+            alignItems: 'center',
+            gap: 3,
+            flexWrap: 'wrap',
+          }}
+        >
+          <Box>
+            <Typography
+              component="h2"
+              sx={{
+                fontFamily: 'var(--font-syne)',
+                fontSize: 'clamp(2rem,4vw,3.7rem)',
+                fontWeight: 700,
+                letterSpacing: '-.05em',
+              }}
+            >
+              Ready to connect the way your business works?
+            </Typography>
+            <Typography sx={{ mt: 1, opacity: 0.9 }}>
+              Talk to our team to build an ERP environment tailored to your exact industry handoffs.
+            </Typography>
+          </Box>
+          <Button
+            component={Link}
+            href="/contact?intent=demo"
+            variant="contained"
+            sx={{ bgcolor: '#101b28', color: '#fff', '&:hover': { bgcolor: '#1c2d42' } }}
+          >
+            Talk to our ERP team
+          </Button>
+        </Box>
+      </Box>
+    </SiteShell>
+  );
 }
