@@ -19,14 +19,14 @@ export type PageSection = {
 function getIllustrationForEyebrow(eyebrow: string, customSrc?: string) {
   if (customSrc) return customSrc;
   const lower = eyebrow.toLowerCase();
-  if (lower.includes('print')) return '/illustrations/product_jobs.png';
-  if (lower.includes('construct')) return '/illustrations/plumbing.png';
-  if (lower.includes('manufactur')) return '/illustrations/hero_erp_transparent.png';
-  if (lower.includes('hvac')) return '/illustrations/hvac.png';
-  if (lower.includes('plumb') || lower.includes('electric')) return '/illustrations/plumbing.png';
-  if (lower.includes('field') || lower.includes('service')) return '/illustrations/field_service.png';
-  if (lower.includes('product') || lower.includes('platform')) return '/illustrations/product_platform.png';
-  return '/illustrations/hero_erp_transparent.png';
+  if (lower.includes('print')) return '/illustrations/printing.webp';
+  if (lower.includes('construct')) return '/illustrations/construction.webp';
+  if (lower.includes('manufactur')) return '/illustrations/manufacturing.webp';
+  if (lower.includes('hvac')) return '/illustrations/hvac.webp';
+  if (lower.includes('plumb') || lower.includes('electric')) return '/illustrations/plumbing.webp';
+  if (lower.includes('field') || lower.includes('service')) return '/illustrations/field_service.webp';
+  if (lower.includes('product') || lower.includes('platform')) return '/illustrations/product_platform.webp';
+  return '/illustrations/hero_erp.webp';
 }
 
 export default function MarketingPage({
@@ -56,7 +56,7 @@ export default function MarketingPage({
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <Typography
                 sx={{
-                  color: '#e85d3f',
+                  color: 'var(--to-accent)',
                   textTransform: 'uppercase',
                   letterSpacing: '.14em',
                   fontWeight: 800,
@@ -69,7 +69,7 @@ export default function MarketingPage({
                 <Chip
                   label={status}
                   size="small"
-                  sx={{ fontWeight: 800, bgcolor: 'rgba(255,107,74,.1)', color: '#d9573a' }}
+                  sx={{ fontWeight: 800, bgcolor: 'rgba(184,79,45,.1)', color: 'var(--to-accent)' }}
                 />
               )}
             </Box>
@@ -78,7 +78,7 @@ export default function MarketingPage({
               component="h1"
               sx={{
                 fontFamily: 'var(--font-syne)',
-                color: 'var(--av-ink)',
+                color: 'var(--to-ink)',
                 fontWeight: 700,
                 fontSize: 'clamp(2.8rem,5.5vw,5.5rem)',
                 lineHeight: .96,
@@ -102,7 +102,7 @@ export default function MarketingPage({
             <Box>
               <Typography
                 sx={{
-                  color: 'var(--av-text)',
+                  color: 'var(--to-text)',
                   fontSize: { xs: '1.08rem', md: '1.25rem' },
                   lineHeight: 1.75,
                   maxWidth: 780,
@@ -117,7 +117,7 @@ export default function MarketingPage({
                   href="/contact?intent=demo"
                   variant="contained"
                   endIcon={<ArrowForwardRounded />}
-                  sx={{ bgcolor: '#ff6b4a', color: '#fff', '&:hover': { bgcolor: '#e85d3f' } }}
+                  sx={{ bgcolor: '#B84F2D', color: '#fff', '&:hover': { bgcolor: '#9C4024' } }}
                 >
                   Request a demo
                 </Button>
@@ -125,7 +125,7 @@ export default function MarketingPage({
                   component={Link}
                   href="/product"
                   variant="outlined"
-                  sx={{ color: 'var(--av-ink)', borderColor: 'var(--av-line-strong)' }}
+                  sx={{ color: 'var(--to-ink)', borderColor: 'var(--to-line-strong)' }}
                 >
                   Explore the product
                 </Button>
@@ -136,7 +136,7 @@ export default function MarketingPage({
               sx={{
                 width: '100%',
                 display: 'flex',
-                justify: 'center',
+                justifyContent: 'center',
                 alignItems: 'center',
                 transform: { lg: 'scale(1.15)' },
                 transformOrigin: 'center center',
@@ -169,16 +169,16 @@ export default function MarketingPage({
                   sx={{
                     p: { xs: 3, md: 5 },
                     borderRadius: 5,
-                    bgcolor: 'var(--av-paper)',
-                    border: '1px solid var(--av-line)',
-                    boxShadow: '0 12px 35px rgba(255,107,74,0.05)',
+                    bgcolor: 'var(--to-paper)',
+                    border: '1px solid var(--to-line)',
+                    boxShadow: '0 12px 35px rgba(184,79,45,0.05)',
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' },
                     gap: { xs: 4, lg: 6 },
                     alignItems: 'center',
                     transition: 'transform 0.3s ease, border-color 0.3s ease',
                     '&:hover': {
-                      borderColor: '#ff6b4a',
+                      borderColor: '#B84F2D',
                       transform: 'translateY(-3px)',
                     },
                   }}
@@ -191,14 +191,14 @@ export default function MarketingPage({
                         fontWeight: 700,
                         fontSize: 'clamp(1.8rem,3vw,2.5rem)',
                         letterSpacing: '-.04em',
-                        color: 'var(--av-ink)',
+                        color: 'var(--to-ink)',
                       }}
                     >
                       {s.title}
                     </Typography>
 
                     {s.copy && (
-                      <Typography sx={{ color: 'var(--av-text)', lineHeight: 1.75, mt: 1.5, fontSize: '1.05rem' }}>
+                      <Typography sx={{ color: 'var(--to-text)', lineHeight: 1.75, mt: 1.5, fontSize: '1.05rem' }}>
                         {s.copy}
                       </Typography>
                     )}
@@ -206,7 +206,7 @@ export default function MarketingPage({
                     {s.items && (
                       <Box sx={{ display: 'grid', gap: 1.3, mt: 3 }}>
                         {s.items.map((x) => (
-                          <Typography key={x} sx={{ display: 'flex', gap: 1.2, color: 'var(--av-ink)', fontWeight: 600, fontSize: '.95rem' }}>
+                          <Typography key={x} sx={{ display: 'flex', gap: 1.2, color: 'var(--to-ink)', fontWeight: 600, fontSize: '.95rem' }}>
                             <CheckRounded sx={{ fontSize: 19, color: '#26866a', mt: .2 }} />
                             {x}
                           </Typography>
@@ -233,13 +233,13 @@ export default function MarketingPage({
                 sx={{
                   p: { xs: 3, md: 4.5 },
                   borderRadius: 4,
-                  bgcolor: isDarkCard ? '#101b28' : 'var(--av-paper)',
-                  border: '1px solid var(--av-line)',
-                  color: isDarkCard ? '#fff' : 'var(--av-ink)',
+                  bgcolor: isDarkCard ? '#28171D' : 'var(--to-paper)',
+                  border: '1px solid var(--to-line)',
+                  color: isDarkCard ? '#fff' : 'var(--to-ink)',
                   transition: 'transform 0.25s ease, box-shadow 0.25s ease',
                   '&:hover': {
                     transform: 'translateY(-3px)',
-                    boxShadow: '0 15px 35px rgba(255,107,74,0.08)',
+                    boxShadow: '0 15px 35px rgba(184,79,45,0.08)',
                   },
                 }}
               >
@@ -257,7 +257,7 @@ export default function MarketingPage({
                 {s.copy && (
                   <Typography
                     sx={{
-                      color: isDarkCard ? 'rgba(255,255,255,.68)' : 'var(--av-text)',
+                      color: isDarkCard ? 'rgba(255,255,255,.68)' : 'var(--to-text)',
                       lineHeight: 1.75,
                       mt: 1.5,
                     }}
@@ -273,11 +273,11 @@ export default function MarketingPage({
                         sx={{
                           display: 'flex',
                           gap: 1.2,
-                          color: isDarkCard ? 'rgba(255,255,255,.82)' : 'var(--av-text)',
+                          color: isDarkCard ? 'rgba(255,255,255,.82)' : 'var(--to-text)',
                           lineHeight: 1.55,
                         }}
                       >
-                        <CheckRounded sx={{ fontSize: 19, color: isDarkCard ? '#ff8268' : '#26866a', mt: .2 }} />
+                        <CheckRounded sx={{ fontSize: 19, color: isDarkCard ? '#F0B66E' : '#26866a', mt: .2 }} />
                         {x}
                       </Typography>
                     ))}
@@ -297,10 +297,10 @@ export default function MarketingPage({
             mx: 'auto',
             p: { xs: 4, md: 7 },
             borderRadius: 5,
-            bgcolor: '#ff6b4a',
+            bgcolor: '#B84F2D',
             color: '#fff',
             display: 'flex',
-            justify: 'space-between',
+            justifyContent: 'space-between',
             alignItems: 'center',
             gap: 3,
             flexWrap: 'wrap',
@@ -318,7 +318,7 @@ export default function MarketingPage({
             >
               Ready to connect the way your business works?
             </Typography>
-            <Typography sx={{ mt: 1, opacity: 0.9 }}>
+            <Typography sx={{ mt: 1, color: '#ffffff' }}>
               Talk to our team to build an ERP environment tailored to your exact industry handoffs.
             </Typography>
           </Box>
@@ -326,7 +326,7 @@ export default function MarketingPage({
             component={Link}
             href="/contact?intent=demo"
             variant="contained"
-            sx={{ bgcolor: '#101b28', color: '#fff', '&:hover': { bgcolor: '#1c2d42' } }}
+            sx={{ bgcolor: '#28171D', color: '#fff', '&:hover': { bgcolor: '#3A232C' } }}
           >
             Talk to our ERP team
           </Button>

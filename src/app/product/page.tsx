@@ -2,18 +2,19 @@ import type { Metadata } from 'next';
 import MarketingPage from '@/components/MarketingPage';
 
 export const metadata: Metadata = {
-  title: 'Product | Altavisor ERP',
+  title: 'ERP Product & Modules',
   description:
-    'Explore Altavisor ERP modules for customers, sales, jobs, production, purchasing, finance, users and business operations.',
+    'Explore TernOak ERP modules for customers, sales, jobs, production, purchasing, finance, users and business operations.',
+  alternates: { canonical: '/product' },
 };
 
 export default function Page() {
   return (
     <MarketingPage
-      eyebrow="The Altavisor platform"
+      eyebrow="The TernOak platform"
       title="One connected system for work, money and business relationships."
-      intro="Altavisor uses a master-data-first architecture: people and organizations become customers or suppliers; products and services carry pricing and cost context; sales, purchasing, jobs and accounting reuse those records. That continuity reduces duplicate entry and makes operational activity easier to trace."
-      illustrationSrc="/illustrations/product_platform.png"
+      intro="TernOak uses a master-data-first architecture: people and organizations become customers or suppliers; products and services carry pricing and cost context; sales, purchasing, jobs and accounting reuse those records. That continuity reduces duplicate entry and makes operational activity easier to trace."
+      illustrationSrc="/illustrations/product_platform.webp"
       sections={[
         {
           title: 'Sales & customer operations',
@@ -24,7 +25,7 @@ export default function Page() {
             'Prepare quotations and convert commercial activity into sales orders — available',
             'Create invoices, record payments and manage returns — available',
           ],
-          illustrationSrc: '/illustrations/product_sales.png',
+          illustrationSrc: '/illustrations/product_sales.webp',
         },
         {
           title: 'Jobs, production & profitability',
@@ -36,7 +37,7 @@ export default function Page() {
             'Compare estimated revenue and cost with actual profitability — available',
             'Dedicated project plans, tasks and schedules — planned',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/product_jobs.webp',
         },
         {
           title: 'Printing pricing & costing',
@@ -48,7 +49,7 @@ export default function Page() {
             'Enforce a configurable minimum charge — available',
             'Estimate material across used and off-cut area while applying ink cost to printed area — available',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/printing.webp',
         },
         {
           title: 'Printing production control',
@@ -60,7 +61,7 @@ export default function Page() {
             'Capture material, ink, print time, labour time and waste — available',
             'Derive categorized actual cost entries from configured rates — available',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/manufacturing.webp',
         },
         {
           title: 'Purchasing & supply',
@@ -72,7 +73,7 @@ export default function Page() {
             'Process purchase returns and purchasing reports — available',
             'Real-time inventory and warehouse stock ledger — planned',
           ],
-          illustrationSrc: '/illustrations/product_purchasing.png',
+          illustrationSrc: '/illustrations/product_purchasing.webp',
         },
         {
           title: 'Finance & accounting',
@@ -84,7 +85,7 @@ export default function Page() {
             'Use accounting dashboards for financial control — available',
             'Cross-module analytical reporting service — in development',
           ],
-          illustrationSrc: '/illustrations/product_finance.png',
+          illustrationSrc: '/illustrations/product_finance.webp',
         },
         {
           title: 'Users, access & traceability',
@@ -96,7 +97,7 @@ export default function Page() {
             'Review unified audit and activity records — partially available',
             'MFA, lockout and expanded security-event controls — planned',
           ],
-          illustrationSrc: '/illustrations/product_platform.png',
+          illustrationSrc: '/illustrations/product_platform.webp',
         },
         {
           title: 'Search, configuration & documents',
@@ -107,18 +108,18 @@ export default function Page() {
             'Attachment listing — partial; upload workflow planned',
             'Workflow approvals and notification engine — planned',
           ],
-          illustrationSrc: '/illustrations/product_platform.png',
+          illustrationSrc: '/illustrations/product_platform.webp',
         },
         {
           title: 'Company-specific deployment',
-          copy: 'Altavisor is designed as one complete deployment per client company rather than a shared database.',
+          copy: 'TernOak is designed as one complete deployment per client company rather than a shared database.',
           items: [
             'A dedicated application and database boundary per company',
             'Managed deployment and operational support options',
             'Role-based application access and activity tracking',
             'Backup and recovery procedures aligned to the selected hosting scope',
           ],
-          illustrationSrc: '/illustrations/product_platform.png',
+          illustrationSrc: '/illustrations/product_platform.webp',
         },
         {
           title: 'Implementation & extension',
@@ -130,7 +131,7 @@ export default function Page() {
             'Custom integrations and API development',
             'User training, go-live planning and ongoing support',
           ],
-          illustrationSrc: '/illustrations/field_service.png',
+          illustrationSrc: '/illustrations/field_service.webp',
         },
       ]}
     />

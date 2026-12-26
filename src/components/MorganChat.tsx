@@ -24,7 +24,7 @@ function MorganAvatar() {
   return (
     <Box sx={{
       width: 32, height: 32, borderRadius: '50%',
-      background: 'linear-gradient(135deg,#1f9277,#5147d9)',
+      background: 'linear-gradient(135deg,#B84F2D,#28171D)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
     }}>
       <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: '#fff' }} />
@@ -40,7 +40,7 @@ function TypingDots() {
     }}>
       {[0, 0.18, 0.36].map((delay) => (
         <Box key={delay} component="span" sx={{
-          width: 7, height: 7, borderRadius: '50%', background: 'var(--av-muted)',
+          width: 7, height: 7, borderRadius: '50%', background: 'var(--to-muted)',
           display: 'inline-block', animation: 'blink 1.2s infinite ease-in-out',
           animationDelay: `${delay}s`,
         }} />
@@ -125,7 +125,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
     setName(n);
     setEmail(em);
 
-    const greeting = `Hi ${n}! I'm Morgan, Altavisor's ERP advisor. Tell me how work moves through your business today, and where the biggest operational bottleneck appears.`;
+    const greeting = `Hi ${n}! I'm Morgan, TernOak's ERP advisor. Tell me how work moves through your business today, and where the biggest operational bottleneck appears.`;
     const initialMessages: Message[] = [{ role: 'morgan', content: greeting }];
     setMessages(initialMessages);
     setStep('chatting');
@@ -150,9 +150,9 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
     height: { xs: 480, md: 545 },
     borderRadius: { xs: '30px', md: '42px' },
     overflow: 'hidden',
-    background: 'var(--av-paper)',
-    border: '1px solid rgba(81,71,217,0.12)',
-    boxShadow: '0 24px 60px var(--av-shadow)',
+    background: 'var(--to-paper)',
+    border: '1px solid rgba(184,79,45,0.16)',
+    boxShadow: '0 24px 60px var(--to-shadow)',
     display: 'flex',
     flexDirection: 'column',
   };
@@ -160,18 +160,18 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
   return (
     <Box sx={panelSx}>
       {/* Header */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.4, px: 3, py: 2, borderBottom: '1px solid var(--av-line)', flexShrink: 0 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.4, px: 3, py: 2, borderBottom: '1px solid var(--to-line)', flexShrink: 0 }}>
         <MorganAvatar />
         <Box>
-          <Typography sx={{ color: 'var(--av-ink)', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.2 }}>Morgan</Typography>
-          <Typography sx={{ color: 'var(--av-muted)', fontSize: '0.78rem' }}>Altavisor AI Advisor</Typography>
+          <Typography sx={{ color: 'var(--to-ink)', fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.2 }}>Morgan</Typography>
+          <Typography sx={{ color: 'var(--to-muted)', fontSize: '0.78rem' }}>TernOak AI Advisor</Typography>
         </Box>
         <Box sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: 1 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.7 }}>
-            <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: step === 'done' ? '#f6b735' : '#1f9277' }} />
-            <Typography sx={{ color: 'var(--av-muted)', fontSize: '0.78rem' }}>{step === 'done' ? 'Handed off' : 'Online'}</Typography>
+            <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: step === 'done' ? '#F0B66E' : '#1f9277' }} />
+            <Typography sx={{ color: 'var(--to-muted)', fontSize: '0.78rem' }}>{step === 'done' ? 'Handed off' : 'Online'}</Typography>
           </Box>
-          <IconButton size="small" onClick={onClose} aria-label="Close Morgan chat" sx={{ color: 'var(--av-muted)', '&:hover': { color: 'var(--av-ink)' } }}>
+          <IconButton size="small" onClick={onClose} aria-label="Close Morgan chat" sx={{ color: 'var(--to-muted)', '&:hover': { color: 'var(--to-ink)' } }}>
             <CloseRoundedIcon sx={{ fontSize: 18 }} />
           </IconButton>
         </Box>
@@ -183,9 +183,9 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
           <Box sx={{ mb: 2.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1 }}>
               <MorganAvatar />
-              <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--av-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--av-line)', maxWidth: '88%' }}>
-                <Typography sx={{ color: 'var(--av-text)', fontSize: '0.93rem', lineHeight: 1.6 }}>
-                  Hi! I{"'"}m Morgan, Altavisor{"'"}s ERP advisor. I{"'"}ll learn how your operation works, then suggest relevant ERP functions and clearly label anything still on the roadmap.
+              <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--to-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--to-line)', maxWidth: '88%' }}>
+                <Typography sx={{ color: 'var(--to-text)', fontSize: '0.93rem', lineHeight: 1.6 }}>
+                  Hi! I{"'"}m Morgan, TernOak{"'"}s ERP advisor. I{"'"}ll learn how your operation works, then suggest relevant ERP functions and clearly label anything still on the roadmap.
                 </Typography>
               </Box>
             </Box>
@@ -194,7 +194,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
             <TextField label="Your name" name="name" required fullWidth size="small" autoFocus />
             <TextField label="Work email" name="email" type="email" required fullWidth size="small" />
             <Button type="submit" variant="contained" endIcon={<ArrowForwardRoundedIcon />}
-              sx={{ mt: 0.5, color: '#fff', background: 'var(--av-action)', '&:hover': { background: 'var(--av-action-hover)' } }}>
+              sx={{ mt: 0.5, color: '#fff', background: 'var(--to-action)', '&:hover': { background: 'var(--to-action-hover)' } }}>
               Start chatting
             </Button>
           </Box>
@@ -211,10 +211,10 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
                 <Box sx={{
                   maxWidth: '82%', px: 2, py: 1.5,
                   borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                  background: msg.role === 'user' ? 'var(--av-action)' : 'var(--av-section-alt, rgba(0,0,0,0.04))',
-                  border: msg.role === 'user' ? 'none' : '1px solid var(--av-line)',
+                  background: msg.role === 'user' ? 'var(--to-action)' : 'var(--to-section-alt, rgba(0,0,0,0.04))',
+                  border: msg.role === 'user' ? 'none' : '1px solid var(--to-line)',
                 }}>
-                  <Typography sx={{ color: msg.role === 'user' ? '#fff' : 'var(--av-text)', fontSize: '0.93rem', lineHeight: 1.6 }}>
+                  <Typography sx={{ color: msg.role === 'user' ? '#fff' : 'var(--to-text)', fontSize: '0.93rem', lineHeight: 1.6 }}>
                     {msg.content}
                   </Typography>
                 </Box>
@@ -224,7 +224,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
             {loading && (
               <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1 }}>
                 <MorganAvatar />
-                <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--av-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--av-line)' }}>
+                <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--to-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--to-line)' }}>
                   <TypingDots />
                 </Box>
               </Box>
@@ -248,9 +248,9 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
           </Box>
 
           {step === 'chatting' && (
-            <Box sx={{ px: 2.5, py: 2, borderTop: '1px solid var(--av-line)', flexShrink: 0 }}>
+            <Box sx={{ px: 2.5, py: 2, borderTop: '1px solid var(--to-line)', flexShrink: 0 }}>
               {error && (
-                <Typography role="alert" sx={{ color: '#ef5b42', fontSize: '0.82rem', lineHeight: 1.5, mb: 1.2 }}>
+                <Typography role="alert" sx={{ color: '#B84F2D', fontSize: '0.82rem', lineHeight: 1.5, mb: 1.2 }}>
                   {error}
                 </Typography>
               )}
@@ -272,10 +272,10 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
                   disabled={!input.trim() || loading}
                   aria-label="Send message"
                   sx={{
-                    alignSelf: 'flex-end', background: 'var(--av-action)', color: '#fff',
+                    alignSelf: 'flex-end', background: 'var(--to-action)', color: '#fff',
                     borderRadius: '12px', width: 40, height: 40,
-                    '&:hover': { background: 'var(--av-action-hover)' },
-                    '&:disabled': { background: 'var(--av-line)', color: 'var(--av-muted)' },
+                    '&:hover': { background: 'var(--to-action-hover)' },
+                    '&:disabled': { background: 'var(--to-line)', color: 'var(--to-muted)' },
                   }}
                 >
                   {loading ? <CircularProgress size={16} sx={{ color: '#fff' }} /> : <SendRoundedIcon sx={{ fontSize: 18 }} />}
@@ -289,11 +289,11 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
       {/* Blocked */}
       {step === 'blocked' && (
         <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', px: 3, py: 4, textAlign: 'center' }}>
-          <Box sx={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(239,91,66,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
-            <LockRoundedIcon sx={{ color: '#ef5b42', fontSize: 26 }} />
+          <Box sx={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(184,79,45,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
+            <LockRoundedIcon sx={{ color: '#B84F2D', fontSize: 26 }} />
           </Box>
-          <Typography variant="h6" sx={{ color: 'var(--av-ink)', mb: 1 }}>This channel is for professional use only</Typography>
-          <Typography sx={{ color: 'var(--av-text)', fontSize: '0.95rem', lineHeight: 1.65, maxWidth: 340 }}>
+          <Typography variant="h6" sx={{ color: 'var(--to-ink)', mb: 1 }}>This channel is for professional use only</Typography>
+          <Typography sx={{ color: 'var(--to-text)', fontSize: '0.95rem', lineHeight: 1.65, maxWidth: 340 }}>
             Morgan is here to help businesses and startups with software, AI, and infrastructure challenges.
           </Typography>
         </Box>

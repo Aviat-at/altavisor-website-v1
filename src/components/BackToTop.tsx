@@ -38,14 +38,14 @@ export default function BackToTop() {
         sx={{
           width: 44,
           height: 44,
-          background: 'var(--av-paper)',
-          border: '1px solid var(--av-line-strong)',
-          color: 'var(--av-ink)',
-          boxShadow: '0 4px 16px var(--av-shadow)',
+          background: 'var(--to-paper)',
+          border: '1px solid var(--to-line-strong)',
+          color: 'var(--to-ink)',
+          boxShadow: '0 4px 16px var(--to-shadow)',
           '&:hover': {
-            background: '#ef5b42',
+            background: '#B84F2D',
             color: '#ffffff',
-            borderColor: '#ef5b42',
+            borderColor: '#B84F2D',
           },
           transition: 'background 200ms ease, color 200ms ease, border-color 200ms ease',
         }}

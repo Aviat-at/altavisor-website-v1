@@ -44,12 +44,12 @@ describe('POST /api/morgan/notify — behavior', () => {
     expect(mockSend).toHaveBeenCalledOnce();
   });
 
-  it('sends to hello@altavisor.com', async () => {
+  it('sends to hello@ternoak.com', async () => {
     mockSend.mockResolvedValueOnce({ id: 'x' });
     await POST(req(VALID_BODY));
 
     const emailArgs = mockSend.mock.calls[0][0];
-    expect(emailArgs.to).toBe('hello@altavisor.com');
+    expect(emailArgs.to).toBe('hello@ternoak.com');
   });
 
   it('includes the lead name in the email subject', async () => {

@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import MarketingPage from '@/components/MarketingPage';
 
 export const metadata: Metadata = {
-  title: 'Industries | Altavisor ERP',
+  title: 'Industries',
   description:
     'ERP solutions for printing, construction, manufacturing, HVAC and field-service businesses.',
+  alternates: { canonical: '/industries' },
 };
 
 export default function Page() {
@@ -12,8 +13,8 @@ export default function Page() {
     <MarketingPage
       eyebrow="Industries"
       title="Designed for businesses where work happens beyond a desk."
-      intro="Altavisor is built around the connective tissue of operational businesses: customers, suppliers, priced work, materials, jobs, production evidence, costs and financial outcomes. Industry implementation adapts those foundations to the language and responsibilities of each company."
-      illustrationSrc="/illustrations/hero_erp_transparent.png"
+      intro="TernOak is built around the connective tissue of operational businesses: customers, suppliers, priced work, materials, jobs, production evidence, costs and financial outcomes. Industry implementation adapts those foundations to the language and responsibilities of each company."
+      illustrationSrc="/illustrations/hero_erp.webp"
       sections={[
         {
           title: 'Printing & signage',
@@ -23,7 +24,7 @@ export default function Page() {
             'Material, ink, machine, labour and waste costing',
             'Production routing, dependencies and operator records',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/printing.webp',
         },
         {
           title: 'Construction',
@@ -33,7 +34,7 @@ export default function Page() {
             'Keep supplier purchases closer to active work',
             'Review estimated and actual job outcomes',
           ],
-          illustrationSrc: '/illustrations/plumbing.png',
+          illustrationSrc: '/illustrations/construction.webp',
         },
         {
           title: 'Manufacturing',
@@ -43,7 +44,7 @@ export default function Page() {
             'Capture production output against jobs',
             'Understand cost and margin by work order',
           ],
-          illustrationSrc: '/illustrations/hero_erp_transparent.png',
+          illustrationSrc: '/illustrations/manufacturing.webp',
         },
         {
           title: 'HVAC',
@@ -53,7 +54,7 @@ export default function Page() {
             'Preserve service and commercial context',
             'Move completed work toward invoice readiness',
           ],
-          illustrationSrc: '/illustrations/hvac.png',
+          illustrationSrc: '/illustrations/hvac.webp',
         },
         {
           title: 'Field service',
@@ -63,7 +64,7 @@ export default function Page() {
             'Keep updates with the job',
             'Improve the completion-to-invoice handoff',
           ],
-          illustrationSrc: '/illustrations/field_service.png',
+          illustrationSrc: '/illustrations/field_service.webp',
         },
         {
           title: 'Plumbing & electrical contractors',
@@ -73,17 +74,17 @@ export default function Page() {
             'Parts and equipment tracking',
             'Service completion evidence and billing',
           ],
-          illustrationSrc: '/illustrations/plumbing.png',
+          illustrationSrc: '/illustrations/plumbing.webp',
         },
         {
           title: 'Other operational services',
-          copy: 'Altavisor may suit other service businesses that manage repeatable customer work, purchased inputs, job-level costs and financial follow-through. Fit is confirmed through process discovery.',
+          copy: 'TernOak may suit other service businesses that manage repeatable customer work, purchased inputs, job-level costs and financial follow-through. Fit is confirmed through process discovery.',
           items: [
             'Master data continuity across teams',
             'Role-based permissions and access',
             'Managed deployment per company',
           ],
-          illustrationSrc: '/illustrations/product_platform.png',
+          illustrationSrc: '/illustrations/product_platform.webp',
         },
       ]}
     />

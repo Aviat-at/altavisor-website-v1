@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
@@ -7,18 +7,35 @@ import ReceiptLongRounded from '@mui/icons-material/ReceiptLongRounded';
 import PrecisionManufacturingRounded from '@mui/icons-material/PrecisionManufacturingRounded';
 import AccountBalanceWalletRounded from '@mui/icons-material/AccountBalanceWalletRounded';
 
-const steps = [
+type CapabilityStatus = 'Available' | 'In development' | 'Planned';
+
+const statusColor: Record<CapabilityStatus, { fg: string; bg: string }> = {
+  Available: { fg: '#237a5d', bg: 'rgba(38,134,106,.12)' },
+  'In development': { fg: '#9a6b00', bg: 'rgba(245,191,66,.18)' },
+  Planned: { fg: '#5c6b7a', bg: 'rgba(92,107,122,.12)' },
+};
+
+const steps: Array<{
+  num: string;
+  title: string;
+  icon: typeof ReceiptLongRounded;
+  subtitle: string;
+  description: string;
+  badge: string;
+  capabilities: Array<{ label: string; status: CapabilityStatus }>;
+}> = [
   {
     num: '01',
     title: 'Quotation & Customer Order',
     icon: ReceiptLongRounded,
     subtitle: 'Commercial Context',
     description:
-      'Define customers, services, group discounts, and dimensional print or service pricing. Instantly convert accepted quotations into priced work orders without data re-entry.',
+      'Define customers, services, group discounts, and dimensional print or service pricing. Convert accepted quotations into priced work orders without re-entering the same line-item data.',
     badge: 'Quotation → Work Order',
-    metrics: [
-      { label: 'Avg Quote Speed', val: '< 2 mins' },
-      { label: 'Pricing Accuracy', val: '100%' },
+    capabilities: [
+      { label: 'Dimensional, area and off-cut pricing', status: 'Available' },
+      { label: 'Customer-group discounts and minimum charges', status: 'Available' },
+      { label: 'Quotation to sales order without re-entry', status: 'Available' },
     ],
   },
   {
@@ -27,11 +44,12 @@ const steps = [
     icon: PrecisionManufacturingRounded,
     subtitle: 'Operational Execution',
     description:
-      'Route work to printing, cutting, or field service departments. Track labor time, material width/length, ink consumption, and subcontractor fees directly against the active job.',
-    badge: 'Real-time Production Ledger',
-    metrics: [
-      { label: 'Work Orders Tracked', val: 'Live' },
-      { label: 'Cost Variance', val: '< 1.2%' },
+      'Route work to printing, cutting, or field service departments. Record labour time, material consumption, ink usage and other job costs directly against the active job.',
+    badge: 'Production Records',
+    capabilities: [
+      { label: 'Department routing and job dependencies', status: 'Available' },
+      { label: 'Material, ink, machine, labour and waste capture', status: 'Available' },
+      { label: 'Automatic stock deduction from a warehouse ledger', status: 'Planned' },
     ],
   },
   {
@@ -40,22 +58,40 @@ const steps = [
     icon: AccountBalanceWalletRounded,
     subtitle: 'Financial Realization',
     description:
-      'Compare estimated revenue and cost against actual production expenses before closing. Issue invoices, record payments, and sync accounts receivable in one seamless step.',
+      'Compare estimated revenue and cost against recorded production costs before closing the job. Issue invoices, record payments, and post to accounts receivable in the same system.',
     badge: 'Estimated vs Actual Profitability',
-    metrics: [
-      { label: 'Time to Invoice', val: 'Same Day' },
-      { label: 'Margin Control', val: 'Automated' },
+    capabilities: [
+      { label: 'Estimated-versus-actual cost by job', status: 'Available' },
+      { label: 'Invoicing, payments and accounts receivable', status: 'Available' },
+      { label: 'Cross-module analytical reporting', status: 'In development' },
     ],
   },
 ];
 
 export default function InteractiveWorkflowStepper() {
   const [activeStep, setActiveStep] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  // Roving tabindex: arrows move focus and selection between steps, Home/End jump to the ends.
+  function onTabKeyDown(e: React.KeyboardEvent, idx: number) {
+    const last = steps.length - 1;
+    let next: number | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = idx === last ? 0 : idx + 1;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = idx === 0 ? last : idx - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = last;
+    if (next === null) return;
+    e.preventDefault();
+    setActiveStep(next);
+    tabRefs.current[next]?.focus();
+  }
 
   return (
     <Box sx={{ width: '100%', mx: 'auto' }}>
       {/* Stepper Header Navigation Tabs */}
       <Box
+        role="tablist"
+        aria-label="Business lifecycle stages"
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
@@ -69,38 +105,47 @@ export default function InteractiveWorkflowStepper() {
           return (
             <Box
               key={step.num}
+              component="button"
+              type="button"
+              role="tab"
+              id={`workflow-tab-${idx}`}
+              aria-selected={isActive}
+              aria-controls={`workflow-panel-${idx}`}
+              tabIndex={isActive ? 0 : -1}
+              ref={(el: HTMLButtonElement | null) => {
+                tabRefs.current[idx] = el;
+              }}
               onClick={() => setActiveStep(idx)}
+              onKeyDown={(e: React.KeyboardEvent) => onTabKeyDown(e, idx)}
               sx={{
+                font: 'inherit',
+                textAlign: 'left',
+                width: '100%',
                 p: 3,
                 borderRadius: 4,
-                bgcolor: isActive ? '#ff6b4a' : 'var(--av-paper)',
-                color: isActive ? '#ffffff' : 'var(--av-ink)',
+                bgcolor: isActive ? '#B84F2D' : 'var(--to-paper)',
+                color: isActive ? '#ffffff' : 'var(--to-ink)',
                 border: '1px solid',
-                borderColor: isActive ? '#ff6b4a' : 'var(--av-line)',
+                borderColor: isActive ? '#B84F2D' : 'var(--to-line)',
                 cursor: 'pointer',
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                boxShadow: isActive ? '0 12px 30px rgba(255,107,74,0.3)' : 'none',
+                boxShadow: isActive ? '0 12px 30px rgba(184,79,45,0.3)' : 'none',
                 transform: isActive ? 'translateY(-2px)' : 'none',
-                '&:hover': {
-                  borderColor: '#ff6b4a',
-                },
+                '&:hover': { borderColor: '#B84F2D' },
+                '&:focus-visible': { outline: '3px solid #28171D', outlineOffset: 2 },
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-                <Typography
-                  sx={{
-                    fontSize: '.8rem',
-                    fontWeight: 800,
-                    opacity: isActive ? 0.9 : 0.6,
-                  }}
-                >
+                <Typography component="span" sx={{ fontSize: '.8rem', fontWeight: 800, opacity: isActive ? 0.9 : 0.6 }}>
                   STEP {step.num}
                 </Typography>
-                <IconComp sx={{ fontSize: 24, color: isActive ? '#ffffff' : '#ff6b4a' }} />
+                <IconComp sx={{ fontSize: 24, color: isActive ? '#ffffff' : 'var(--to-accent)' }} />
               </Box>
 
               <Typography
+                component="span"
                 sx={{
+                  display: 'block',
                   fontFamily: 'var(--font-syne)',
                   fontSize: '1.15rem',
                   fontWeight: 700,
@@ -111,11 +156,8 @@ export default function InteractiveWorkflowStepper() {
                 {step.title}
               </Typography>
               <Typography
-                sx={{
-                  fontSize: '.78rem',
-                  fontWeight: 600,
-                  opacity: isActive ? 0.85 : 0.7,
-                }}
+                component="span"
+                sx={{ display: 'block', fontSize: '.78rem', fontWeight: 600, opacity: isActive ? 0.85 : 0.7 }}
               >
                 {step.subtitle}
               </Typography>
@@ -126,11 +168,14 @@ export default function InteractiveWorkflowStepper() {
 
       {/* Active Step Content Showcase Box */}
       <Box
+        role="tabpanel"
+        id={`workflow-panel-${activeStep}`}
+        aria-labelledby={`workflow-tab-${activeStep}`}
         sx={{
           p: { xs: 3.5, md: 5 },
           borderRadius: 5,
-          bgcolor: 'var(--av-paper)',
-          border: '1px solid var(--av-line)',
+          bgcolor: 'var(--to-paper)',
+          border: '1px solid var(--to-line)',
           boxShadow: '0 20px 50px rgba(0,0,0,0.04)',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: '1.2fr 0.8fr' },
@@ -145,8 +190,8 @@ export default function InteractiveWorkflowStepper() {
                 px: 2,
                 py: 0.5,
                 borderRadius: 2,
-                bgcolor: 'rgba(255,107,74,0.12)',
-                color: '#d9573a',
+                bgcolor: 'rgba(184,79,45,0.12)',
+                color: 'var(--to-accent)',
                 fontSize: '.75rem',
                 fontWeight: 800,
               }}
@@ -161,7 +206,7 @@ export default function InteractiveWorkflowStepper() {
               fontFamily: 'var(--font-syne)',
               fontSize: { xs: '1.6rem', md: '2.2rem' },
               fontWeight: 700,
-              color: 'var(--av-ink)',
+              color: 'var(--to-ink)',
               letterSpacing: '-.03em',
               mb: 2,
             }}
@@ -169,55 +214,61 @@ export default function InteractiveWorkflowStepper() {
             {steps[activeStep].title}
           </Typography>
 
-          <Typography
-            sx={{
-              color: 'var(--av-text)',
-              fontSize: '1.05rem',
-              lineHeight: 1.7,
-              mb: 3,
-            }}
-          >
+          <Typography sx={{ color: 'var(--to-text)', fontSize: '1.05rem', lineHeight: 1.7, mb: 3 }}>
             {steps[activeStep].description}
           </Typography>
 
           {/* Step indicator buttons */}
           <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
             <Box sx={{ display: 'flex', gap: 1 }}>
-              {steps.map((_, i) => (
+              {steps.map((s, i) => (
                 <Box
-                  key={i}
+                  key={s.num}
+                  component="button"
+                  type="button"
+                  aria-label={`Show step ${s.num}: ${s.title}`}
                   onClick={() => setActiveStep(i)}
                   sx={{
+                    p: 0,
+                    border: 'none',
                     width: i === activeStep ? 24 : 8,
                     height: 8,
                     borderRadius: 4,
-                    bgcolor: i === activeStep ? '#ff6b4a' : 'var(--av-line-strong)',
+                    bgcolor: i === activeStep ? '#B84F2D' : 'var(--to-line-strong)',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease',
+                    '&:focus-visible': { outline: '3px solid #28171D', outlineOffset: 3 },
                   }}
                 />
               ))}
             </Box>
-            <Typography
+            <Box
+              component="button"
+              type="button"
               onClick={() => setActiveStep((activeStep + 1) % steps.length)}
               sx={{
+                font: 'inherit',
+                bgcolor: 'transparent',
+                border: 'none',
+                p: 0,
                 fontSize: '.85rem',
                 fontWeight: 700,
-                color: '#ff6b4a',
+                color: 'var(--to-accent)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 0.5,
                 ml: 2,
-                '&:hover': { color: '#e85d3f' },
+                '&:hover': { color: 'var(--to-accent)' },
+                '&:focus-visible': { outline: '3px solid #28171D', outlineOffset: 3 },
               }}
             >
               Next step <ArrowForwardRounded sx={{ fontSize: 16 }} />
-            </Typography>
+            </Box>
           </Box>
         </Box>
 
-        {/* Metric Highlights Sidebar */}
+        {/* Capability status sidebar */}
         <Box
           sx={{
             display: 'flex',
@@ -225,28 +276,52 @@ export default function InteractiveWorkflowStepper() {
             gap: 2,
             p: 3,
             borderRadius: 4,
-            bgcolor: 'var(--av-soft-alt)',
-            border: '1px solid var(--av-line)',
+            bgcolor: 'var(--to-soft-alt)',
+            border: '1px solid var(--to-line)',
           }}
         >
-          <Typography sx={{ fontSize: '.75rem', fontWeight: 800, color: 'var(--av-muted)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
-            Operational Impact
+          <Typography
+            sx={{
+              fontSize: '.75rem',
+              fontWeight: 800,
+              color: 'var(--to-muted)',
+              letterSpacing: '.08em',
+              textTransform: 'uppercase',
+            }}
+          >
+            Capability status
           </Typography>
-          {steps[activeStep].metrics.map((m) => (
+          {steps[activeStep].capabilities.map((c) => (
             <Box
-              key={m.label}
+              key={c.label}
               sx={{
-                p: 2.5,
+                p: 2,
                 borderRadius: 3,
-                bgcolor: 'var(--av-paper)',
-                border: '1px solid var(--av-line)',
+                bgcolor: 'var(--to-paper)',
+                border: '1px solid var(--to-line)',
                 display: 'flex',
-                alignItems: 'center',
-                justify: 'space-between',
+                flexDirection: 'column',
+                gap: 1,
               }}
             >
-              <Typography sx={{ fontSize: '.88rem', fontWeight: 600, color: 'var(--av-ink)' }}>{m.label}</Typography>
-              <Typography sx={{ fontSize: '1.2rem', fontWeight: 800, color: '#ff6b4a' }}>{m.val}</Typography>
+              <Typography sx={{ fontSize: '.88rem', fontWeight: 600, color: 'var(--to-ink)', lineHeight: 1.45 }}>
+                {c.label}
+              </Typography>
+              <Typography
+                component="span"
+                sx={{
+                  alignSelf: 'flex-start',
+                  px: 1.2,
+                  py: 0.3,
+                  borderRadius: 1.5,
+                  fontSize: '.68rem',
+                  fontWeight: 800,
+                  color: statusColor[c.status].fg,
+                  bgcolor: statusColor[c.status].bg,
+                }}
+              >
+                {c.status}
+              </Typography>
             </Box>
           ))}
         </Box>

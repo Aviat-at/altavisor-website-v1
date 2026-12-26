@@ -40,14 +40,14 @@ export default function FAQ() {
   const [expanded, setExpanded] = useState<number | false>(0);
 
   return (
-    <Box component="section" id="faq" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 9, md: 14 }, background: 'var(--av-soft)' }}>
+    <Box component="section" id="faq" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 9, md: 14 }, background: 'var(--to-soft)' }}>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.82fr 1.18fr' }, gap: { xs: 4, md: 9 } }}>
         <Box>
           <SectionLabel>FAQ</SectionLabel>
-          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.4rem)', lineHeight: 0.98, mb: 2.2 }}>
+          <Typography variant="h2" sx={{ color: 'var(--to-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.4rem)', lineHeight: 0.98, mb: 2.2 }}>
             Straight answers, before we start.
           </Typography>
-          <Typography sx={{ color: 'var(--av-text)', fontSize: '1.06rem', lineHeight: 1.75, maxWidth: 470 }}>
+          <Typography sx={{ color: 'var(--to-text)', fontSize: '1.06rem', lineHeight: 1.75, maxWidth: 470 }}>
             Still thinking through the shape of the problem? That is a perfectly good place to begin.
           </Typography>
         </Box>
@@ -60,21 +60,21 @@ export default function FAQ() {
               disableGutters
               elevation={0}
               sx={{
-                borderTop: '1px solid var(--av-line-strong)',
-                borderBottom: index === faqs.length - 1 ? '1px solid var(--av-line-strong)' : 'none',
+                borderTop: '1px solid var(--to-line-strong)',
+                borderBottom: index === faqs.length - 1 ? '1px solid var(--to-line-strong)' : 'none',
                 borderRadius: '0 !important',
                 background: 'transparent',
                 '&:before': { display: 'none' },
               }}
             >
               <AccordionSummary
-                expandIcon={expanded === index ? <RemoveRoundedIcon sx={{ color: '#ef5b42' }} /> : <AddRoundedIcon sx={{ color: 'var(--av-muted)' }} />}
+                expandIcon={expanded === index ? <RemoveRoundedIcon sx={{ color: 'var(--to-accent)' }} /> : <AddRoundedIcon sx={{ color: 'var(--to-muted)' }} />}
                 sx={{ px: 0, py: 1.2 }}
               >
-                <Typography sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.05rem', md: '1.16rem' }, fontWeight: 700 }}>{faq.q}</Typography>
+                <Typography sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.05rem', md: '1.16rem' }, fontWeight: 700 }}>{faq.q}</Typography>
               </AccordionSummary>
               <AccordionDetails sx={{ px: 0, pt: 0, pb: 2.4 }}>
-                <Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', lineHeight: 1.8, maxWidth: 700 }}>{faq.a}</Typography>
+                <Typography sx={{ color: 'var(--to-text)', fontSize: '1rem', lineHeight: 1.8, maxWidth: 700 }}>{faq.a}</Typography>
               </AccordionDetails>
             </Accordion>
           ))}

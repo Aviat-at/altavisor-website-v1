@@ -13,7 +13,7 @@ const stats: (InfoDialogItem & { value: string; label: string })[] = [
     summary: 'Our earliest production ERP has been running continuously since 2019.',
     details: ['We design for the years after launch: maintainable code, documented architecture, repeatable deployments, and direct support when the product evolves.'],
     highlights: ['Production-minded', 'Long-term support', 'Documented systems'],
-    accent: '#5147d9',
+    accent: 'var(--to-accent)',
   },
   {
     value: '2 weeks',
@@ -23,7 +23,7 @@ const stats: (InfoDialogItem & { value: string; label: string })[] = [
     summary: 'Projects move in focused two-week sprints with visible progress and a live staging environment.',
     details: ['A small first increment validates the direction quickly. You can respond to a working product, not wait months for a large reveal.'],
     highlights: ['Two-week sprints', 'Live staging', 'Direct feedback'],
-    accent: '#ef5b42',
+    accent: 'var(--to-accent)',
   },
   {
     value: '24 hrs',
@@ -52,7 +52,7 @@ export default function Stats() {
 
   return (
     <>
-      <Box component="section" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 3, md: 4 }, background: 'var(--av-paper)', borderTop: '1px solid var(--av-line)', borderBottom: '1px solid var(--av-line)' }}>
+      <Box component="section" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 3, md: 4 }, background: 'var(--to-paper)', borderTop: '1px solid var(--to-line)', borderBottom: '1px solid var(--to-line)' }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' } }}>
           {stats.map((stat, index) => (
             <Box
@@ -70,16 +70,16 @@ export default function Stats() {
                 px: { xs: 1.5, md: 3 },
                 py: { xs: 2, md: 2.5 },
                 cursor: 'pointer',
-                borderRight: { xs: index % 2 === 0 ? '1px solid var(--av-line)' : 'none', md: index < stats.length - 1 ? '1px solid var(--av-line)' : 'none' },
-                borderBottom: { xs: index < 2 ? '1px solid var(--av-line)' : 'none', md: 'none' },
+                borderRight: { xs: index % 2 === 0 ? '1px solid var(--to-line)' : 'none', md: index < stats.length - 1 ? '1px solid var(--to-line)' : 'none' },
+                borderBottom: { xs: index < 2 ? '1px solid var(--to-line)' : 'none', md: 'none' },
                 transition: 'background 180ms ease',
-                '&:hover': { background: 'var(--av-soft)' },
+                '&:hover': { background: 'var(--to-soft)' },
               }}
             >
-              <Typography sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.75rem', md: '2.5rem' }, fontWeight: 600, letterSpacing: '-0.07em', mb: 0.5 }}>
+              <Typography sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.75rem', md: '2.5rem' }, fontWeight: 600, letterSpacing: '-0.07em', mb: 0.5 }}>
                 {stat.value}
               </Typography>
-              <Typography sx={{ color: 'var(--av-text)', fontSize: '0.9rem', lineHeight: 1.5, fontWeight: 600 }}>{stat.label}</Typography>
+              <Typography sx={{ color: 'var(--to-text)', fontSize: '0.9rem', lineHeight: 1.5, fontWeight: 600 }}>{stat.label}</Typography>
             </Box>
           ))}
         </Box>

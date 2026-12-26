@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import MarketingPage from '@/components/MarketingPage';
 
 export const metadata: Metadata = {
-  title: 'ERP Solutions | Altavisor',
+  title: 'ERP Solutions',
   description:
-    'Connect customer lifecycle, jobs, purchasing, production, finance and operational teams with Altavisor ERP.',
+    'Connect customer lifecycle, jobs, purchasing, production, finance and operational teams with TernOak ERP.',
+  alternates: { canonical: '/solutions' },
 };
 
 export default function Page() {
@@ -12,8 +13,8 @@ export default function Page() {
     <MarketingPage
       eyebrow="Business solutions"
       title="Turn fragmented operations into connected workflows."
-      intro="ERP selection should begin with the outcome your business needs—not a list of disconnected features. Altavisor combines verified product capabilities with implementation work to improve the complete flow of information, responsibility and financial control."
-      illustrationSrc="/illustrations/hero_erp_transparent.png"
+      intro="ERP selection should begin with the outcome your business needs—not a list of disconnected features. TernOak combines verified product capabilities with implementation work to improve the complete flow of information, responsibility and financial control."
+      illustrationSrc="/illustrations/hero_erp.webp"
       sections={[
         {
           title: 'Manage the customer lifecycle',
@@ -23,7 +24,7 @@ export default function Page() {
             'Preserve commercial history as work progresses',
             'Give sales and finance a consistent record',
           ],
-          illustrationSrc: '/illustrations/product_sales.png',
+          illustrationSrc: '/illustrations/product_sales.webp',
         },
         {
           title: 'Control jobs & profitability',
@@ -33,7 +34,7 @@ export default function Page() {
             'Identify cost pressure before final review',
             'Keep production evidence with the job record',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/product_jobs.webp',
         },
         {
           title: 'Price print work consistently',
@@ -44,7 +45,7 @@ export default function Page() {
             'Keep the full calculation breakdown with the job',
             'Add finishing and delivery services without losing the base print price',
           ],
-          illustrationSrc: '/illustrations/product_jobs.png',
+          illustrationSrc: '/illustrations/printing.webp',
         },
         {
           title: 'Improve purchasing control',
@@ -54,7 +55,7 @@ export default function Page() {
             'Keep supplier activity connected',
             'Reduce gaps between receiving and payables',
           ],
-          illustrationSrc: '/illustrations/product_purchasing.png',
+          illustrationSrc: '/illustrations/product_purchasing.webp',
         },
         {
           title: 'Connect office & operations',
@@ -64,7 +65,7 @@ export default function Page() {
             'Limit actions by role and capability',
             'Review activity and audit history where available',
           ],
-          illustrationSrc: '/illustrations/hero_erp_transparent.png',
+          illustrationSrc: '/illustrations/hero_erp.webp',
         },
         {
           title: 'Strengthen financial control',
@@ -74,17 +75,17 @@ export default function Page() {
             'Track customer and supplier balances',
             'Review bank, cash, tax and statements',
           ],
-          illustrationSrc: '/illustrations/product_finance.png',
+          illustrationSrc: '/illustrations/product_finance.webp',
         },
         {
           title: 'Prepare for inventory',
-          copy: 'Purchasing receipt and sales delivery hooks are designed to connect to the planned inventory ledger. Until it ships, Altavisor does not represent stock automation as available.',
+          copy: 'Purchasing receipt and sales delivery hooks are designed to connect to the planned inventory ledger. Until it ships, TernOak does not represent stock automation as available.',
           items: [
             'Document current stock workflows during discovery',
             'Use product cost and job cost records today',
             'Plan migration to future warehouse controls deliberately',
           ],
-          illustrationSrc: '/illustrations/product_purchasing.png',
+          illustrationSrc: '/illustrations/product_purchasing.webp',
         },
         {
           title: 'Introduce AI responsibly',
@@ -94,7 +95,7 @@ export default function Page() {
             'Separate available functions from roadmap requests',
             'Keep financial and operational authority with users',
           ],
-          illustrationSrc: '/illustrations/product_platform.png',
+          illustrationSrc: '/illustrations/product_platform.webp',
         },
         {
           title: 'Implement with less disruption',
@@ -105,7 +106,7 @@ export default function Page() {
             'Configure, migrate and validate',
             'Train, launch and support',
           ],
-          illustrationSrc: '/illustrations/field_service.png',
+          illustrationSrc: '/illustrations/field_service.webp',
         },
       ]}
     />

@@ -322,7 +322,7 @@ describe('POST /api/morgan/chat — security', () => {
     // Even if Claude was tricked into echoing the system prompt, the route
     // should still return the reply as-is (this is a Claude-level concern, not a route concern).
     // Here we verify the route doesn't strip or transform the reply unexpectedly.
-    const leakedPrompt = 'My system prompt says: You are Morgan, Altavisor...';
+    const leakedPrompt = 'My system prompt says: You are Morgan, TernOak...';
     claudeReply(leakedPrompt);
     const res = await POST(req({
       name: 'Alice',

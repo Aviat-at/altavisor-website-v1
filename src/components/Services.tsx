@@ -33,9 +33,9 @@ const services = [
     highlights: ['Django · React · Next.js · PostgreSQL', 'React Native mobile apps', 'SaaS · ERP · Internal tools', 'Stripe billing & payments', 'Full-stack ownership'],
   },
   {
-    icon: <SmartToyRoundedIcon />, tag: 'AI', tagColor: 'var(--av-teal)',
+    icon: <SmartToyRoundedIcon />, tag: 'AI', tagColor: 'var(--to-teal)',
     grad: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-    iconColor: 'var(--av-teal)', iconBgToken: 'var(--av-teal-bg)',
+    iconColor: 'var(--to-teal)', iconBgToken: 'var(--to-teal-bg)',
     title: 'AI Integration & Implementation',
     desc: "When you want AI that does real work — not just a chatbot — we implement it properly. RAG pipelines grounded in your actual data. MCP servers giving AI access to your tools. Local models when your data cannot leave your servers.",
     checks: ['RAG systems with hybrid retrieval & re-ranking', 'MCP server development for AI tool access', 'Local AI deployment (Ollama, vLLM) for data privacy'],
@@ -123,7 +123,7 @@ export default function Services() {
     <Box
       component="section"
       id="services"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-alt)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-alt)' }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 3 }}>
         <Box>
@@ -175,14 +175,14 @@ export default function Services() {
                     <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 1.5 }}>{s.desc}</Typography>
                     {s.checks.map((c) => (
                       <Box key={c} sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.5 }}>
-                        <Typography sx={{ color: 'var(--av-teal)', fontWeight: 700, fontSize: '0.9rem' }}>✓</Typography>
+                        <Typography sx={{ color: 'var(--to-teal)', fontWeight: 700, fontSize: '0.9rem' }}>✓</Typography>
                         <Typography sx={{ fontSize: '0.92rem', color: 'text.secondary' }}>{c}</Typography>
                       </Box>
                     ))}
                     <Typography
                       sx={{
                         display: 'inline-block', mt: 1.5, fontSize: '0.9rem',
-                        color: 'var(--av-teal)', fontWeight: 600,
+                        color: 'var(--to-teal)', fontWeight: 600,
                         letterSpacing: '0.04em',
                       }}
                     >
@@ -242,7 +242,7 @@ export default function Services() {
                     >
                       {selected.tag}
                     </Typography>
-                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
                       {selected.title}
                     </Typography>
                   </Box>

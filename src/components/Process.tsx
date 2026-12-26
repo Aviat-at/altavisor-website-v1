@@ -90,7 +90,7 @@ export default function Process() {
     <Box
       component="section"
       id="process"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-deep)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>How We Work</CenteredSectionLabel>
@@ -127,13 +127,13 @@ export default function Process() {
                 '&:hover': { bgcolor: cellHover },
               }}
             >
-              <Box sx={{ color: 'var(--av-teal)', mb: 1.5 }}>{s.icon}</Box>
-              <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--av-teal)', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
+              <Box sx={{ color: 'var(--to-teal)', mb: 1.5 }}>{s.icon}</Box>
+              <Typography sx={{ fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.1em', color: 'var(--to-teal)', mb: 1.5, fontFamily: 'var(--font-syne), "Syne", sans-serif' }}>
                 {s.num}
               </Typography>
               <Typography variant="h6" sx={{ fontSize: '1rem', mb: 1, lineHeight: 1.3 }}>{s.title}</Typography>
               <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.94rem', mb: 1.5 }}>{s.desc}</Typography>
-              <Typography sx={{ fontSize: '0.86rem', color: 'var(--av-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
+              <Typography sx={{ fontSize: '0.86rem', color: 'var(--to-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
                 Learn more →
               </Typography>
             </Box>
@@ -159,8 +159,8 @@ export default function Process() {
                     sx={{
                       width: 52, height: 52, borderRadius: '14px', flexShrink: 0,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: 'var(--av-teal)',
-                      background: 'var(--av-teal-bg)',
+                      color: 'var(--to-teal)',
+                      background: 'var(--to-teal-bg)',
                       border: '1px solid rgba(0,194,203,0.15)',
                     }}
                   >
@@ -170,13 +170,13 @@ export default function Process() {
                     <Typography
                       sx={{
                         fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.12em',
-                        color: 'var(--av-teal)', mb: 0.4,
+                        color: 'var(--to-teal)', mb: 0.4,
                         fontFamily: 'var(--font-syne), "Syne", sans-serif',
                       }}
                     >
                       Step {selected.num}
                     </Typography>
-                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.55rem', md: '2.05rem' }, lineHeight: 1.15 }}>
                       {selected.title}
                     </Typography>
                   </Box>
