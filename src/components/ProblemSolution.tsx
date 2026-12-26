@@ -22,8 +22,8 @@ const challenges = [
       'We map the workflow, automate the repeatable steps, and preserve human review where judgment or risk makes it valuable.',
     ],
     highlights: ['Workflow automation', 'AI integration', 'Human-in-the-loop verification'],
-    color: '#ef5b42',
-    bg: '#fff2ee',
+    color: 'var(--to-accent)',
+    bg: 'var(--to-soft)',
   },
   {
     icon: <SchemaRoundedIcon />,
@@ -37,8 +37,8 @@ const challenges = [
       'We build a product around your terminology, your users, your data model, and the edge cases that make the work specific.',
     ],
     highlights: ['Custom web app', 'Mobile app', 'ERP', 'SaaS platform'],
-    color: '#5147d9',
-    bg: '#f0efff',
+    color: 'var(--to-accent)',
+    bg: 'var(--to-soft)',
   },
   {
     icon: <AutoAwesomeRoundedIcon />,
@@ -62,15 +62,15 @@ export default function ProblemSolution() {
 
   return (
     <>
-    <Box component="section" id="who-we-help" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 9, md: 15 }, background: 'var(--av-bg)' }}>
+    <Box component="section" id="who-we-help" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 9, md: 15 }, background: 'var(--to-bg)' }}>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.9fr 1.1fr' }, gap: { xs: 3, md: 8 }, alignItems: 'end', mb: 6 }}>
         <Box>
           <SectionLabel>Where we create leverage</SectionLabel>
-          <Typography variant="h2" sx={{ color: 'var(--av-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.6rem)', lineHeight: 0.98 }}>
+          <Typography variant="h2" sx={{ color: 'var(--to-ink)', fontSize: 'clamp(2.4rem, 5vw, 4.6rem)', lineHeight: 0.98 }}>
             Start with the real problem.
           </Typography>
         </Box>
-        <Typography sx={{ color: 'var(--av-text)', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.75, maxWidth: 620 }}>
+        <Typography sx={{ color: 'var(--to-text)', fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.75, maxWidth: 620 }}>
           Good software is not a pile of features. It is a sharper way to run the work, a better experience for the people using it, and a system your team can trust after launch.
         </Typography>
       </Box>
@@ -111,10 +111,10 @@ export default function ProblemSolution() {
               flexDirection: 'column',
               borderRadius: '22px',
               cursor: 'pointer',
-              background: 'var(--av-paper)',
-              border: '1px solid var(--av-line)',
+              background: 'var(--to-paper)',
+              border: '1px solid var(--to-line)',
               transition: 'transform 220ms ease, box-shadow 220ms ease',
-              '&:hover': { transform: 'translateY(-7px)', boxShadow: '0 22px 45px var(--av-shadow)' },
+              '&:hover': { transform: 'translateY(-7px)', boxShadow: '0 22px 45px var(--to-shadow)' },
             }}
           >
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
@@ -123,8 +123,8 @@ export default function ProblemSolution() {
               </Box>
               <Typography sx={{ color: '#89938f', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.12em' }}>{challenge.index}</Typography>
             </Box>
-            <Typography variant="h5" sx={{ color: 'var(--av-ink)', fontSize: '1.35rem', lineHeight: 1.24, mb: 1.5 }}>{challenge.title}</Typography>
-            <Typography sx={{ color: 'var(--av-text)', fontSize: '1rem', lineHeight: 1.75, mb: 3 }}>{challenge.desc}</Typography>
+            <Typography variant="h5" sx={{ color: 'var(--to-ink)', fontSize: '1.35rem', lineHeight: 1.24, mb: 1.5 }}>{challenge.title}</Typography>
+            <Typography sx={{ color: 'var(--to-text)', fontSize: '1rem', lineHeight: 1.75, mb: 3 }}>{challenge.desc}</Typography>
             <Box sx={{ mt: 'auto', display: 'flex', alignItems: 'center', gap: 0.5, color: challenge.color }}>
               <Typography sx={{ fontSize: '0.9rem', fontWeight: 700 }}>{challenge.link}</Typography>
               <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />

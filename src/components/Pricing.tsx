@@ -52,7 +52,7 @@ export default function Pricing() {
     <Box
       component="section"
       id="pricing"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-alt)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-alt)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 2 }}>
         <CenteredSectionLabel>Pricing</CenteredSectionLabel>
@@ -82,12 +82,12 @@ export default function Pricing() {
               onClick={() => setPeriod(p)}
               sx={{
                 px: 2.5, py: 1,
-                background: period === p ? 'var(--av-teal)' : 'transparent',
+                background: period === p ? 'var(--to-teal)' : 'transparent',
                 color: period === p ? '#080808' : 'text.secondary',
                 fontWeight: period === p ? 700 : 400,
                 fontSize: '0.85rem',
                 border: 'none !important',
-                '&:hover': { background: period === p ? 'var(--av-teal)' : toggleHover },
+                '&:hover': { background: period === p ? 'var(--to-teal)' : toggleHover },
                 transition: 'all 0.2s',
               }}
             >
@@ -153,8 +153,8 @@ export default function Pricing() {
                     sx={{
                       mb: 2.5,
                       ...(plan.featured
-                        ? { background: 'var(--av-teal)', color: '#080808', '&:hover': { background: '#00a8b0' } }
-                        : { borderColor: outlinedBorder, color: 'text.primary', '&:hover': { borderColor: 'var(--av-teal)', color: 'var(--av-teal)' } }),
+                        ? { background: 'var(--to-teal)', color: '#080808', '&:hover': { background: '#00a8b0' } }
+                        : { borderColor: outlinedBorder, color: 'text.primary', '&:hover': { borderColor: 'var(--to-teal)', color: 'var(--to-teal)' } }),
                     }}
                   >
                     {plan.prices[period] === 'Custom' ? 'Contact Us' : 'Get Started'}
@@ -164,7 +164,7 @@ export default function Pricing() {
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                     {plan.features.map((f) => (
                       <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                        <Typography sx={{ color: 'var(--av-teal)', fontWeight: 700, fontSize: '0.9rem', flexShrink: 0 }}>✓</Typography>
+                        <Typography sx={{ color: 'var(--to-teal)', fontWeight: 700, fontSize: '0.9rem', flexShrink: 0 }}>✓</Typography>
                         <Typography sx={{ fontSize: '0.84rem', color: featureText }}>{f}</Typography>
                       </Box>
                     ))}

@@ -3,16 +3,16 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useEffect, useRef, useState } from 'react';
 
-export default function SectionLabel({ children }: { children: React.ReactNode }) {
+export default function SectionLabel({ children, color = 'var(--to-accent)' }: { children: React.ReactNode; color?: string }) {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.75 }}>
-      <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: '#ef5b42' }} />
+      <Box sx={{ width: 8, height: 8, borderRadius: '50%', background: color }} />
       <Typography
         sx={{
           fontSize: '0.78rem',
           textTransform: 'uppercase',
           letterSpacing: '0.16em',
-          color: '#ef5b42',
+          color,
           fontWeight: 700,
         }}
       >

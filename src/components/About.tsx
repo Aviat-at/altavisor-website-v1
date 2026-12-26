@@ -18,7 +18,7 @@ const values = [
     title: 'Complete Project Lifecycle',
     desc: "We handle every phase — discovery, UI/UX design, development, testing, deployment, and ongoing support. One team, one engagement, complete delivery.",
     details: [
-      "When you work with Altavisor, you're not hiring a development shop that disappears after handing over a zip file. We own the full lifecycle: we start with a discovery session to understand your problem deeply, design the solution with your input, build it in two-week sprints with live demos, deploy it to production infrastructure we configure and manage, and remain available for support and iteration after launch.",
+      "When you work with TernOak, you're not hiring a development shop that disappears after handing over a zip file. We own the full lifecycle: we start with a discovery session to understand your problem deeply, design the solution with your input, build it in two-week sprints with live demos, deploy it to production infrastructure we configure and manage, and remain available for support and iteration after launch.",
       "This matters because software problems don't stop at go-live. Requirements evolve, bugs surface in edge cases, user behaviour reveals new priorities. Having the same engineering team from discovery through post-launch means context is never lost — we know why every decision was made and can evolve the system with that understanding intact.",
       "We deliberately keep our client roster small so every project gets full attention. You work directly with the engineers writing your code — no account managers, no junior developers assigned after the kickoff call. The people in your discovery session are the people deploying your application.",
     ],
@@ -93,7 +93,7 @@ export default function About() {
     <Box
       component="section"
       id="about"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-deep)' }}
     >
       <Grid container spacing={6} alignItems="center" sx={{ mb: 6 }}>
         <Grid item xs={12} md={6}>
@@ -104,7 +104,7 @@ export default function About() {
         </Grid>
         <Grid item xs={12} md={6}>
           <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.8, fontWeight: 300 }}>
-            Altavisor is a professional software development studio based in Waterloo, Ontario.
+            TernOak is a professional software development studio based in Waterloo, Ontario.
             We take on complete projects — web applications, mobile apps, AI systems, and custom business software —
             built specifically around your challenge. Every engagement runs the full lifecycle: discovery,
             design, development, deployment, and support. No templates, no handoffs, no shortcuts.
@@ -154,7 +154,7 @@ export default function About() {
                   <Typography
                     sx={{
                       fontSize: '0.88rem',
-                      color: 'var(--av-teal)',
+                      color: 'var(--to-teal)',
                       fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
@@ -189,14 +189,14 @@ export default function About() {
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       letterSpacing: '0.12em',
-                      color: 'var(--av-teal)',
+                      color: 'var(--to-teal)',
                       mb: 0.75,
                       fontFamily: 'var(--font-syne), "Syne", sans-serif',
                     }}
                   >
                     {selected.num}
                   </Typography>
-                  <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15 }}>
+                  <Typography variant="h4" sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15 }}>
                     {selected.title}
                   </Typography>
                 </Box>

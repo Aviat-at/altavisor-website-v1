@@ -14,7 +14,7 @@ export function ThemeContextProvider({ children }: { children: React.ReactNode }
   const [mode, setMode] = useState<ThemeMode>('light');
 
   useEffect(() => {
-    const saved = localStorage.getItem('altavisor-theme') as ThemeMode | null;
+    const saved = localStorage.getItem('ternoak-theme') as ThemeMode | null;
     if (saved === 'light' || saved === 'dark') {
       setMode(saved);
       document.documentElement.setAttribute('data-theme', saved);
@@ -26,7 +26,7 @@ export function ThemeContextProvider({ children }: { children: React.ReactNode }
   const toggleTheme = () => {
     setMode((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('altavisor-theme', next);
+      localStorage.setItem('ternoak-theme', next);
       document.documentElement.setAttribute('data-theme', next);
       return next;
     });

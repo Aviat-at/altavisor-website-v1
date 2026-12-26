@@ -17,7 +17,7 @@ function openMorganChat() {
 
 export default function DiscoveryCTA() {
   return (
-    <Box component="section" id="discovery" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 8, md: 11 }, background: 'var(--av-bg)' }}>
+    <Box component="section" id="discovery" sx={{ px: { xs: 2, md: '5vw' }, py: { xs: 8, md: 11 }, background: 'var(--to-bg)' }}>
       <Box
         sx={{
           position: 'relative',
@@ -25,24 +25,24 @@ export default function DiscoveryCTA() {
           px: { xs: 3, md: 7 },
           py: { xs: 5, md: 7 },
           borderRadius: { xs: '28px', md: '38px' },
-          background: '#5147d9',
+          background: '#B84F2D',
         }}
       >
         <Box sx={{ position: 'absolute', width: 340, height: 340, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.14)', right: -90, top: -120 }} />
         <Box sx={{ position: 'absolute', width: 220, height: 220, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.13)', right: 20, bottom: -130 }} />
         <Box sx={{ position: 'relative', maxWidth: 760 }}>
-          <SectionLabel>Start a conversation</SectionLabel>
+          <SectionLabel color="#ffffff">Start a conversation</SectionLabel>
           <Typography variant="h2" sx={{ color: '#ffffff', fontSize: { xs: '2.5rem', md: '4.7rem' }, lineHeight: 0.98, mb: 2.4 }}>
             Bring us the problem. Leave with a direction.
           </Typography>
-          <Typography sx={{ color: 'rgba(255,255,255,0.84)', fontSize: { xs: '1.04rem', md: '1.14rem' }, lineHeight: 1.75, maxWidth: 650, mb: 3 }}>
+          <Typography sx={{ color: '#ffffff', fontSize: { xs: '1.04rem', md: '1.14rem' }, lineHeight: 1.75, maxWidth: 650, mb: 3 }}>
             Start with a free 30-minute working session. We will map what is worth building, what can wait, and whether we are the right team for the work.
           </Typography>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 4 }}>
             {promises.map((promise) => (
               <Box key={promise} sx={{ display: 'flex', alignItems: 'center', gap: 0.55 }}>
                 <CheckCircleRoundedIcon sx={{ color: '#b9f0d5', fontSize: 17 }} />
-                <Typography sx={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontWeight: 700 }}>{promise}</Typography>
+                <Typography sx={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 700 }}>{promise}</Typography>
               </Box>
             ))}
           </Box>
@@ -74,7 +74,7 @@ export default function DiscoveryCTA() {
             >
               <Box sx={{
                 width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
-                background: 'linear-gradient(135deg,#1f9277,#5147d9)',
+                background: 'linear-gradient(135deg,#B84F2D,#28171D)',
                 border: '1.5px solid rgba(255,255,255,0.4)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
@@ -87,7 +87,7 @@ export default function DiscoveryCTA() {
           </Stack>
 
           {/* Morgan context note */}
-          <Typography sx={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.82rem', mt: 2 }}>
+          <Typography sx={{ color: '#ffffff', fontSize: '0.82rem', mt: 2 }}>
             Not ready for a call? Morgan will ask two quick questions and connect you with the right expert.
           </Typography>
         </Box>

@@ -13,7 +13,7 @@ const testimonials = [
     grad: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
     avatarGrad: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
     initials: 'MK',
-    quote: "Altavisor didn't just build our platform — they made us part of the process. Weekly demos, clear sprint goals, and zero surprises. The system they built cut our job dispatch time in half and it's been running without issues since launch.",
+    quote: "TernOak didn't just build our platform — they made us part of the process. Weekly demos, clear sprint goals, and zero surprises. The system they built cut our job dispatch time in half and it's been running without issues since launch.",
     name: 'Marcus K.',
     role: 'Operations Manager, PrintFast Toronto',
   },
@@ -29,7 +29,7 @@ const testimonials = [
     grad: 'linear-gradient(135deg, #f97316, #eab308)',
     avatarGrad: 'linear-gradient(135deg, #f97316, #eab308)',
     initials: 'DL',
-    quote: "I've worked with agencies before and the difference is night and day. With Altavisor you talk directly to the engineers — no account managers, no lost context. The software they built has been running clean for years with zero major incidents.",
+    quote: "I've worked with agencies before and the difference is night and day. With TernOak you talk directly to the engineers — no account managers, no lost context. The software they built has been running clean for years with zero major incidents.",
     name: 'David L.',
     role: 'Founder, Lakeview Digital',
   },
@@ -45,7 +45,7 @@ export default function Testimonials() {
     <Box
       component="section"
       id="testimonials"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-deep)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-deep)' }}
     >
       <Box sx={{ textAlign: 'center', mb: 6 }}>
         <CenteredSectionLabel>Client Voices</CenteredSectionLabel>

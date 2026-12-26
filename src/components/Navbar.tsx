@@ -14,6 +14,7 @@ import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded';
 import LightModeRoundedIcon from '@mui/icons-material/LightModeRounded';
 import DarkModeRoundedIcon from '@mui/icons-material/DarkModeRounded';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 import { useThemeMode } from '@/theme/ThemeContext';
 
 const navLinks = [
@@ -25,40 +26,6 @@ const navLinks = [
 ];
 
 const sections = ['about', 'services', 'techstack', 'process', 'projects', 'faq', 'contact'];
-
-function Brand({ isLight }: { isLight: boolean }) {
-  return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.1 }}>
-      <Box
-        sx={{
-          width: 34,
-          height: 34,
-          borderRadius: '10px 10px 10px 2px',
-          background: '#ef5b42',
-          display: 'grid',
-          placeItems: 'center',
-          color: '#ffffff',
-          fontFamily: 'var(--font-syne), "Syne", sans-serif',
-          fontWeight: 800,
-          fontSize: '0.9rem',
-        }}
-      >
-        A
-      </Box>
-      <Typography
-        sx={{
-          color: isLight ? '#18231f' : '#f8f5ee',
-          fontFamily: 'var(--font-syne), "Syne", sans-serif',
-          fontWeight: 800,
-          fontSize: '1.38rem',
-          letterSpacing: '-0.06em',
-        }}
-      >
-        altavisor
-      </Typography>
-    </Box>
-  );
-}
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -98,8 +65,8 @@ export default function Navbar() {
         position="fixed"
         elevation={0}
         sx={{
-          color: 'var(--av-ink)',
-          background: 'var(--av-nav)',
+          color: 'var(--to-ink)',
+          background: 'var(--to-nav)',
           backdropFilter: 'blur(18px)',
           borderBottom: '1px solid rgba(24,35,31,0.08)',
         }}
@@ -110,7 +77,7 @@ export default function Navbar() {
             bottom: 0,
             left: 0,
             height: '2px',
-            background: '#ef5b42',
+            background: 'var(--to-accent)',
             width: `${scrollProgress * 100}%`,
             transition: 'width 80ms linear',
             pointerEvents: 'none',
@@ -118,7 +85,7 @@ export default function Navbar() {
         />
         <Toolbar sx={{ minHeight: { xs: 72, md: 82 }, px: { xs: 2, md: '5vw' } }}>
           <Box component={Link} href="#hero" sx={{ textDecoration: 'none', flexGrow: 1 }}>
-            <Brand isLight={isLight} />
+            <BrandLogo />
           </Box>
 
           <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: { md: 2.6, lg: 3.4 } }}>
@@ -128,11 +95,11 @@ export default function Navbar() {
                 <Link key={link.href} href={link.href} style={{ textDecoration: 'none' }}>
                   <Typography
                     sx={{
-                      color: active ? '#ef5b42' : 'var(--av-ink)',
+                      color: active ? 'var(--to-accent)' : 'var(--to-ink)',
                       fontSize: '0.98rem',
                       fontWeight: active ? 800 : 700,
                       transition: 'color 180ms ease',
-                      '&:hover': { color: '#ef5b42' },
+                      '&:hover': { color: 'var(--to-accent)' },
                     }}
                   >
                     {link.label}
@@ -144,7 +111,7 @@ export default function Navbar() {
               onClick={toggleTheme}
               size="small"
               aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-              sx={{ color: 'var(--av-text)', '&:hover': { color: 'var(--av-ink)', background: 'var(--av-soft)' } }}
+              sx={{ color: 'var(--to-text)', '&:hover': { color: 'var(--to-ink)', background: 'var(--to-soft)' } }}
             >
               {isLight ? <DarkModeRoundedIcon fontSize="small" /> : <LightModeRoundedIcon fontSize="small" />}
             </IconButton>
@@ -155,8 +122,8 @@ export default function Navbar() {
               sx={{
                 ml: 0.5,
                 color: '#ffffff',
-                background: 'var(--av-action)',
-                '&:hover': { background: 'var(--av-action-hover)' },
+                background: 'var(--to-action)',
+                '&:hover': { background: 'var(--to-action-hover)' },
               }}
             >
               Start a project
@@ -165,7 +132,7 @@ export default function Navbar() {
 
           <IconButton
             onClick={() => setDrawerOpen(true)}
-            sx={{ display: { xs: 'flex', md: 'none' }, color: 'var(--av-ink)' }}
+            sx={{ display: { xs: 'flex', md: 'none' }, color: 'var(--to-ink)' }}
             aria-label="Open navigation menu"
           >
             <MenuRoundedIcon />
@@ -180,22 +147,22 @@ export default function Navbar() {
         PaperProps={{
           sx: {
             width: 286,
-            background: 'var(--av-bg)',
+            background: 'var(--to-bg)',
             p: 2.5,
           },
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-          <Brand isLight={isLight} />
+          <BrandLogo />
           <Box sx={{ display: 'flex', gap: 0.5 }}>
             <IconButton
               onClick={toggleTheme}
               aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
-              sx={{ color: 'var(--av-text)' }}
+              sx={{ color: 'var(--to-text)' }}
             >
               {isLight ? <DarkModeRoundedIcon fontSize="small" /> : <LightModeRoundedIcon fontSize="small" />}
             </IconButton>
-            <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{ color: 'var(--av-ink)' }}>
+            <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu" sx={{ color: 'var(--to-ink)' }}>
               <CloseRoundedIcon />
             </IconButton>
           </Box>
@@ -208,7 +175,7 @@ export default function Navbar() {
               style={{ textDecoration: 'none' }}
               onClick={() => setDrawerOpen(false)}
             >
-              <Typography sx={{ color: 'var(--av-ink)', fontSize: '1.08rem', fontWeight: 700, px: 1, py: 1.45 }}>
+              <Typography sx={{ color: 'var(--to-ink)', fontSize: '1.08rem', fontWeight: 700, px: 1, py: 1.45 }}>
                 {link.label}
               </Typography>
             </Link>
@@ -219,7 +186,7 @@ export default function Navbar() {
           variant="contained"
           fullWidth
           onClick={() => setDrawerOpen(false)}
-          sx={{ mt: 3, color: '#ffffff', background: 'var(--av-action)', '&:hover': { background: 'var(--av-action-hover)' } }}
+          sx={{ mt: 3, color: '#ffffff', background: 'var(--to-action)', '&:hover': { background: 'var(--to-action-hover)' } }}
         >
           Start a project
         </Button>

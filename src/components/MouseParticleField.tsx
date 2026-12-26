@@ -60,7 +60,7 @@ export default function MouseParticleField() {
       });
     };
 
-    const particleRgb = () => themeMode.current === 'light' ? '0, 150, 160' : '0, 194, 203';
+    const particleRgb = () => themeMode.current === 'light' ? '184, 79, 45' : '240, 182, 110';
 
     const resize = () => {
       canvas.width = window.innerWidth;

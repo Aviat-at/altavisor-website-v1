@@ -10,6 +10,7 @@ vi.mock('resend', () => ({
 
 import { POST } from '@/app/api/morgan/notify/route';
 import { resetRateLimits } from '@/lib/rate-limit';
+import { MAX_TRANSCRIPT } from '@/lib/limits';
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 // `ip` seeds x-forwarded-for so rate-limit cases can act as distinct clients.
@@ -44,12 +45,12 @@ describe('POST /api/morgan/notify — behavior', () => {
     expect(mockSend).toHaveBeenCalledOnce();
   });
 
-  it('sends to hello@altavisor.com', async () => {
+  it('sends to hello@ternoak.com', async () => {
     mockSend.mockResolvedValueOnce({ id: 'x' });
     await POST(req(VALID_BODY));
 
     const emailArgs = mockSend.mock.calls[0][0];
-    expect(emailArgs.to).toBe('hello@altavisor.com');
+    expect(emailArgs.to).toBe('hello@ternoak.com');
   });
 
   it('includes the lead name in the email subject', async () => {
@@ -68,6 +69,12 @@ describe('POST /api/morgan/notify — behavior', () => {
     expect(emailArgs.html).toContain('Alice');
     expect(emailArgs.html).toContain('alice@corp.com');
     expect(emailArgs.html).toContain('billing system');
+  });
+
+  it('returns 502, not success, when Resend refuses the email without throwing', async () => {
+    mockSend.mockResolvedValueOnce({ data: null, error: { name: 'validation_error', message: 'domain is not verified' } });
+    const res = await POST(req(VALID_BODY));
+    expect(res.status).toBe(502);
   });
 
   it('returns 502 when Resend throws', async () => {
@@ -197,14 +204,11 @@ describe('POST /api/morgan/notify — security', () => {
     expect(emailArgs.subject).toBe('New lead via Morgan — Alice Bcc: victim@example.com');
   });
 
-  it('does not crash when transcript contains a very long string', async () => {
+  it('accepts a transcript at the limit and refuses one over it', async () => {
     mockSend.mockResolvedValueOnce({ id: 'x' });
-    const res = await POST(req({
-      name: 'Alice',
-      email: 'alice@corp.com',
-      transcript: 'Alice: '.concat('word '.repeat(5000)),
-    }));
-    expect(res.status).toBe(200);
+    expect((await POST(req({ ...VALID_BODY, transcript: 'x'.repeat(MAX_TRANSCRIPT) }))).status).toBe(200);
+    expect((await POST(req({ ...VALID_BODY, transcript: 'x'.repeat(MAX_TRANSCRIPT + 1) }))).status).toBe(400);
+    expect(mockSend).toHaveBeenCalledOnce();
   });
 
   it('does not crash with unicode characters in all fields', async () => {

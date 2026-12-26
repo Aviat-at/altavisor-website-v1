@@ -10,25 +10,25 @@ import { PopupCloseButton, PopupReadingBlocks, PopupTags, popupPaperSx } from '.
 
 const techs = [
   {
-    name: 'Claude API', category: 'AI', categoryColor: 'var(--av-teal)', icon: '🧬',
+    name: 'Claude API', category: 'AI', categoryColor: 'var(--to-teal)', icon: '🧬',
     summary: 'Anthropic\'s frontier model for intelligent applications.',
     detail: "Claude is our primary LLM for building AI-powered applications. We use the Anthropic API for text generation, document analysis, code review, classification, and multi-turn agentic workflows. Claude's extended context window makes it ideal for RAG pipelines that need to reason over long retrieved documents. We implement prompt caching to reduce latency and cost on repeated system prompt patterns, tool use for function calling into external APIs, and streaming responses for real-time user-facing features.",
     tags: ['Tool use · Function calling', 'Prompt caching', 'Extended context', 'Streaming', 'Agentic workflows'],
   },
   {
-    name: 'Ollama', category: 'AI', categoryColor: 'var(--av-teal)', icon: '🦙',
+    name: 'Ollama', category: 'AI', categoryColor: 'var(--to-teal)', icon: '🦙',
     summary: 'Local LLM deployment for private, on-premise AI.',
     detail: "Ollama lets us run open-source language models — Llama 3, Mistral, Qwen, Gemma, Phi — on your own servers without any data leaving your infrastructure. We use it for clients with data privacy requirements, low-latency needs, or workloads where cloud API costs are prohibitive at scale. We deploy Ollama in Docker containers, configure GPU passthrough for NVIDIA hardware, and expose a compatible OpenAI API interface so existing application code can switch between local and cloud models with a config change.",
     tags: ['Llama 3 · Mistral · Qwen', 'GPU-accelerated inference', 'On-premise deployment', 'OpenAI-compatible API', 'Zero data egress'],
   },
   {
-    name: 'MCP', category: 'AI', categoryColor: 'var(--av-teal)', icon: '🔌',
+    name: 'MCP', category: 'AI', categoryColor: 'var(--to-teal)', icon: '🔌',
     summary: 'Model Context Protocol — connecting AI to your tools.',
     detail: "Model Context Protocol (MCP) is the open standard for giving AI models structured, secure access to external tools, databases, and APIs. We build MCP servers that expose your internal systems — databases, file stores, internal APIs, CRMs — as tools that Claude and other MCP-compatible clients can call directly. Each tool has defined inputs, outputs, and permissions so the AI can only access what it should. MCP replaces brittle prompt engineering with a proper protocol for AI-to-tool communication.",
     tags: ['MCP server development', 'Tool definitions', 'Permission scoping', 'Claude Desktop integration', 'Database & API access'],
   },
   {
-    name: 'LangChain', category: 'AI', categoryColor: 'var(--av-teal)', icon: '⛓️',
+    name: 'LangChain', category: 'AI', categoryColor: 'var(--to-teal)', icon: '⛓️',
     summary: 'Orchestration framework for AI pipelines.',
     detail: "LangChain provides the orchestration layer for complex AI pipelines: multi-step chains, document loaders, text splitters, vector store integrations, and agent toolkits. We use it selectively — for workflows where its abstractions genuinely reduce complexity, not as a default for every AI feature. For RAG pipelines, LangChain's document loaders handle PDF, DOCX, HTML, and plain text ingestion with consistent chunking and metadata extraction. For agents, its tool definition pattern integrates cleanly with function-calling models.",
     tags: ['RAG pipeline orchestration', 'Document loaders', 'Agent toolkits', 'Vector store integrations', 'Chain composition'],
@@ -46,7 +46,7 @@ const techs = [
     tags: ['Managed vector DB', 'Namespaces for multi-tenancy', 'Metadata filtering', 'Sub-10ms retrieval', 'Billion-scale indexes'],
   },
   {
-    name: 'OpenAI API', category: 'AI', categoryColor: 'var(--av-teal)', icon: '🤖',
+    name: 'OpenAI API', category: 'AI', categoryColor: 'var(--to-teal)', icon: '🤖',
     summary: 'GPT-4o and embeddings for AI features.',
     detail: "We integrate OpenAI's API for clients already on the OpenAI ecosystem or where GPT-4o's specific capabilities are a better fit for the task. We use the Embeddings API (text-embedding-3-large) extensively for generating vector representations of documents and queries in RAG systems — it produces high-quality dense embeddings that work well with both pgvector and Pinecone. We handle OpenAI function calling, structured outputs, vision capabilities, and the Assistants API depending on the workflow requirements.",
     tags: ['GPT-4o integration', 'text-embedding-3 embeddings', 'Function calling', 'Structured outputs', 'Vision capabilities'],
@@ -148,7 +148,7 @@ export default function TechStack() {
     <Box
       component="section"
       id="techstack"
-      sx={{ py: { xs: 6, md: 8 }, background: 'var(--av-section-deep)', overflow: 'hidden' }}
+      sx={{ py: { xs: 6, md: 8 }, background: 'var(--to-section-deep)', overflow: 'hidden' }}
     >
       <CenteredSectionLabel>Our Stack</CenteredSectionLabel>
       <Typography
@@ -175,8 +175,8 @@ export default function TechStack() {
             zIndex: 2,
             pointerEvents: 'none',
           },
-          '&::before': { left: 0, background: 'linear-gradient(to right, var(--av-section-deep), transparent)' },
-          '&::after': { right: 0, background: 'linear-gradient(to left, var(--av-section-deep), transparent)' },
+          '&::before': { left: 0, background: 'linear-gradient(to right, var(--to-section-deep), transparent)' },
+          '&::after': { right: 0, background: 'linear-gradient(to left, var(--to-section-deep), transparent)' },
         }}
       >
         <Box
@@ -210,7 +210,7 @@ export default function TechStack() {
                 transition: 'border-color 0.2s, background 0.2s, transform 0.2s',
                 '&:hover': {
                   borderColor: 'rgba(0,194,203,0.4)',
-                  background: 'var(--av-teal-bg)',
+                  background: 'var(--to-teal-bg)',
                   transform: 'translateY(-2px)',
                 },
               }}
@@ -251,7 +251,7 @@ export default function TechStack() {
                       width: 52, height: 52, borderRadius: '14px', flexShrink: 0,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '1.6rem',
-                      background: 'var(--av-teal-bg)',
+                      background: 'var(--to-teal-bg)',
                       border: '1px solid rgba(0,194,203,0.15)',
                     }}
                   >
@@ -267,10 +267,10 @@ export default function TechStack() {
                     >
                       {selected.category}
                     </Typography>
-                    <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.1rem' }, lineHeight: 1.15 }}>
+                    <Typography variant="h4" sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.65rem', md: '2.1rem' }, lineHeight: 1.15 }}>
                       {selected.name}
                     </Typography>
-                    <Typography sx={{ fontSize: '1.02rem', color: 'var(--av-popup-text)', mt: 0.55, lineHeight: 1.55 }}>
+                    <Typography sx={{ fontSize: '1.02rem', color: 'var(--to-popup-text)', mt: 0.55, lineHeight: 1.55 }}>
                       {selected.summary}
                     </Typography>
                   </Box>

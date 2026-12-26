@@ -15,7 +15,7 @@ import { PopupCloseButton, PopupTags, popupPaperSx } from './PopupContent';
 const projects = [
   {
     accentColor: '#1e40af',
-    cat: 'ERP · SaaS Platform', catColor: 'var(--av-teal)',
+    cat: 'ERP · SaaS Platform', catColor: 'var(--to-teal)',
     title: 'Workwise ERP',
     desc: 'Full-stack workforce and job management ERP for the printing industry. Multi-tenant, JWT auth, Stripe billing, and real-time dashboards.',
     outcome: 'Cut job dispatch time in half · Multi-tenant · Live in production',
@@ -67,7 +67,7 @@ const projects = [
     outcome: '5+ years continuous uptime · Zero major incidents · Full job lifecycle tracked',
     tags: ['PHP', 'MySQL', 'Bootstrap', 'Production'],
     details: {
-      summary: 'A custom-built production ERP for a digital printing company, live and actively used since 2019. Built before the Altavisor brand — this is the project that proved the team could ship and maintain real production software.',
+      summary: 'A custom-built production ERP for a digital printing company, live and actively used since 2019. Built before the TernOak brand — this is the project that proved the team could ship and maintain real production software.',
       features: [
         'End-to-end job tracking from quote to delivery',
         'Billing and invoice generation for each completed job',
@@ -102,7 +102,7 @@ export default function Projects() {
     <Box
       component="section"
       id="projects"
-      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--av-section-alt)' }}
+      sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: '5vw' }, background: 'var(--to-section-alt)' }}
     >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: 6, flexWrap: 'wrap', gap: 2 }}>
         <Box>
@@ -118,7 +118,7 @@ export default function Projects() {
             borderColor: borderHover,
             color: 'text.primary',
             fontSize: '0.96rem',
-            '&:hover': { borderColor: 'var(--av-teal)', color: 'var(--av-teal)' },
+            '&:hover': { borderColor: 'var(--to-teal)', color: 'var(--to-teal)' },
           }}
         >
           Start a Project →
@@ -153,8 +153,8 @@ export default function Projects() {
                       sx={{
                         px: 1, py: 0.3, borderRadius: '20px',
                         fontSize: '0.72rem', fontWeight: 700,
-                        border: '1px solid var(--av-line-strong)',
-                        color: 'var(--av-muted)', letterSpacing: '0.06em',
+                        border: '1px solid var(--to-line-strong)',
+                        color: 'var(--to-muted)', letterSpacing: '0.06em',
                         textTransform: 'uppercase',
                       }}
                     >
@@ -165,7 +165,7 @@ export default function Projects() {
                   <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.96rem', mb: 1.25 }}>{p.desc}</Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 1.25 }}>
                     <Typography sx={{ color: '#1f9277', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>✓</Typography>
-                    <Typography sx={{ fontSize: '0.86rem', color: 'var(--av-text)', fontWeight: 600, lineHeight: 1.55 }}>{p.outcome}</Typography>
+                    <Typography sx={{ fontSize: '0.86rem', color: 'var(--to-text)', fontWeight: 600, lineHeight: 1.55 }}>{p.outcome}</Typography>
                   </Box>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1.5 }}>
                     {p.tags.map((t) => (
@@ -182,7 +182,7 @@ export default function Projects() {
                       </Box>
                     ))}
                   </Box>
-                  <Typography sx={{ fontSize: '0.88rem', color: 'var(--av-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
+                  <Typography sx={{ fontSize: '0.88rem', color: 'var(--to-teal)', fontWeight: 700, letterSpacing: '0.04em' }}>
                     View details →
                   </Typography>
                 </CardContent>
@@ -213,8 +213,8 @@ export default function Projects() {
                     sx={{
                       px: 1.25, py: 0.3, borderRadius: '20px',
                       fontSize: '0.76rem', fontWeight: 700,
-                      border: '1px solid var(--av-line-strong)',
-                      color: 'var(--av-muted)', letterSpacing: '0.06em',
+                      border: '1px solid var(--to-line-strong)',
+                      color: 'var(--to-muted)', letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                     }}
                   >
@@ -223,23 +223,23 @@ export default function Projects() {
                   <PopupCloseButton onClick={() => setOpen(false)} />
                 </Box>
               </Box>
-              <Typography variant="h4" sx={{ color: 'var(--av-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15, mb: 1.5 }}>
+              <Typography variant="h4" sx={{ color: 'var(--to-ink)', fontSize: { xs: '1.65rem', md: '2.15rem' }, lineHeight: 1.15, mb: 1.5 }}>
                 {selected.title}
               </Typography>
-              <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid var(--av-popup-line)', background: 'var(--av-popup-panel)', mb: 2.5 }}>
-                <Typography sx={{ color: 'var(--av-popup-text)', lineHeight: 1.8, fontSize: { xs: '1rem', sm: '1.08rem' } }}>
+              <Box sx={{ p: 2, borderRadius: '16px', border: '1px solid var(--to-popup-line)', background: 'var(--to-popup-panel)', mb: 2.5 }}>
+                <Typography sx={{ color: 'var(--to-popup-text)', lineHeight: 1.8, fontSize: { xs: '1rem', sm: '1.08rem' } }}>
                   {selected.details.summary}
                 </Typography>
               </Box>
 
-              <Typography sx={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 800, color: 'var(--av-ink)', mb: 1.25 }}>
+              <Typography sx={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 800, color: 'var(--to-ink)', mb: 1.25 }}>
                 Key Features
               </Typography>
               <Box sx={{ display: 'grid', gap: 0.8, mb: 1 }}>
                 {selected.details.features.map((f) => (
-                  <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, p: 1.4, borderRadius: '12px', background: 'var(--av-popup-panel)' }}>
+                  <Box key={f} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, p: 1.4, borderRadius: '12px', background: 'var(--to-popup-panel)' }}>
                     <Typography sx={{ color: '#1f9277', fontWeight: 800, fontSize: '1rem', flexShrink: 0, mt: '1px' }}>✓</Typography>
-                    <Typography sx={{ fontSize: '1rem', color: 'var(--av-popup-text)', lineHeight: 1.65 }}>{f}</Typography>
+                    <Typography sx={{ fontSize: '1rem', color: 'var(--to-popup-text)', lineHeight: 1.65 }}>{f}</Typography>
                   </Box>
                 ))}
               </Box>

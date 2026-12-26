@@ -2,6 +2,7 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 
 const links = [
   { label: 'Expertise', href: '#services' },
@@ -12,13 +13,10 @@ const links = [
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ px: { xs: 2, md: '5vw' }, pt: 6, pb: 3, background: '#18231f' }}>
+    <Box component="footer" sx={{ px: { xs: 2, md: '5vw' }, pt: 6, pb: 3, background: '#28171D' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', flexDirection: { xs: 'column', md: 'row' }, gap: 3.5, pb: 5, borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
         <Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.4 }}>
-            <Box sx={{ width: 34, height: 34, display: 'grid', placeItems: 'center', borderRadius: '10px 10px 10px 2px', background: '#ef5b42', color: '#ffffff', fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 800, fontSize: '0.9rem' }}>A</Box>
-            <Typography sx={{ color: '#ffffff', fontFamily: 'var(--font-syne), "Syne", sans-serif', fontWeight: 800, fontSize: '1.38rem', letterSpacing: '-0.06em' }}>altavisor</Typography>
-          </Box>
+          <Box sx={{ mb: 1.8 }}><BrandLogo tone="dark" width={180} /></Box>
           <Typography sx={{ color: 'rgba(255,255,255,0.72)', fontSize: '1rem', lineHeight: 1.7, maxWidth: 430 }}>
             Custom software, applied AI, and reliable delivery for the problems worth solving well.
           </Typography>
@@ -32,7 +30,7 @@ export default function Footer() {
         </Box>
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5, pt: 2.5 }}>
-        <Typography sx={{ color: 'rgba(255,255,255,0.58)', fontSize: '0.86rem' }}>© {new Date().getFullYear()} Altavisor. All rights reserved.</Typography>
+        <Typography sx={{ color: 'rgba(255,255,255,0.58)', fontSize: '0.86rem' }}>© {new Date().getFullYear()} TernOak. All rights reserved.</Typography>
         <Typography sx={{ color: 'rgba(255,255,255,0.58)', fontSize: '0.86rem' }}>Waterloo, Ontario, Canada</Typography>
       </Box>
     </Box>

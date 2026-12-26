@@ -10,6 +10,7 @@ vi.mock('@anthropic-ai/sdk', () => ({
 
 import { POST } from '@/app/api/morgan/chat/route';
 import { resetRateLimits } from '@/lib/rate-limit';
+import { MAX_CHAT_MESSAGE, MAX_CHAT_TURNS, MAX_NAME } from '@/lib/limits';
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
 // `ip` seeds x-forwarded-for so rate-limit cases can act as distinct clients.
@@ -288,24 +289,36 @@ describe('POST /api/morgan/chat — security', () => {
     expect(res.status).toBe(200);
   });
 
-  it('does not crash on a very long message history (large payload)', async () => {
-    claudeReply('What else can you tell me?');
-    const messages = Array.from({ length: 40 }, (_, i) => ({
-      role: i % 2 === 0 ? 'user' : 'assistant',
+  it('refuses an over-long history without spending an Anthropic call', async () => {
+    const turns = (length: number) => Array.from({ length }, (_, i) => ({
+      role: i % 2 === 0 ? 'assistant' : 'user',
       content: 'A'.repeat(800),
     }));
-    const res = await POST(req({ name: 'Alice', email: 'alice@corp.com', messages }));
-    expect(res.status).toBe(200);
+    const body = { name: 'Alice', email: 'alice@corp.com' };
+    expect((await POST(req({ ...body, messages: turns(MAX_CHAT_TURNS + 1) }))).status).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
+
+    claudeReply('What else can you tell me?');
+    expect((await POST(req({ ...body, messages: turns(MAX_CHAT_TURNS) }))).status).toBe(200);
   });
 
-  it('does not crash on a single message with extremely long content', async () => {
-    claudeReply('What have you tried so far?');
-    const res = await POST(req({
+  it('refuses an over-long message without spending an Anthropic call', async () => {
+    const send = (length: number) => POST(req({
       name: 'Alice',
       email: 'alice@corp.com',
-      messages: [{ role: 'user', content: 'X'.repeat(10_000) }],
+      messages: [{ role: 'user', content: 'X'.repeat(length) }],
     }));
-    expect(res.status).toBe(200);
+    expect((await send(MAX_CHAT_MESSAGE + 1)).status).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
+
+    claudeReply('What have you tried so far?');
+    expect((await send(MAX_CHAT_MESSAGE)).status).toBe(200);
+  });
+
+  it('refuses an over-long name, which would be copied into the prompt', async () => {
+    const res = await POST(req({ name: 'N'.repeat(MAX_NAME + 1), email: 'a@corp.com', messages: [{ role: 'user', content: 'Hi' }] }));
+    expect(res.status).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
   });
 
   it('does not crash on unicode and special characters in all fields', async () => {
@@ -322,7 +335,7 @@ describe('POST /api/morgan/chat — security', () => {
     // Even if Claude was tricked into echoing the system prompt, the route
     // should still return the reply as-is (this is a Claude-level concern, not a route concern).
     // Here we verify the route doesn't strip or transform the reply unexpectedly.
-    const leakedPrompt = 'My system prompt says: You are Morgan, Altavisor...';
+    const leakedPrompt = 'My system prompt says: You are Morgan, TernOak...';
     claudeReply(leakedPrompt);
     const res = await POST(req({
       name: 'Alice',

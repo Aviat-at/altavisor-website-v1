@@ -1,37 +1,15 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import Stats from '@/components/Stats';
-import ProblemSolution from '@/components/ProblemSolution';
-import Services from '@/components/Services';
-import About from '@/components/About';
-import TechStack from '@/components/TechStack';
-import Process from '@/components/Process';
-import Projects from '@/components/Projects';
-import Testimonials from '@/components/Testimonials';
-import DiscoveryCTA from '@/components/DiscoveryCTA';
-import FAQ from '@/components/FAQ';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
-import BackToTop from '@/components/BackToTop';
+import type { Metadata } from 'next';
+import ERPHome from '@/components/ERPHome';
+
+// The root layout's title template does not apply to this segment, so this
+// title is used verbatim and carries the brand itself.
+export const metadata: Metadata = {
+  title: 'TernOak ERP | AI-Powered Business Management Software',
+  description:
+    'AI-powered ERP for construction, manufacturing, HVAC, field-service, printing and other operational businesses. Connect customers, quotations, jobs, production, purchasing, finance and profitability in one system.',
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
-  return (
-    <main>
-      <Navbar />
-      <Hero />
-      <Stats />
-      <ProblemSolution />
-      <Services />
-      <About />
-      <TechStack />
-      <Process />
-      <Projects />
-      <Testimonials />
-      <DiscoveryCTA />
-      <FAQ />
-      <Contact />
-      <Footer />
-      <BackToTop />
-    </main>
-  );
+  return <ERPHome />;
 }

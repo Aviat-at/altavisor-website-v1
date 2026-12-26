@@ -3,14 +3,14 @@
 export default function SkipLink() {
   return (
     <a
-      href="#hero"
+      href="#main-content"
       style={{
         position: 'fixed',
         top: '-100%',
         left: 8,
         zIndex: 9999,
         padding: '8px 16px',
-        background: '#ef5b42',
+        background: '#B84F2D',
         color: '#fff',
         borderRadius: 8,
         fontWeight: 700,
