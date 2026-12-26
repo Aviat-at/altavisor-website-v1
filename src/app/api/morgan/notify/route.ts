@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Resend } from 'resend';
 import { escapeHeader, escapeHtml } from '@/lib/escape-html';
 import { rateLimit, tooManyRequests } from '@/lib/rate-limit';
 import { requiredString } from '@/lib/validate';
-import { CONTACT_EMAIL_FROM, CONTACT_EMAIL_TO } from '@/lib/mail-config';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { sendBusinessEmail } from '@/lib/send-email';
+import { MAX_EMAIL, MAX_NAME, MAX_TRANSCRIPT } from '@/lib/limits';
 
 // One notification per completed conversation — 5/min is generous.
 const RATE_LIMIT = { limit: 5, windowMs: 60_000 };
@@ -29,6 +27,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Missing required fields.' }, { status: 400 });
   }
 
+  if (name.length > MAX_NAME || email.length > MAX_EMAIL || transcript.length > MAX_TRANSCRIPT) {
+    return NextResponse.json({ error: 'The conversation is too long.' }, { status: 400 });
+  }
+
   // Everything below is visitor-controlled: escape before it reaches the
   // template, and flatten the subject so CR/LF can't inject a mail header.
   const safeName = escapeHtml(name);
@@ -37,9 +39,8 @@ export async function POST(request: NextRequest) {
   const safeSubject = escapeHeader(name);
 
   try {
-    await resend.emails.send({
-      from: CONTACT_EMAIL_FROM,
-      to: CONTACT_EMAIL_TO,
+    await sendBusinessEmail({
+      replyTo: email,
       subject: `New lead via Morgan — ${safeSubject}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 32px 24px;">

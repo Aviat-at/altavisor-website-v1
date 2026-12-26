@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit, tooManyRequests } from '@/lib/rate-limit';
 import { requiredString } from '@/lib/validate';
+import { MAX_CHAT_MESSAGE, MAX_CHAT_TURNS, MAX_EMAIL, MAX_NAME } from '@/lib/limits';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -52,6 +53,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Missing required fields.' }, { status: 400 });
   }
 
+  if (name.length > MAX_NAME || email.length > MAX_EMAIL || body.messages.length > MAX_CHAT_TURNS) {
+    return NextResponse.json({ error: 'The conversation is too long.' }, { status: 400 });
+  }
+
   // Validate every turn before sending: an entry like `null` or `{ role: 1 }`
   // would otherwise throw here, or be rejected by the API after we'd paid for
   // the round trip.
@@ -66,6 +71,11 @@ export async function POST(request: NextRequest) {
 
     if ((role !== 'user' && role !== 'assistant') || !text) {
       return NextResponse.json({ error: 'Malformed message in conversation history.' }, { status: 400 });
+    }
+
+    // Morgan's own replies are short too, so one limit covers both roles.
+    if (text.length > MAX_CHAT_MESSAGE) {
+      return NextResponse.json({ error: 'That message is too long.' }, { status: 400 });
     }
 
     claudeMessages.push({ role, content: text });

@@ -6,6 +6,8 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import Link from 'next/link';
+import { MAX_EMAIL, MAX_ENQUIRY, MAX_FIELD, MAX_NAME } from '@/lib/limits';
 
 const industries = ['Printing / signage', 'Construction', 'Manufacturing', 'HVAC', 'Field service', 'Plumbing / electrical', 'Other service business'];
 const sizes = ['1–10', '11–50', '51–200', '201–500', '500+'];
@@ -59,10 +61,10 @@ export default function DemoForm() {
       </Box>
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
-        <TextField name="name" label="Name" required />
-        <TextField name="businessName" label="Business name" required />
-        <TextField name="email" label="Work email" type="email" required />
-        <TextField name="phone" label="Phone (optional)" />
+        <TextField name="name" label="Name" required inputProps={{ maxLength: MAX_NAME }} />
+        <TextField name="businessName" label="Business name" required inputProps={{ maxLength: MAX_FIELD }} />
+        <TextField name="email" label="Work email" type="email" required inputProps={{ maxLength: MAX_EMAIL }} />
+        <TextField name="phone" label="Phone (optional)" inputProps={{ maxLength: MAX_FIELD }} />
         <TextField name="industry" select label="Industry" required defaultValue="">
           {industries.map((x) => (
             <MenuItem value={x} key={x}>{x}</MenuItem>
@@ -74,7 +76,7 @@ export default function DemoForm() {
           ))}
         </TextField>
         <TextField name="expectedUsers" label="Expected users" type="number" inputProps={{ min: 1 }} />
-        <TextField name="currentSystem" label="Current system" />
+        <TextField name="currentSystem" label="Current system" inputProps={{ maxLength: MAX_FIELD }} />
       </Box>
 
       <TextField name="areasOfInterest" select label="Primary area of interest" required defaultValue="">
@@ -86,14 +88,16 @@ export default function DemoForm() {
         name="preferredDemoTime"
         label="Preferred demo time (optional)"
         placeholder="e.g. Weekday afternoons, Eastern Time"
+        inputProps={{ maxLength: MAX_FIELD }}
       />
-      <TextField name="message" label="What would you like to improve?" required multiline rows={4} />
+      <TextField name="message" label="What would you like to improve?" required multiline rows={4} inputProps={{ maxLength: MAX_ENQUIRY }} />
 
       <Button type="submit" variant="contained" disabled={state === 'sending'} sx={{ bgcolor: '#B84F2D', py: 1.5 }}>
         {state === 'sending' ? 'Sending…' : 'Request a demo'}
       </Button>
       <Typography sx={{ color: 'var(--to-muted)', fontSize: '.78rem' }}>
-        We use these details only to respond to your request and prepare a relevant conversation.
+        We use these details only to respond to your request and prepare a relevant conversation. See our{' '}
+        <Link href="/privacy" style={{ color: 'inherit' }}>privacy page</Link>.
       </Typography>
     </Box>
   );

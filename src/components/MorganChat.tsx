@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
@@ -12,6 +13,7 @@ import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import LockRoundedIcon from '@mui/icons-material/LockRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import { MAX_CHAT_MESSAGE, MAX_CHAT_TURNS, MAX_EMAIL, MAX_NAME } from '@/lib/limits';
 
 type Step = 'intro' | 'chatting' | 'done' | 'blocked';
 
@@ -57,6 +59,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [handoff, setHandoff] = useState<'sending' | 'sent' | 'failed'>('sending');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -99,7 +102,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
         setStep('blocked');
       } else if (data.done) {
         setStep('done');
-        // Fire-and-forget team notification
+        // Only tell the visitor we have their details once the email is accepted.
         const transcript = finalMessages
           .map((m) => `${m.role === 'user' ? name : 'Morgan'}: ${m.content}`)
           .join('\n\n');
@@ -107,7 +110,9 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, transcript }),
-        }).catch(() => {});
+        })
+          .then((r) => setHandoff(r.ok ? 'sent' : 'failed'))
+          .catch(() => setHandoff('failed'));
       }
     } catch {
       setError('Connection problem. Please check your network and try again.');
@@ -134,6 +139,10 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
   const handleSend = () => {
     const text = input.trim();
     if (!text || loading) return;
+    if (messages.length >= MAX_CHAT_TURNS) {
+      setError('This chat has reached its limit. Please use the contact page or email hello@ternoak.com.');
+      return;
+    }
     setInput('');
     sendMessage(text, messages);
   };
@@ -179,8 +188,8 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
 
       {/* Intro */}
       {step === 'intro' && (
-        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', px: { xs: 2.5, sm: 3.5 }, py: 3 }}>
-          <Box sx={{ mb: 2.5 }}>
+        <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', justifyContent: { xs: 'flex-start', md: 'center' }, px: { xs: 2.5, sm: 3.5 }, py: { xs: 2, sm: 3 } }}>
+          <Box sx={{ mb: { xs: 1.8, sm: 2.5 } }}>
             <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1 }}>
               <MorganAvatar />
               <Box sx={{ px: 2, py: 1.5, borderRadius: '16px 16px 16px 4px', background: 'var(--to-section-alt, rgba(0,0,0,0.04))', border: '1px solid var(--to-line)', maxWidth: '88%' }}>
@@ -191,12 +200,16 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
             </Box>
           </Box>
           <Box component="form" onSubmit={handleIntroSubmit} sx={{ display: 'grid', gap: 1.4 }}>
-            <TextField label="Your name" name="name" required fullWidth size="small" autoFocus />
-            <TextField label="Work email" name="email" type="email" required fullWidth size="small" />
+            <TextField label="Your name" name="name" required fullWidth size="small" autoFocus inputProps={{ maxLength: MAX_NAME }} />
+            <TextField label="Work email" name="email" type="email" required fullWidth size="small" inputProps={{ maxLength: MAX_EMAIL }} />
             <Button type="submit" variant="contained" endIcon={<ArrowForwardRoundedIcon />}
               sx={{ mt: 0.5, color: '#fff', background: 'var(--to-action)', '&:hover': { background: 'var(--to-action-hover)' } }}>
               Start chatting
             </Button>
+            <Typography sx={{ color: 'var(--to-muted)', fontSize: '0.78rem', lineHeight: 1.5 }}>
+              Morgan is an AI assistant. How we use your messages:{' '}
+              <Link href="/privacy" style={{ color: 'inherit' }}>privacy</Link>.
+            </Typography>
           </Box>
         </Box>
       )}
@@ -233,9 +246,11 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
             {step === 'done' && !loading && (
               <Box sx={{ mt: 0.5, px: 2, py: 1.5, borderRadius: '14px', background: 'rgba(31,146,119,0.08)', border: '1px solid rgba(31,146,119,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, flexWrap: 'wrap' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                  <CheckCircleRoundedIcon sx={{ color: '#1f9277', fontSize: 18 }} />
-                  <Typography sx={{ color: '#1f9277', fontSize: '0.88rem', fontWeight: 600 }}>
-                    {"You're all set — our team will reach out to you shortly."}
+                  {handoff === 'sent' && <CheckCircleRoundedIcon sx={{ color: '#1f9277', fontSize: 18 }} />}
+                  <Typography role="status" sx={{ color: handoff === 'failed' ? '#B84F2D' : '#1f9277', fontSize: '0.88rem', fontWeight: 600 }}>
+                    {handoff === 'sent' && "You're all set — our team will reach out to you shortly."}
+                    {handoff === 'sending' && 'Sending your details to our team…'}
+                    {handoff === 'failed' && 'We could not send your details. Please email hello@ternoak.com.'}
                   </Typography>
                 </Box>
                 <Button size="small" onClick={onClose} sx={{ color: '#1f9277', fontSize: '0.82rem', fontWeight: 700 }}>
@@ -265,6 +280,7 @@ export default function MorganChat({ onClose }: { onClose: () => void }) {
                   multiline
                   maxRows={3}
                   disabled={loading}
+                  inputProps={{ maxLength: MAX_CHAT_MESSAGE }}
                   sx={{ '& .MuiOutlinedInput-root': { borderRadius: '12px' } }}
                 />
                 <IconButton
